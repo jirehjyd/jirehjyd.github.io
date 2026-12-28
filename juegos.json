@@ -802,5 +802,245 @@
    "Tesoura, cola, lápis e lápis de cor"
   ],
   "abrir": "Ver a oficina"
+ },
+ {
+  "id": "atelier-de-geometrie",
+  "idioma": "fr",
+  "titulo": "Atelier de géométrie à imprimer",
+  "texto": "De la géométrie à découper, à construire et à toucher. Les enfants construisent huit solides en papier, forment des figures avec le tangram, complètent des dessins comme dans un miroir et mesurent des angles avec leur propre rapporteur.",
+  "precio": 5,
+  "tags": [
+   "géométrie",
+   "à imprimer",
+   "enfants",
+   "tangram",
+   "école à la maison"
+  ],
+  "corto": "Atelier de géométrie",
+  "sub": "Les enfants construisent huit solides en papier, forment des figures avec le tangram, complètent des dessins comme dans un miroir et mesurent des angles avec leur propre rapporteur.",
+  "arte": [
+   "geometria"
+  ],
+  "paginas": 20,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "De 7 à 10 ans",
+   "20 pages en PDF",
+   "Avec solutions"
+  ],
+  "hojas": [
+   "Solides",
+   "Tangram",
+   "Symétrie",
+   "Angles"
+  ],
+  "lista": [
+   "Huit solides à construire : cube, coffre au trésor, pyramide, dé à quatre faces, tente, diamant, tambour et cône",
+   "Un tangram de sept pièces, avec six figures à former",
+   "Quatre dessins à compléter par symétrie : fusée, papillon, château et robot",
+   "Deux pages sur les angles, avec un rapporteur à découper et des horloges",
+   "Deux pages de figures planes : noms et côtés, périmètre et aire",
+   "Deux pages de solutions pour l’adulte"
+  ],
+  "cosas": [
+   "Une imprimante : 20 pages au format lettre, à imprimer à 100 %",
+   "Du papier épais ou cartonné pour les solides, si possible",
+   "Des ciseaux, de la colle, des crayons et des couleurs"
+  ],
+  "abrir": "Voir l’atelier"
+ },
+ {
+  "id": "taller-de-fracciones",
+  "idioma": "es",
+  "titulo": "Taller de fracciones para imprimir",
+  "texto": "Fracciones que se recortan, se juegan y se comparan. Los niños recortan pizzas y barras, juegan dominó, memoria y una carrera con dado, y resuelven retos para comparar, sumar y restar fracciones.",
+  "precio": 5,
+  "tags": [
+   "fracciones",
+   "imprimibles",
+   "niños",
+   "matemáticas",
+   "actividades en casa"
+  ],
+  "corto": "Taller de fracciones",
+  "sub": "Los niños recortan pizzas y barras, juegan dominó, memoria y una carrera con dado, y resuelven retos para comparar, sumar y restar fracciones.",
+  "arte": [
+   "fracciones"
+  ],
+  "paginas": 20,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "De 7 a 10 años",
+   "20 hojas en PDF",
+   "Con respuestas"
+  ],
+  "hojas": [
+   "Para recortar",
+   "Dominó",
+   "Para pintar",
+   "Retos"
+  ],
+  "lista": [
+   "Pizzas y un muro de barras para recortar y comparar",
+   "Tres juegos: dominó, memoria y una carrera de pizzas con dado para armar",
+   "Hojas para reconocer, pintar y comparar fracciones, y encontrar las que valen igual",
+   "Sumas y restas con dibujos, y la recta numérica con una rana",
+   "Un dibujo escondido, un laberinto, una receta para el doble y un reto de pizzas",
+   "Dos hojas de respuestas para la persona adulta"
+  ],
+  "cosas": [
+   "Impresora: 20 páginas tamaño carta, impresas al 100 %",
+   "Papel grueso o cartulina para los juegos y el dado, si tienen",
+   "Tijeras, pegamento, lápices y colores"
+  ],
+  "abrir": "Ver el taller"
+ },
+ {
+  "id": "hands-on-fractions",
+  "idioma": "en",
+  "titulo": "Hands-on fractions printable for kids",
+  "texto": "Fractions kids can cut out, play with and compare. Kids cut out pizzas and bars, play dominoes, a memory game and a race with a die, and solve puzzles to compare, add and subtract fractions.",
+  "precio": 5,
+  "tags": [
+   "fractions",
+   "printable",
+   "kids",
+   "math",
+   "homeschool"
+  ],
+  "corto": "Hands-on fractions",
+  "sub": "Kids cut out pizzas and bars, play dominoes, a memory game and a race with a die, and solve puzzles to compare, add and subtract fractions.",
+  "arte": [
+   "fracciones"
+  ],
+  "paginas": 20,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "Ages 7 to 10",
+   "20-page PDF",
+   "Answers included"
+  ],
+  "hojas": [
+   "To cut out",
+   "Dominoes",
+   "To color",
+   "Puzzles"
+  ],
+  "lista": [
+   "Pizzas and a fraction wall to cut out and compare",
+   "Three games: dominoes, memory and a pizza race with a die to build",
+   "Pages to name, color and compare fractions, and to find equal ones",
+   "Adding and subtracting with pictures, and a number line with a frog",
+   "A hidden picture, a maze, a recipe to double and a pizza puzzle",
+   "Two answer pages for the grown-up"
+  ],
+  "cosas": [
+   "A printer: 20 letter-size pages, printed at 100%",
+   "Heavy paper or cardstock for the games and the die, if you have it",
+   "Scissors, glue, pencils and crayons"
+  ],
+  "abrir": "See the pages"
+ },
+ {
+  "id": "oficina-de-fracoes",
+  "idioma": "pt",
+  "titulo": "Oficina de frações para imprimir",
+  "texto": "Frações para recortar, jogar e comparar. As crianças recortam pizzas e barras, jogam dominó, memória e uma corrida com dado, e resolvem desafios para comparar, somar e subtrair frações.",
+  "precio": 5,
+  "tags": [
+   "frações",
+   "para imprimir",
+   "crianças",
+   "matemática",
+   "atividades em casa"
+  ],
+  "corto": "Oficina de frações",
+  "sub": "As crianças recortam pizzas e barras, jogam dominó, memória e uma corrida com dado, e resolvem desafios para comparar, somar e subtrair frações.",
+  "arte": [
+   "fracciones"
+  ],
+  "paginas": 20,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "De 7 a 10 anos",
+   "20 folhas em PDF",
+   "Com respostas"
+  ],
+  "hojas": [
+   "Para recortar",
+   "Dominó",
+   "Para pintar",
+   "Desafios"
+  ],
+  "lista": [
+   "Pizzas e um muro de barras para recortar e comparar",
+   "Três jogos: dominó, memória e uma corrida das pizzas com dado para montar",
+   "Folhas para reconhecer, pintar e comparar frações, e encontrar as que valem o mesmo",
+   "Somas e subtrações com desenhos, e a reta numérica com um sapo",
+   "Um desenho escondido, um labirinto, uma receita para o dobro e um desafio de pizzas",
+   "Duas folhas de respostas para a pessoa adulta"
+  ],
+  "cosas": [
+   "Impressora: 20 páginas tamanho carta, impressas em 100%",
+   "Papel grosso ou cartolina para os jogos e o dado, se tiverem",
+   "Tesoura, cola, lápis e lápis de cor"
+  ],
+  "abrir": "Ver a oficina"
+ },
+ {
+  "id": "atelier-des-fractions",
+  "idioma": "fr",
+  "titulo": "Atelier des fractions à imprimer",
+  "texto": "Des fractions à découper, à jouer et à comparer. Les enfants découpent des pizzas et des barres, jouent aux dominos, au memory et à une course avec un dé, et relèvent des défis pour comparer, additionner et soustraire des fractions.",
+  "precio": 5,
+  "tags": [
+   "fractions",
+   "à imprimer",
+   "enfants",
+   "mathématiques",
+   "école à la maison"
+  ],
+  "corto": "Atelier des fractions",
+  "sub": "Les enfants découpent des pizzas et des barres, jouent aux dominos, au memory et à une course avec un dé, et relèvent des défis pour comparer, additionner et soustraire des fractions.",
+  "arte": [
+   "fracciones"
+  ],
+  "paginas": 20,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "De 7 à 10 ans",
+   "20 pages en PDF",
+   "Avec solutions"
+  ],
+  "hojas": [
+   "À découper",
+   "Dominos",
+   "À colorier",
+   "Défis"
+  ],
+  "lista": [
+   "Des pizzas et un mur de barres à découper et à comparer",
+   "Trois jeux : dominos, memory et une course aux pizzas avec un dé à construire",
+   "Des pages pour reconnaître, colorier et comparer les fractions, et trouver celles qui sont égales",
+   "Des additions et soustractions en images, et une droite graduée avec une grenouille",
+   "Un dessin caché, un labyrinthe, une recette à doubler et un défi de pizzas",
+   "Deux pages de solutions pour l’adulte"
+  ],
+  "cosas": [
+   "Une imprimante : 20 pages au format lettre, à imprimer à 100 %",
+   "Du papier épais ou cartonné pour les jeux et le dé, si possible",
+   "Des ciseaux, de la colle, des crayons et des couleurs"
+  ],
+  "abrir": "Voir l’atelier"
  }
 ]
