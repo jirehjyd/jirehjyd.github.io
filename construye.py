@@ -35,7 +35,7 @@ h1{font-size:clamp(38px,6.4vw,80px);letter-spacing:-.03em}h2{font-size:clamp(30p
 a:focus-visible{outline:4px solid var(--t);outline-offset:3px}
 .an{max-width:1240px;margin:auto;padding-inline:var(--m)}
 .cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;padding-block:14px}
-.cab b a{font-size:22px;text-decoration:none}.cab nav{display:flex;gap:4px;margin-inline:-10px}.cab nav a{padding:10px;font-size:16px;text-decoration:none;display:flex;align-items:center;gap:8px}.cab nav span{text-decoration:underline;text-underline-offset:4px}.cab nav svg{border-radius:3px;box-shadow:0 0 0 1px #14314a33;flex:none}.cab nav a[aria-current] span{font-weight:bold;text-decoration:none}
+.cab b a{font-size:26px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px;margin-left:-4px}.cab nav{display:flex;gap:4px;margin-inline:-10px}.cab nav a{padding:10px;font-size:16px;text-decoration:none;display:flex;align-items:center;gap:8px}.cab nav span{text-decoration:underline;text-underline-offset:4px}.cab nav svg{border-radius:3px;box-shadow:0 0 0 1px #14314a33;flex:none}.cab nav a[aria-current] span{font-weight:bold;text-decoration:none}
 .b{display:inline-block;background:var(--r);color:#fff;font-weight:bold;font-size:20px;line-height:1.2;text-align:center;text-decoration:none;padding:18px 32px;border-radius:99px;transition:transform .15s,background .15s}
 @media(hover:hover){.b:hover{background:#b01f3d;transform:translateY(-2px)}.j:hover .esc img{transform:translateY(-6px) rotate(-2deg)}}
 .hero{background:var(--c,#ffd35c);overflow:hidden}
@@ -89,14 +89,14 @@ def tarjeta(j, t):
     return '<a class="j %s" href="%s.html" style="--c:%s"><div class="esc">%s</div><h3>%s</h3><p>%s</p><span class="pr">$%d <u>%s</u></span></a>' % ('p' if paq else 's', j['id'], color(j), dibujo(j), e(j['corto']), e(frase), j['precio'], t['paquete' if paq else 'abrir'])
 
 def cabecera(i, enlaces):
-    return '<header class="an cab"><b><a href="%s">Jireh J&amp;D</a></b><nav>%s</nav></header>' % (casa(i), ''.join('<a href="%s" lang="%s"%s>%s<span>%s</span></a>' % (enlaces[k], k, ' aria-current="page"' if k == i else '', bandera(k), T[k]['nombre']) for k in T))
+    return '<header class="an cab"><b><a href="%s"><img src="logo.svg" alt="" width="46" height="46">Jireh J&amp;D</a></b><nav>%s</nav></header>' % (casa(i), ''.join('<a href="%s" lang="%s"%s>%s<span>%s</span></a>' % (enlaces[k], k, ' aria-current="page"' if k == i else '', bandera(k), T[k]['nombre']) for k in T))
 
 def escribe(ruta, i, tit, desc, imagen, cuerpo, clase='', extra=''):
     cod = open('pinterest.txt').read().strip() if os.path.exists('pinterest.txt') else ''
     m = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>%s</title>' % e(tit)
     if cod: m += '<meta name="p:domain_verify" content="%s">' % e(cod, True)
     m += '<meta name="description" content="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:url" content="%s/%s"><meta name="theme-color" content="#ffd35c">' % (e(desc, True), e(tit, True), e(desc, True), imagen, SITIO, ruta)
-    m += '<link rel="icon" href="arte/piratas.webp">' + extra
+    m += '<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icono.png">' + extra
     open(ruta, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="%s"><head>%s<style>%s</style></head><body class="%s">%s</body></html>' % (i, m, CSS, clase, cuerpo))
 
 def principal(i, t, mios):
