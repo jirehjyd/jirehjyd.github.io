@@ -121,7 +121,7 @@ def ficha(j, i, t, mios, hermanas):
     extra = '<meta property="og:type" content="product"><meta property="product:price:amount" content="%d.00"><meta property="product:price:currency" content="USD">' % j['precio']
     escribe(j['id'] + '.html', i, j['titulo'], j['texto'], '%s/pines/%s.jpg' % (SITIO, j['id']), c, 'fi', extra)
 
-PAUSA = True   # True: Pinterest no recibe anuncios. Se pone en False cuando el perfil está limpio.
+PAUSA = ('en', 'pt')   # idiomas que todavía no reciben anuncios (hasta limpiar su tablero)
 LINEA = {   # clave: título y texto del anuncio en cada idioma
  'invita': {'es': ('Hay un premio escondido en la casa', 'Juegos de escape para imprimir: los niños siguen las pistas, resuelven los acertijos y encuentran el premio en equipo. Sin pantallas.'), 'en': ('There is a prize hidden in the house', 'Printable escape games for kids: they follow the clues, solve the puzzles and find the prize as a team. No screens.'), 'pt': ('Há um prêmio escondido em casa', 'Jogos de escape para imprimir: as crianças seguem as pistas, resolvem os desafios e encontram o prêmio em equipe. Sem telas.')},
  'como': {'es': ('Cómo se juega un juego de escape en casa', 'Imprimen el PDF, una persona adulta esconde el premio y los niños resuelven seis acertijos para encontrarlo.'), 'en': ('How to play an escape game at home', 'Print the PDF, a grown-up hides the prize and the kids solve six puzzles to find it.'), 'pt': ('Como jogar um jogo de escape em casa', 'Imprimem o PDF, uma pessoa adulta esconde o prêmio e as crianças resolvem seis desafios para encontrá-lo.')},
@@ -147,10 +147,10 @@ def anuncios(i, mios):
 def rss(i, t, mios, ahora):
     """Agrega un anuncio cada dos días y escribe la lista que lee Pinterest."""
     lee = email.utils.parsedate_to_datetime; F = 'pines.json'; ya = json.load(open(F)) if os.path.exists(F) else {}; lista_ = anuncios(i, mios); mias = [lee(ya[a[0]]) for a in lista_ if a[0] in ya]
-    if not PAUSA and (not mias or lee(ahora) - max(mias) > datetime.timedelta(hours=40)):
+    if i not in PAUSA and (not mias or lee(ahora) - max(mias) > datetime.timedelta(hours=40)):
         n = next((a[0] for a in lista_ if a[0] not in ya), None)
         if n: ya[n] = ahora; json.dump(ya, open(F, 'w'), indent=1)
-    filas = [] if PAUSA else sorted([(ya[c], n, u, d, c) for c, n, d, u in lista_ if c in ya], key=lambda f: lee(f[0]), reverse=True)
+    filas = [] if i in PAUSA else sorted([(ya[c], n, u, d, c) for c, n, d, u in lista_ if c in ya], key=lambda f: lee(f[0]), reverse=True)
     items = ''.join('<item><title>%s</title><link>%s</link><guid>%s</guid><pubDate>%s</pubDate><description>%s</description><enclosure url="%s/pines/%s.jpg" type="image/jpeg" length="%d"/></item>' % (e(n), u, u, f, e(d), SITIO, a, os.path.getsize('pines/%s.jpg' % a)) for f, n, u, d, a in filas)
     open('rss-%s.xml' % i, 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Jireh J&amp;D: %s</title><link>%s/%s</link><description>%s</description><language>%s</language>%s</channel></rss>' % (t['titulo'], SITIO, casa(i), t['titulo'], i, items))
 
