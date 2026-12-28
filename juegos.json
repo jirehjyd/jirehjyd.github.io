@@ -1124,5 +1124,143 @@
    ]
   ],
   "nota": null
+ },
+ {
+  "id": "daniel-et-les-lions",
+  "idioma": "fr",
+  "titulo": "Daniel et les lions : jeu d’évasion chrétien à imprimer",
+  "texto": "Les enfants aident le roi à retrouver sa bague avant le lever du soleil et découvrent l’histoire de Daniel.",
+  "precio": 3,
+  "tags": [
+   "école du dimanche",
+   "jeux chrétiens",
+   "à imprimer",
+   "enfants",
+   "jeu d’évasion"
+  ],
+  "corto": "Daniel et les lions",
+  "sub": "Jeu d’évasion chrétien à imprimer",
+  "arte": [
+   "daniel"
+  ],
+  "paginas": 13,
+  "cristiano": true,
+  "juegos": [],
+  "nota": "La recherche est une histoire inventée pour le jeu, inspirée du récit biblique. Le verset vient de la Bible Louis Segond 1910."
+ },
+ {
+  "id": "l-oeuf-du-dinosaure",
+  "idioma": "fr",
+  "titulo": "L’œuf du dinosaure : jeu d’évasion à imprimer",
+  "texto": "Les enfants suivent les traces dans la Vallée cachée et retrouvent l’œuf de Maman Lola avant l’éclosion.",
+  "precio": 3,
+  "tags": [
+   "jeu d’évasion",
+   "à imprimer",
+   "enfants",
+   "anniversaire",
+   "activités à la maison"
+  ],
+  "corto": "L’œuf du dinosaure",
+  "sub": "Jeu d’évasion à imprimer",
+  "arte": [
+   "dinos"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": ""
+ },
+ {
+  "id": "jonas-et-le-grand-poisson",
+  "idioma": "fr",
+  "titulo": "Jonas et le grand poisson : jeu d’évasion chrétien à imprimer",
+  "texto": "Les enfants aident Jonas à retrouver son message pour Ninive et découvrent l’histoire du grand poisson.",
+  "precio": 3,
+  "tags": [
+   "école du dimanche",
+   "jeux chrétiens",
+   "à imprimer",
+   "enfants",
+   "jeu d’évasion"
+  ],
+  "corto": "Jonas et le grand poisson",
+  "sub": "Jeu d’évasion chrétien à imprimer",
+  "arte": [
+   "jonas"
+  ],
+  "paginas": 13,
+  "cristiano": true,
+  "juegos": [],
+  "nota": "La recherche est une histoire inventée pour le jeu, inspirée du récit biblique. Le verset vient de la Bible Louis Segond 1910."
+ },
+ {
+  "id": "la-fleur-de-la-jungle",
+  "idioma": "fr",
+  "titulo": "La fleur de la jungle : jeu d’évasion à imprimer",
+  "texto": "Les enfants suivent un toucan dans la jungle et retrouvent la fleur dorée qui éclaire les animaux.",
+  "precio": 3,
+  "tags": [
+   "jeu d’évasion",
+   "à imprimer",
+   "enfants",
+   "anniversaire",
+   "activités à la maison"
+  ],
+  "corto": "La fleur de la jungle",
+  "sub": "Jeu d’évasion à imprimer",
+  "arte": [
+   "selva"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": ""
+ },
+ {
+  "id": "les-pains-et-les-poissons",
+  "idioma": "fr",
+  "titulo": "Les pains et les poissons : jeu d’évasion chrétien à imprimer",
+  "texto": "Les enfants cherchent le panier perdu et découvrent l’histoire du garçon qui a partagé son repas.",
+  "precio": 3,
+  "tags": [
+   "école du dimanche",
+   "jeux chrétiens",
+   "à imprimer",
+   "enfants",
+   "jeu d’évasion"
+  ],
+  "corto": "Les pains et les poissons",
+  "sub": "Jeu d’évasion chrétien à imprimer",
+  "arte": [
+   "panes"
+  ],
+  "paginas": 13,
+  "cristiano": true,
+  "juegos": [],
+  "nota": "La recherche est une histoire inventée pour le jeu, inspirée du récit biblique. Le verset vient de la Bible Louis Segond 1910."
+ },
+ {
+  "id": "la-couronne-du-dragon",
+  "idioma": "fr",
+  "titulo": "La couronne du dragon : jeu d’évasion à imprimer",
+  "texto": "Les enfants retrouvent la couronne d’Étincelle, un dragon très gentil, avant sa fête d’anniversaire.",
+  "precio": 3,
+  "tags": [
+   "jeu d’évasion",
+   "à imprimer",
+   "enfants",
+   "anniversaire",
+   "activités à la maison"
+  ],
+  "corto": "La couronne du dragon",
+  "sub": "Jeu d’évasion à imprimer",
+  "arte": [
+   "castillo"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": ""
  }
 ]
