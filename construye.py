@@ -35,7 +35,7 @@ h1{font-size:clamp(38px,6.4vw,80px);letter-spacing:-.03em}h2{font-size:clamp(30p
 a:focus-visible{outline:4px solid var(--t);outline-offset:3px}
 .an{max-width:1240px;margin:auto;padding-inline:var(--m)}
 .cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;padding-block:14px}
-.cab b a{font-size:22px;text-decoration:none}.cab nav{display:flex;gap:4px;margin-inline:-10px}.cab nav a{padding:10px;font-size:16px;text-underline-offset:4px}.cab nav a[aria-current]{font-weight:bold;text-decoration:none}
+.cab b a{font-size:22px;text-decoration:none}.cab nav{display:flex;gap:4px;margin-inline:-10px}.cab nav a{padding:10px;font-size:16px;text-decoration:none;display:flex;align-items:center;gap:8px}.cab nav span{text-decoration:underline;text-underline-offset:4px}.cab nav svg{border-radius:3px;box-shadow:0 0 0 1px #14314a33;flex:none}.cab nav a[aria-current] span{font-weight:bold;text-decoration:none}
 .b{display:inline-block;background:var(--r);color:#fff;font-weight:bold;font-size:20px;line-height:1.2;text-align:center;text-decoration:none;padding:18px 32px;border-radius:99px;transition:transform .15s,background .15s}
 @media(hover:hover){.b:hover{background:#b01f3d;transform:translateY(-2px)}.j:hover .esc img{transform:translateY(-6px) rotate(-2deg)}}
 .hero{background:var(--c,#ffd35c);overflow:hidden}
@@ -58,11 +58,18 @@ section{padding-block:clamp(52px,7vw,96px)}section h2{margin-bottom:clamp(24px,3
 .fin{background:var(--c,#ffd35c);text-align:center}.fin h2{margin-bottom:24px}.fin p{max-width:36em;margin:22px auto 0}.nota{font-size:16px;margin-top:28px;max-width:46em}
 footer{padding-block:32px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .barra{display:none}
-@media(max-width:699px){.fi .hero .gr{max-width:330px;order:-1}.fi .hero .an.g{padding-bottom:36px}.fi .hero .b{display:none}.cab nav a{padding:10px 7px;font-size:15px}.cab b a{font-size:20px}.barra{display:block;position:sticky;bottom:0;z-index:9;background:#fff;padding:12px var(--m) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #14314a22}.barra .b{display:block;padding:16px}}
+@media(max-width:699px){.cab{padding-block:12px 4px}.cab nav{gap:0;margin-inline:-7px}.cab nav a{padding:10px 7px;font-size:16px}.fi .hero .gr{max-width:290px!important}.fi .hero .gr{max-width:330px;order:-1}.fi .hero .an.g{padding-bottom:36px}.fi .hero .b{display:none}.barra{display:block;position:sticky;bottom:0;z-index:9;background:#fff;padding:12px var(--m) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #14314a22}.barra .b{display:block;padding:16px}}
 @media(min-width:700px){.hero .an.g{grid-template-columns:1.05fr 1fr;gap:36px;padding-block:24px 64px}.r{grid-template-columns:1fr 1fr}.pa,.hi{grid-template-columns:repeat(3,1fr)}.hi div{display:block}.hi img{width:100%;max-width:240px;margin-bottom:16px}.hi p{margin-top:6px}.li{grid-template-columns:1.4fr 1fr}.ga{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}}
 @media(min-width:700px){.r .j:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;grid-template-rows:1fr auto auto 1fr}.j:only-child .esc{grid-row:1/5}.j:only-child h3{align-self:end;font-size:clamp(26px,3.4vw,42px)}}
 @media(min-width:1000px){.r .s{grid-column:span 2}.r .p{grid-column:span 3}.r{grid-template-columns:repeat(6,1fr)}}
 '''
+
+# Banderas: Costa Rica, Estados Unidos y Brasil. Dibujadas aquí porque las de emoji no se ven en Windows.
+BANDERA = {
+    'es': '<path fill="#002b7f" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 3.33h30v13.34H0z"/><path fill="#ce1126" d="M0 6.67h30v6.66H0z"/>',
+    'en': '<path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#b22234" stroke-width="1.54" d="M0 .77h30M0 3.85h30M0 6.92h30M0 10h30M0 13.08h30M0 16.15h30M0 19.23h30"/><path fill="#3c3b6e" d="M0 0h13v10.77H0z"/><g fill="#fff">' + ''.join('<circle cx="%.1f" cy="%.1f" r=".62"/>' % (1.7 + x * 2.4 + (y % 2) * 1.2, 1.5 + y * 1.95) for y in range(5) for x in range(5 - y % 2)) + '</g>',
+    'pt': '<path fill="#009c3b" d="M0 0h30v20H0z"/><path fill="#ffdf00" d="M15 2.2 27.3 10 15 17.8 2.7 10z"/><circle cx="15" cy="10" r="4.4" fill="#002776"/><path d="M10.9 9.1q4.6-.7 8.2 2.6" fill="none" stroke="#fff" stroke-width=".9"/>'}
+def bandera(i): return '<svg viewBox="0 0 30 20" width="27" height="18" aria-hidden="true">%s</svg>' % BANDERA[i]
 
 
 def venta(i):
@@ -82,7 +89,7 @@ def tarjeta(j, t):
     return '<a class="j %s" href="%s.html" style="--c:%s"><div class="esc">%s</div><h3>%s</h3><p>%s</p><span class="pr">$%d <u>%s</u></span></a>' % ('p' if paq else 's', j['id'], color(j), dibujo(j), e(j['corto']), e(frase), j['precio'], t['paquete' if paq else 'abrir'])
 
 def cabecera(i, enlaces):
-    return '<header class="an cab"><b><a href="%s">Jireh J&amp;D</a></b><nav>%s</nav></header>' % (casa(i), ''.join('<a href="%s" lang="%s"%s>%s</a>' % (enlaces[k], k, ' aria-current="page"' if k == i else '', T[k]['nombre']) for k in T))
+    return '<header class="an cab"><b><a href="%s">Jireh J&amp;D</a></b><nav>%s</nav></header>' % (casa(i), ''.join('<a href="%s" lang="%s"%s>%s<span>%s</span></a>' % (enlaces[k], k, ' aria-current="page"' if k == i else '', bandera(k), T[k]['nombre']) for k in T))
 
 def escribe(ruta, i, tit, desc, imagen, cuerpo, clase='', extra=''):
     cod = open('pinterest.txt').read().strip() if os.path.exists('pinterest.txt') else ''
