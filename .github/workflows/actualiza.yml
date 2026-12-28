@@ -1,0 +1,18 @@
+name: Actualizar la página
+on:
+  schedule:
+    - cron: "43 17 * * 6"   # sábados, dos horas y media después de publicar el tema nuevo
+  workflow_dispatch:
+  push:
+    paths: [juegos.json, construye.py, pinterest.txt]
+permissions:
+  contents: write
+jobs:
+  actualiza:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 construye.py
+      - run: |
+          git config user.name "fabrica"; git config user.email "actions@users.noreply.github.com"
+          git add -A; git diff --cached --quiet || (git commit -m "Juegos nuevos en la página" && git push)

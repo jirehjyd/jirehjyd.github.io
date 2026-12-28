@@ -1,0 +1,338 @@
+[
+ {
+  "id": "juegos-cristianos",
+  "idioma": "es",
+  "titulo": "Tres juegos de escape cristianos para imprimir",
+  "texto": "Una tarde de juego en familia que termina con la Biblia abierta. Los niños siguen pistas por la casa o el salón, resuelven seis acertijos y descubren dónde está escondido el premio. Al final hay un versículo y cuatro preguntas para conversar juntos.",
+  "precio": 7,
+  "tags": [
+   "escuela dominical",
+   "juegos cristianos",
+   "imprimibles",
+   "niños",
+   "juego de escape"
+  ]
+ },
+ {
+  "id": "juegos-aventuras",
+  "idioma": "es",
+  "titulo": "Tres juegos de escape de aventuras para imprimir",
+  "texto": "Una hora de aventura en casa, sin pantallas. Los niños siguen pistas por la casa, resuelven seis acertijos y descubren dónde está escondido el premio.",
+  "precio": 7,
+  "tags": [
+   "juego de escape",
+   "imprimibles",
+   "niños",
+   "cumpleaños",
+   "actividades en casa"
+  ]
+ },
+ {
+  "id": "daniel-y-los-leones",
+  "idioma": "es",
+  "titulo": "Daniel y los leones: juego de escape cristiano para imprimir",
+  "texto": "Los niños ayudan al rey a encontrar su anillo antes de que amanezca y conocen la historia de Daniel.",
+  "precio": 3,
+  "tags": [
+   "escuela dominical",
+   "juegos cristianos",
+   "imprimibles",
+   "niños",
+   "juego de escape"
+  ]
+ },
+ {
+  "id": "el-huevo-del-dinosaurio",
+  "idioma": "es",
+  "titulo": "El huevo del dinosaurio: juego de escape para imprimir",
+  "texto": "Los niños siguen las huellas por el Valle Escondido y encuentran el huevo de mamá Lola antes de que nazca el bebé.",
+  "precio": 3,
+  "tags": [
+   "juego de escape",
+   "imprimibles",
+   "niños",
+   "cumpleaños",
+   "actividades en casa"
+  ]
+ },
+ {
+  "id": "jonas-y-el-gran-pez",
+  "idioma": "es",
+  "titulo": "Jonás y el gran pez: juego de escape cristiano para imprimir",
+  "texto": "Los niños ayudan a Jonás a encontrar su mensaje para Nínive y conocen la historia del gran pez.",
+  "precio": 3,
+  "tags": [
+   "escuela dominical",
+   "juegos cristianos",
+   "imprimibles",
+   "niños",
+   "juego de escape"
+  ]
+ },
+ {
+  "id": "la-flor-de-la-selva",
+  "idioma": "es",
+  "titulo": "La flor de la selva: juego de escape para imprimir",
+  "texto": "Los niños siguen a un tucán por la selva y encuentran la flor dorada que da luz a los animales.",
+  "precio": 3,
+  "tags": [
+   "juego de escape",
+   "imprimibles",
+   "niños",
+   "cumpleaños",
+   "actividades en casa"
+  ]
+ },
+ {
+  "id": "los-panes-y-los-peces",
+  "idioma": "es",
+  "titulo": "Los panes y los peces: juego de escape cristiano para imprimir",
+  "texto": "Los niños buscan la canasta que falta y conocen la historia del muchacho que compartió su comida.",
+  "precio": 3,
+  "tags": [
+   "escuela dominical",
+   "juegos cristianos",
+   "imprimibles",
+   "niños",
+   "juego de escape"
+  ]
+ },
+ {
+  "id": "la-corona-del-dragon",
+  "idioma": "es",
+  "titulo": "La corona del dragón: juego de escape para imprimir",
+  "texto": "Los niños recuperan la corona de Chispa, un dragón muy amable, antes de que empiece su fiesta de cumpleaños.",
+  "precio": 3,
+  "tags": [
+   "juego de escape",
+   "imprimibles",
+   "niños",
+   "cumpleaños",
+   "actividades en casa"
+  ]
+ },
+ {
+  "id": "christian-escape-games",
+  "idioma": "en",
+  "titulo": "Three Printable Christian Escape Games for Kids",
+  "texto": "A family game afternoon that ends with an open Bible. Kids follow clues around the house or classroom, solve six puzzles and find out where the prize is hidden. Each game ends with a Bible verse and four questions to talk about together.",
+  "precio": 7,
+  "tags": [
+   "sunday school",
+   "christian games",
+   "printable",
+   "kids",
+   "escape room"
+  ]
+ },
+ {
+  "id": "adventure-escape-games",
+  "idioma": "en",
+  "titulo": "Three Printable Adventure Escape Games for Kids",
+  "texto": "An hour of adventure at home, no screens needed. Kids follow clues around the house, solve six puzzles and find out where the prize is hidden.",
+  "precio": 7,
+  "tags": [
+   "escape room",
+   "printable",
+   "kids",
+   "birthday",
+   "indoor activities"
+  ]
+ },
+ {
+  "id": "daniel-and-the-lions",
+  "idioma": "en",
+  "titulo": "Daniel and the Lions: Printable Christian Escape Game for Kids",
+  "texto": "Kids help the king find his ring before sunrise and get to know the story of Daniel.",
+  "precio": 3,
+  "tags": [
+   "sunday school",
+   "christian games",
+   "printable",
+   "kids",
+   "escape room"
+  ]
+ },
+ {
+  "id": "the-dinosaur-egg",
+  "idioma": "en",
+  "titulo": "The Dinosaur Egg: Printable Escape Game for Kids",
+  "texto": "Kids follow the tracks through Hidden Valley and find Mama Lola's egg before the baby hatches.",
+  "precio": 3,
+  "tags": [
+   "escape room",
+   "printable",
+   "kids",
+   "birthday",
+   "indoor activities"
+  ]
+ },
+ {
+  "id": "jonah-and-the-big-fish",
+  "idioma": "en",
+  "titulo": "Jonah and the Big Fish: Printable Christian Escape Game for Kids",
+  "texto": "Kids help Jonah find his message for Nineveh and get to know the story of the big fish.",
+  "precio": 3,
+  "tags": [
+   "sunday school",
+   "christian games",
+   "printable",
+   "kids",
+   "escape room"
+  ]
+ },
+ {
+  "id": "the-jungle-flower",
+  "idioma": "en",
+  "titulo": "The Jungle Flower: Printable Escape Game for Kids",
+  "texto": "Kids follow a toucan through the jungle and find the golden flower that gives light to the animals.",
+  "precio": 3,
+  "tags": [
+   "escape room",
+   "printable",
+   "kids",
+   "birthday",
+   "indoor activities"
+  ]
+ },
+ {
+  "id": "the-loaves-and-the-fish",
+  "idioma": "en",
+  "titulo": "The Loaves and the Fish: Printable Christian Escape Game for Kids",
+  "texto": "Kids look for the missing basket and get to know the story of the boy who shared his food.",
+  "precio": 3,
+  "tags": [
+   "sunday school",
+   "christian games",
+   "printable",
+   "kids",
+   "escape room"
+  ]
+ },
+ {
+  "id": "the-dragons-crown",
+  "idioma": "en",
+  "titulo": "The Dragon's Crown: Printable Escape Game for Kids",
+  "texto": "Kids recover the crown of Spark, a very kind dragon, before his birthday party starts.",
+  "precio": 3,
+  "tags": [
+   "escape room",
+   "printable",
+   "kids",
+   "birthday",
+   "indoor activities"
+  ]
+ },
+ {
+  "id": "jogos-cristaos",
+  "idioma": "pt",
+  "titulo": "Três jogos de escape cristãos para imprimir",
+  "texto": "Uma tarde de jogo em família que termina com a Bíblia aberta. As crianças seguem pistas pela casa ou pela sala, resolvem seis desafios e descobrem onde o prêmio está escondido. No final há um versículo e quatro perguntas para conversar juntos.",
+  "precio": 7,
+  "tags": [
+   "escola dominical",
+   "jogos cristãos",
+   "para imprimir",
+   "crianças",
+   "jogo de escape"
+  ]
+ },
+ {
+  "id": "jogos-aventuras",
+  "idioma": "pt",
+  "titulo": "Três jogos de escape de aventura para imprimir",
+  "texto": "Uma hora de aventura em casa, sem telas. As crianças seguem pistas pela casa, resolvem seis desafios e descobrem onde o prêmio está escondido.",
+  "precio": 7,
+  "tags": [
+   "jogo de escape",
+   "para imprimir",
+   "crianças",
+   "aniversário",
+   "atividades em casa"
+  ]
+ },
+ {
+  "id": "daniel-e-os-leoes",
+  "idioma": "pt",
+  "titulo": "Daniel e os leões: jogo de escape cristão para imprimir",
+  "texto": "As crianças ajudam o rei a encontrar o anel antes que amanheça e conhecem a história de Daniel.",
+  "precio": 3,
+  "tags": [
+   "escola dominical",
+   "jogos cristãos",
+   "para imprimir",
+   "crianças",
+   "jogo de escape"
+  ]
+ },
+ {
+  "id": "o-ovo-do-dinossauro",
+  "idioma": "pt",
+  "titulo": "O ovo do dinossauro: jogo de escape para imprimir",
+  "texto": "As crianças seguem as pegadas pelo Vale Escondido e encontram o ovo da mamãe Lola antes que o bebê nasça.",
+  "precio": 3,
+  "tags": [
+   "jogo de escape",
+   "para imprimir",
+   "crianças",
+   "aniversário",
+   "atividades em casa"
+  ]
+ },
+ {
+  "id": "jonas-e-o-grande-peixe",
+  "idioma": "pt",
+  "titulo": "Jonas e o grande peixe: jogo de escape cristão para imprimir",
+  "texto": "As crianças ajudam Jonas a encontrar a sua mensagem para Nínive e conhecem a história do grande peixe.",
+  "precio": 3,
+  "tags": [
+   "escola dominical",
+   "jogos cristãos",
+   "para imprimir",
+   "crianças",
+   "jogo de escape"
+  ]
+ },
+ {
+  "id": "a-flor-da-selva",
+  "idioma": "pt",
+  "titulo": "A flor da selva: jogo de escape para imprimir",
+  "texto": "As crianças seguem um tucano pela selva e encontram a flor dourada que dá luz aos animais.",
+  "precio": 3,
+  "tags": [
+   "jogo de escape",
+   "para imprimir",
+   "crianças",
+   "aniversário",
+   "atividades em casa"
+  ]
+ },
+ {
+  "id": "os-paes-e-os-peixes",
+  "idioma": "pt",
+  "titulo": "Os pães e os peixes: jogo de escape cristão para imprimir",
+  "texto": "As crianças procuram o cesto que falta e conhecem a história do rapaz que repartiu a sua comida.",
+  "precio": 3,
+  "tags": [
+   "escola dominical",
+   "jogos cristãos",
+   "para imprimir",
+   "crianças",
+   "jogo de escape"
+  ]
+ },
+ {
+  "id": "a-coroa-do-dragao",
+  "idioma": "pt",
+  "titulo": "A coroa do dragão: jogo de escape para imprimir",
+  "texto": "As crianças recuperam a coroa de Faísca, um dragão muito gentil, antes que comece a sua festa de aniversário.",
+  "precio": 3,
+  "tags": [
+   "jogo de escape",
+   "para imprimir",
+   "crianças",
+   "aniversário",
+   "atividades em casa"
+  ]
+ }
+]
