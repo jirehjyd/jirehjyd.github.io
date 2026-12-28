@@ -58,7 +58,7 @@ section{padding-block:clamp(52px,7vw,96px)}section h2{margin-bottom:clamp(24px,3
 .fin{background:var(--c,#ffd35c);text-align:center}.fin h2{margin-bottom:24px}.fin p{max-width:36em;margin:22px auto 0}.nota{font-size:16px;margin-top:28px;max-width:46em}
 footer{padding-block:32px;font-size:16px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .barra{display:none}
-@media(max-width:699px){.cab{padding-block:12px 4px}.cab b img{width:124px}.cab nav{gap:0;margin-inline:-7px}.cab nav a{padding:10px 7px;font-size:16px}.fi .hero .gr{max-width:290px!important}.fi .hero .gr{max-width:330px;order:-1}.fi .hero .an.g{padding-bottom:36px}.fi .hero .b{display:none}.barra{display:block;position:sticky;bottom:0;z-index:9;background:#fff;padding:12px var(--m) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #14314a22}.barra .b{display:block;padding:16px}}
+@media(max-width:699px){.cab{padding-block:12px 4px}.cab b img{width:105px}.cab nav{gap:0;margin-inline:-7px}.cab nav a{padding:10px 7px;font-size:16px}.fi .hero .gr{max-width:290px!important}.fi .hero .gr{max-width:330px;order:-1}.fi .hero .an.g{padding-bottom:36px}.fi .hero .b{display:none}.barra{display:block;position:sticky;bottom:0;z-index:9;background:#fff;padding:12px var(--m) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #14314a22}.barra .b{display:block;padding:16px}}
 @media(min-width:700px){.hero .an.g{grid-template-columns:1.05fr 1fr;gap:36px;padding-block:24px 64px}.r{grid-template-columns:1fr 1fr}.pa,.hi{grid-template-columns:repeat(3,1fr)}.hi div{display:block}.hi img{width:100%;max-width:240px;margin-bottom:16px}.hi p{margin-top:6px}.li{grid-template-columns:1.4fr 1fr}.ga{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}}
 @media(min-width:700px){.r .j:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;grid-template-rows:1fr auto auto 1fr}.j:only-child .esc{grid-row:1/5}.j:only-child h3{align-self:end;font-size:clamp(26px,3.4vw,42px)}}
 @media(min-width:1000px){.r .s{grid-column:span 2}.r .p{grid-column:span 3}.r{grid-template-columns:repeat(6,1fr)}}
@@ -89,14 +89,14 @@ def tarjeta(j, t):
     return '<a class="j %s" href="%s.html" style="--c:%s"><div class="esc">%s</div><h3>%s</h3><p>%s</p><span class="pr">$%d <u>%s</u></span></a>' % ('p' if paq else 's', j['id'], color(j), dibujo(j), e(j['corto']), e(frase), j['precio'], t['paquete' if paq else 'abrir'])
 
 def cabecera(i, enlaces):
-    return '<header class="an cab"><b><a href="%s"><img src="logo.svg?v=5" alt="Jireh J&amp;D" width="144" height="84"></a></b><nav>%s</nav></header>' % (casa(i), ''.join('<a href="%s" lang="%s"%s>%s<span>%s</span></a>' % (enlaces[k], k, ' aria-current="page"' if k == i else '', bandera(k), T[k]['nombre']) for k in T))
+    return '<header class="an cab"><b><a href="%s"><img src="logo.svg?v=7" alt="Jireh J&amp;D" width="119" height="76"></a></b><nav>%s</nav></header>' % (casa(i), ''.join('<a href="%s" lang="%s"%s>%s<span>%s</span></a>' % (enlaces[k], k, ' aria-current="page"' if k == i else '', bandera(k), T[k]['nombre']) for k in T))
 
 def escribe(ruta, i, tit, desc, imagen, cuerpo, clase='', extra=''):
     cod = open('pinterest.txt').read().strip() if os.path.exists('pinterest.txt') else ''
     m = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>%s</title>' % e(tit)
     if cod: m += '<meta name="p:domain_verify" content="%s">' % e(cod, True)
     m += '<meta name="description" content="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:url" content="%s/%s"><meta name="theme-color" content="#ffd35c">' % (e(desc, True), e(tit, True), e(desc, True), imagen, SITIO, ruta)
-    m += '<link rel="icon" href="icono.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="icono.png?v=2">' + extra
+    m += '<link rel="icon" href="icono.svg?v=4" type="image/svg+xml"><link rel="apple-touch-icon" href="icono.png?v=4">' + extra
     open(ruta, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="%s"><head>%s<style>%s</style></head><body class="%s">%s</body></html>' % (i, m, CSS, clase, cuerpo))
 
 def principal(i, t, mios):
@@ -105,7 +105,7 @@ def principal(i, t, mios):
     c = '<div class="hero">%s<div class="an g"><div><h1>%s</h1><p>%s</p><a class="b" href="#juegos">%s</a>%s</div>%s</div></div>' % (cabecera(i, {k: casa(k) for k in T}), t['grande'], t['sub'], t['ver'], '<ul class="da"><li>%s</li><li>%s</li></ul>' % tuple(t['datos'][:2]), dibujo(hero, True))
     orden = sorted(mios, key=lambda j: not j['juegos'])
     c += '<main><section id="juegos" class="an"><h2>%s</h2><div class="r">%s</div></section>' % (t['juegos'], ''.join(tarjeta(j, t) for j in orden))
-    c += '<section class="como"><div class="an"><h2>%s</h2><div class="pa">%s</div></div></section></main><footer class="an"><img src="logo-color.svg" alt="Jireh J&amp;D" width="165" height="96"><span>%s</span></footer>' % (t['como'], pasos, t['pago'])
+    c += '<section class="como"><div class="an"><h2>%s</h2><div class="pa">%s</div></div></section></main><footer class="an"><img src="logo-color.svg?v=3" alt="Jireh J&amp;D" width="125" height="80"><span>%s</span></footer>' % (t['como'], pasos, t['pago'])
     escribe(casa(i), i, 'Jireh J&D: ' + t['titulo'], t['sub'], '%s/pines/%s.jpg' % (SITIO, orden[0]['id']) if orden else '', c)
 
 def ficha(j, i, t, mios, hermanas):
@@ -117,7 +117,7 @@ def ficha(j, i, t, mios, hermanas):
     c += '<section class="fin"><div class="an"><h2>%s</h2>%s<p>%s</p></div></section>' % (e(j['corto']), boton, t['pago'])
     otros = sorted([x for x in mios if x is not j], key=lambda x: not x['juegos'])[:3 if len(mios) > 3 else 2]
     if otros: c += '<section class="an"><h2>%s</h2><div class="r">%s</div></section>' % (t['otros'], ''.join(tarjeta(x, t) for x in otros))
-    c += '</main><footer class="an"><img src="logo-color.svg" alt="Jireh J&amp;D" width="165" height="96"><a href="%s">%s</a></footer><div class="barra">%s</div>' % (casa(i), t['todos'], boton)
+    c += '</main><footer class="an"><img src="logo-color.svg?v=3" alt="Jireh J&amp;D" width="125" height="80"><a href="%s">%s</a></footer><div class="barra">%s</div>' % (casa(i), t['todos'], boton)
     extra = '<meta property="og:type" content="product"><meta property="product:price:amount" content="%d.00"><meta property="product:price:currency" content="USD">' % j['precio']
     escribe(j['id'] + '.html', i, j['titulo'], j['texto'], '%s/pines/%s.jpg' % (SITIO, j['id']), c.replace('class="hero"', 'class="hero" style="--c:%s"' % color(j)).replace('class="fin"', 'class="fin" style="--c:%s"' % color(j)), 'fi', extra)
 
