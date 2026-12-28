@@ -154,12 +154,15 @@ def anuncios(i, mios):
     orden = [('g', 'invita'), (True, ''), ('g', 'como'), (False, ''), (True, 'arca'), (False, 'detectives'), ('g', 'necesitan'), (True, 'oveja'), (False, 'piratas'), ('g', 'cuando'), (True, 'belen'), (False, 'espacio'), (False, 'laberinto'), (True, 'pistas'), (True, 'diploma')]
     return temas + [general(k) if q == 'g' else ficha_(paq[q], k) for q, k in orden if paq and (q == 'g' or q in paq)]
 
+ACELERA = False   # True: completa 5 anuncios por idioma y sigue con uno por día. Encender al confirmar que Pinterest ya tomó el primero.
+
 def rss(i, t, mios, ahora):
-    """Agrega un anuncio cada dos días y escribe la lista que lee Pinterest."""
+    """Agrega un anuncio cada dos días (o cada día si ACELERA) y escribe la lista que lee Pinterest."""
     lee = email.utils.parsedate_to_datetime; F = 'pines.json'; ya = json.load(open(F)) if os.path.exists(F) else {}; lista_ = anuncios(i, mios); mias = [lee(ya[a[0]]) for a in lista_ if a[0] in ya]
-    if i not in PAUSA and (not mias or lee(ahora) - max(mias) > datetime.timedelta(hours=40)):
-        n = next((a[0] for a in lista_ if a[0] not in ya), None)
-        if n: ya[n] = ahora; json.dump(ya, open(F, 'w'), indent=1)
+    toca = not mias or lee(ahora) - max(mias) > datetime.timedelta(hours=20 if ACELERA else 40)
+    cuantos = 0 if i in PAUSA else max(5 - len(mias) if ACELERA else 0, 1 if toca else 0)
+    for n in [a[0] for a in lista_ if a[0] not in ya][:cuantos]: ya[n] = ahora
+    if cuantos: json.dump(ya, open(F, 'w'), indent=1)
     filas = [] if i in PAUSA else sorted([(ya[c], n, u, d, c) for c, n, d, u in lista_ if c in ya], key=lambda f: lee(f[0]), reverse=True)
     items = ''.join('<item><title>%s</title><link>%s</link><guid>%s</guid><pubDate>%s</pubDate><description>%s</description><enclosure url="%s/pines/%s.jpg" type="image/jpeg" length="%d"/></item>' % (e(n), u, u, f, e(d), SITIO, a, os.path.getsize('pines/%s.jpg' % a)) for f, n, u, d, a in filas)
     open('rss-%s.xml' % i, 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Jireh J&amp;D: %s</title><link>%s/%s</link><description>%s</description><language>%s</language>%s</channel></rss>' % (t['titulo'], SITIO, casa(i), t['titulo'], i, items))
