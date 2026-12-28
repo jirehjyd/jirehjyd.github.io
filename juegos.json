@@ -658,5 +658,149 @@
   "cristiano": false,
   "juegos": [],
   "nota": ""
+ },
+ {
+  "id": "taller-de-geometria",
+  "idioma": "es",
+  "titulo": "Taller de geometría para imprimir",
+  "texto": "Geometría que se recorta, se arma y se toca. Los niños construyen ocho cuerpos de papel, forman figuras con el tangram, completan dibujos como en un espejo y miden ángulos con su propio transportador.",
+  "precio": 5,
+  "tags": [
+   "geometría",
+   "imprimibles",
+   "niños",
+   "tangram",
+   "actividades en casa"
+  ],
+  "corto": "Taller de geometría",
+  "sub": "Los niños construyen ocho cuerpos de papel, forman figuras con el tangram, completan dibujos como en un espejo y miden ángulos con su propio transportador.",
+  "arte": [
+   "geometria"
+  ],
+  "paginas": 20,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "De 7 a 10 años",
+   "20 hojas en PDF",
+   "Con respuestas"
+  ],
+  "hojas": [
+   "Cuerpos para armar",
+   "Tangram",
+   "Simetría",
+   "Ángulos"
+  ],
+  "lista": [
+   "Ocho cuerpos para armar: cubo, caja del tesoro, pirámide, dado de cuatro caras, carpa, diamante, tambor y cono",
+   "Tangram de siete piezas, con seis figuras para formar",
+   "Cuatro dibujos para completar por simetría: cohete, mariposa, castillo y robot",
+   "Dos hojas de ángulos, con transportador para recortar y relojes",
+   "Dos hojas de figuras planas: nombres y lados, perímetro y área",
+   "Dos hojas de respuestas para la persona adulta"
+  ],
+  "cosas": [
+   "Impresora: 20 páginas tamaño carta, impresas al 100 %",
+   "Papel grueso o cartulina para los cuerpos, si tienen",
+   "Tijeras, pegamento, lápices y colores"
+  ],
+  "abrir": "Ver el taller"
+ },
+ {
+  "id": "hands-on-geometry",
+  "idioma": "en",
+  "titulo": "Hands-on geometry printable for kids",
+  "texto": "Geometry kids can cut, build and hold. Kids build eight paper solids, make shapes with a tangram, complete mirror drawings and measure angles with their own protractor.",
+  "precio": 5,
+  "tags": [
+   "geometry",
+   "printable",
+   "kids",
+   "tangram",
+   "homeschool"
+  ],
+  "corto": "Hands-on geometry",
+  "sub": "Kids build eight paper solids, make shapes with a tangram, complete mirror drawings and measure angles with their own protractor.",
+  "arte": [
+   "geometria"
+  ],
+  "paginas": 20,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "Ages 7 to 10",
+   "20-page PDF",
+   "Answers included"
+  ],
+  "hojas": [
+   "Solids to build",
+   "Tangram",
+   "Symmetry",
+   "Angles"
+  ],
+  "lista": [
+   "Eight solids to build: cube, treasure chest, pyramid, four-sided die, tent, diamond, drum and cone",
+   "A seven-piece tangram with six shapes to make",
+   "Four symmetry drawings to complete: rocket, butterfly, castle and robot",
+   "Two angle pages, with a cut-out protractor and clocks",
+   "Two flat-shape pages: names and sides, perimeter and area",
+   "Two answer pages for the grown-up"
+  ],
+  "cosas": [
+   "A printer: 20 letter-size pages, printed at 100%",
+   "Heavy paper or cardstock for the solids, if you have it",
+   "Scissors, glue, pencils and crayons"
+  ],
+  "abrir": "See the pages"
+ },
+ {
+  "id": "oficina-de-geometria",
+  "idioma": "pt",
+  "titulo": "Oficina de geometria para imprimir",
+  "texto": "Geometria para recortar, montar e tocar. As crianças constroem oito sólidos de papel, formam figuras com o tangram, completam desenhos como em um espelho e medem ângulos com o próprio transferidor.",
+  "precio": 5,
+  "tags": [
+   "geometria",
+   "para imprimir",
+   "crianças",
+   "tangram",
+   "atividades em casa"
+  ],
+  "corto": "Oficina de geometria",
+  "sub": "As crianças constroem oito sólidos de papel, formam figuras com o tangram, completam desenhos como em um espelho e medem ângulos com o próprio transferidor.",
+  "arte": [
+   "geometria"
+  ],
+  "paginas": 20,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "De 7 a 10 anos",
+   "20 folhas em PDF",
+   "Com respostas"
+  ],
+  "hojas": [
+   "Sólidos para montar",
+   "Tangram",
+   "Simetria",
+   "Ângulos"
+  ],
+  "lista": [
+   "Oito sólidos para montar: cubo, caixa do tesouro, pirâmide, dado de quatro faces, barraca, diamante, tambor e cone",
+   "Tangram de sete peças, com seis figuras para formar",
+   "Quatro desenhos para completar por simetria: foguete, borboleta, castelo e robô",
+   "Duas folhas de ângulos, com transferidor para recortar e relógios",
+   "Duas folhas de figuras planas: nomes e lados, perímetro e área",
+   "Duas folhas de respostas para a pessoa adulta"
+  ],
+  "cosas": [
+   "Impressora: 20 páginas tamanho carta, impressas em 100%",
+   "Papel grosso ou cartolina para os sólidos, se tiverem",
+   "Tesoura, cola, lápis e lápis de cor"
+  ],
+  "abrir": "Ver a oficina"
  }
 ]

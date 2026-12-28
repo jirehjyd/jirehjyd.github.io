@@ -8,7 +8,7 @@ from html import escape as e
 
 TIENDA = 'https://jirehjyd.gumroad.com'
 SITIO = os.environ.get('SITIO', 'https://jirehjyd.github.io')
-FONDO = {'daniel': '#f4e5bf', 'dinos': '#d5e5da', 'jonas': '#cbdfea', 'selva': '#d5e5da', 'panes': '#cbdfea', 'castillo': '#dcdfee', 'oveja': '#cbdfea', 'piratas': '#f4e5bf'}
+FONDO = {'daniel': '#f4e5bf', 'dinos': '#d5e5da', 'jonas': '#cbdfea', 'selva': '#d5e5da', 'panes': '#cbdfea', 'castillo': '#dcdfee', 'geometria': '#dfece4', 'oveja': '#cbdfea', 'piratas': '#f4e5bf'}
 T = {
     'es': dict(nombre='Español', titulo='Juegos de escape para imprimir', grande='Hay un premio escondido en la casa', sub='Los niños siguen las pistas, resuelven los acertijos y lo encuentran en equipo. Sin pantallas.', ver='Ver los juegos',
         datos=['De 7 a 10 años', '2 a 6 jugadores', '%d acertijos'], juegos='Elijan su aventura', paquete='Ver el paquete', abrir='Ver el juego', comprar='Comprar por $%d', como='Así se juega',
@@ -61,7 +61,8 @@ footer{position:relative;margin-top:calc(-1*clamp(36px,6vw,90px));color:#fbf6ea;
 @media(max-width:699px){.cab{padding-block:16px 4px}.cab b img{width:104px}.cab nav{gap:0;margin-inline:-7px}.cab nav a{padding:10px 7px;font-size:16px}.fi .hero .gr{max-width:290px!important}.fi .hero .gr{max-width:330px;order:-1}.fi .hero .an.g{padding-bottom:36px}.fi .hero .b{display:none}.barra{display:block;position:sticky;bottom:0;z-index:9;background:#fff;padding:12px var(--m) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #14314a22}.barra .b{display:block;padding:16px}}
 @media(min-width:700px){.hero .an.g{grid-template-columns:1.05fr 1fr;gap:36px;padding-block:24px 64px}.r{grid-template-columns:1fr 1fr}.pa,.hi{grid-template-columns:repeat(3,1fr)}.hi div{display:block}.hi img{width:100%;max-width:240px;margin-bottom:16px}.hi p{margin-top:6px}.li{grid-template-columns:1.4fr 1fr}.ga{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}}
 @media(min-width:700px){.r .j:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;grid-template-rows:1fr auto auto 1fr}.j:only-child .esc{grid-row:1/5}.j:only-child h3{align-self:end;font-size:clamp(26px,3.4vw,42px)}}
-@media(min-width:1000px){.r .s{grid-column:span 2}.r .p{grid-column:span 3}.r{grid-template-columns:repeat(6,1fr)}}
+@media(min-width:700px){.r .s:nth-child(3):last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;grid-template-rows:1fr auto auto 1fr}.r .s:nth-child(3):last-child .esc{grid-row:1/5}.r .s:nth-child(3):last-child h3{align-self:end;font-size:clamp(26px,3.4vw,42px)}}
+@media(min-width:1000px){.r .s{grid-column:span 2}.r .s:nth-child(3):last-child{grid-column:1/-1}.r .p{grid-column:span 3}.r{grid-template-columns:repeat(6,1fr)}}
 '''
 
 # Banderas: Costa Rica, Estados Unidos y Brasil. Dibujadas aquí porque las de emoji no se ven en Windows.
@@ -80,13 +81,13 @@ def venta(i):
 def casa(i): return 'index.html' if i == 'es' else i + '.html'
 def color(j): return FONDO.get(j['arte'][0], '#cbdfea')
 def dibujo(j, pronto=False): return '<div class="gr%s">%s</div>' % ('' if len(j['arte']) > 1 else ' u', ''.join('<img src="arte/%s.webp" alt="" width="824" height="824"%s>' % (a, '' if pronto else ' loading="lazy"') for a in j['arte']))
-def datos(j, t): return '<ul class="da">%s</ul>' % ''.join('<li>%s</li>' % x for x in (t['datos'][0], t['datos'][1], t['datos'][2] % (6 * max(1, len(j['juegos'])))))
+def datos(j, t): return '<ul class="da">%s</ul>' % ''.join('<li>%s</li>' % x for x in j.get('datos') or (t['datos'][0], t['datos'][1], t['datos'][2] % (6 * max(1, len(j['juegos'])))))
 def lista(x): return '<ul>%s</ul>' % ''.join('<li>%s</li>' % e(i) for i in x)
 def hoja(j, n, alt): return '<img class="hoja" src="hojas/%s-%d.webp?v=3" alt="%s" width="673" height="871" loading="lazy">' % (j['id'], n, e(alt, True))
 
 def tarjeta(j, t):
-    paq = len(j['juegos']) > 0; frase = j['sub'] if paq else j['texto']
-    return '<a class="j %s" href="%s.html" style="--c:%s"><div class="esc">%s</div><h3>%s</h3><p>%s</p><span class="pr">$%d <u>%s</u></span></a>' % ('p' if paq else 's', j['id'], color(j), dibujo(j), e(j['corto']), e(frase), j['precio'], t['paquete' if paq else 'abrir'])
+    paq = len(j['juegos']) > 0; frase = j['sub'] if paq or 'hojas' in j else j['texto']
+    return '<a class="j %s" href="%s.html" style="--c:%s"><div class="esc">%s</div><h3>%s</h3><p>%s</p><span class="pr">$%d <u>%s</u></span></a>' % ('p' if paq else 's', j['id'], color(j), dibujo(j), e(j['corto']), e(frase), j['precio'], j.get('abrir') or t['paquete' if paq else 'abrir'])
 
 def cabecera(i, enlaces):
     return '<header class="an cab"><b><a href="%s"><img src="logo.svg?v=12" alt="Jireh J&amp;D" width="119" height="66"></a></b><nav>%s</nav></header>' % (casa(i), ''.join('<a href="%s" lang="%s"%s>%s<span>%s</span></a>' % (enlaces[k], k, ' aria-current="page"' if k == i else '', bandera(k), T[k]['nombre']) for k in T))
@@ -100,7 +101,8 @@ def escribe(ruta, i, tit, desc, imagen, cuerpo, clase='', extra=''):
     open(ruta, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="%s"><head>%s<style>%s</style></head><body class="%s">%s</body></html>' % (i, m, CSS, clase, cuerpo))
 
 def principal(i, t, mios):
-    pasos = ''.join('<div><div class="h">%s</div><h3>%s</h3><p>%s</p></div>' % (hoja(mios[-1], n, a), a, b) for n, (a, b) in zip((1, 2, 4), t['pasos'])) if mios else ''
+    muestra = [j for j in mios if 'hojas' not in j][-1:]   # la hoja de ejemplo sale de un juego de escape
+    pasos = ''.join('<div><div class="h">%s</div><h3>%s</h3><p>%s</p></div>' % (hoja(muestra[0], n, a), a, b) for n, (a, b) in zip((1, 2, 4), t['pasos'])) if muestra else ''
     hero = {'arte': ['piratas', 'oveja', 'espacio'], 'juegos': [1]}
     c = '<div class="hero">%s<div class="an g"><div><h1>%s</h1><p>%s</p><a class="b" href="#juegos">%s</a>%s</div>%s</div></div>' % (cabecera(i, {k: casa(k) for k in T}), t['grande'], t['sub'], t['ver'], '<ul class="da"><li>%s</li><li>%s</li></ul>' % tuple(t['datos'][:2]), dibujo(hero, True))
     orden = sorted(mios, key=lambda j: not j['juegos'])
@@ -111,9 +113,9 @@ def principal(i, t, mios):
 def ficha(j, i, t, mios, hermanas):
     paq = bool(j['juegos']); boton = '<a class="b" href="%s/l/%s">%s</a>' % (TIENDA, j['id'], t['comprar'] % j['precio'])
     c = '<div class="hero">%s<div class="an g"><div><h1>%s</h1><p>%s</p>%s%s</div>%s</div></div><main>' % (cabecera(i, hermanas), e(j['corto']), e(j['texto']), boton, datos(j, t), dibujo(j, True))
-    c += '<section class="an"><h2>%s</h2><div class="ga">%s</div></section>' % (t['dentro'], ''.join('<figure>%s<figcaption>%s</figcaption></figure>' % (hoja(j, n + 1, x), x) for n, x in enumerate(t['hojas'])))
+    c += '<section class="an"><h2>%s</h2><div class="ga">%s</div></section>' % (t['dentro'], ''.join('<figure>%s<figcaption>%s</figcaption></figure>' % (hoja(j, n + 1, x), x) for n, x in enumerate(j.get('hojas') or t['hojas'])))
     if paq: c += '<section class="como"><div class="an"><h2>%s</h2><div class="hi">%s</div></div></section>' % (t['tres'], ''.join('<div><img src="arte/%s.webp" alt="" width="824" height="824" loading="lazy"><h3>%s</h3><p>%s</p></div>' % (a, e(b), e(d[0].upper() + d[1:])) for a, b, d in j['juegos']))
-    c += '<section class="an"><div class="li"><div><h2>%s</h2>%s</div><div><h2>%s</h2>%s</div></div>%s</section>' % (t['traen' if paq else 'trae'], lista(t['lista'] + ([t['biblia']] if j['cristiano'] else [])), t['necesitan'], lista([t['cosas'][1 if paq else 0] % j['paginas']] + t['cosas'][2:]), '<p class="nota">%s</p>' % e(j['nota']) if j['nota'] else '')
+    c += '<section class="an"><div class="li"><div><h2>%s</h2>%s</div><div><h2>%s</h2>%s</div></div>%s</section>' % (t['traen' if paq else 'trae'], lista(j.get('lista') or t['lista'] + ([t['biblia']] if j['cristiano'] else [])), t['necesitan'], lista(j.get('cosas') or [t['cosas'][1 if paq else 0] % j['paginas']] + t['cosas'][2:]), '<p class="nota">%s</p>' % e(j['nota']) if j['nota'] else '')
     c += '<section class="fin"><div class="an"><h2>%s</h2>%s<p>%s</p></div></section>' % (e(j['corto']), boton, t['pago'])
     otros = sorted([x for x in mios if x is not j], key=lambda x: not x['juegos'])[:3 if len(mios) > 3 else 2]
     if otros: c += '<section class="an"><h2>%s</h2><div class="r">%s</div></section>' % (t['otros'], ''.join(tarjeta(x, t) for x in otros))
