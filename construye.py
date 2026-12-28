@@ -121,7 +121,7 @@ def ficha(j, i, t, mios, hermanas):
     extra = '<meta property="og:type" content="product"><meta property="product:price:amount" content="%d.00"><meta property="product:price:currency" content="USD">' % j['precio']
     escribe(j['id'] + '.html', i, j['titulo'], j['texto'], '%s/pines/%s.jpg' % (SITIO, j['id']), c, 'fi', extra)
 
-PAUSA = ('en', 'pt')   # idiomas que todavía no reciben anuncios (hasta limpiar su tablero)
+PAUSA = ('pt',)   # idiomas que todavía no reciben anuncios (hasta limpiar su tablero)
 LINEA = {   # clave: título y texto del anuncio en cada idioma
  'invita': {'es': ('Hay un premio escondido en la casa', 'Juegos de escape para imprimir: los niños siguen las pistas, resuelven los acertijos y encuentran el premio en equipo. Sin pantallas.'), 'en': ('There is a prize hidden in the house', 'Printable escape games for kids: they follow the clues, solve the puzzles and find the prize as a team. No screens.'), 'pt': ('Há um prêmio escondido em casa', 'Jogos de escape para imprimir: as crianças seguem as pistas, resolvem os desafios e encontram o prêmio em equipe. Sem telas.')},
  'como': {'es': ('Cómo se juega un juego de escape en casa', 'Imprimen el PDF, una persona adulta esconde el premio y los niños resuelven seis acertijos para encontrarlo.'), 'en': ('How to play an escape game at home', 'Print the PDF, a grown-up hides the prize and the kids solve six puzzles to find it.'), 'pt': ('Como jogar um jogo de escape em casa', 'Imprimem o PDF, uma pessoa adulta esconde o prêmio e as crianças resolvem seis desafios para encontrá-lo.')},
