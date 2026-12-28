@@ -126,17 +126,19 @@ def extras(j, t):
     may = lambda x: x[0].upper() + x[1:]
     return [(k, n, '%s %s' % (may(d), j['titulo'] + '.')) for k, n, d in j['juegos']] + [('como', '%s: %s' % (j['corto'], t['como'].lower()), ' '.join('%s: %s' % (a, b) for a, b in t['pasos']))]
 
+PAUSA = True   # True: Pinterest no recibe anuncios nuevos
+
 def turno(mios, t, fechas, ahora):
     """Cada dos días agrega un anuncio más por idioma, para que Pinterest publique poco a poco."""
     lee = email.utils.parsedate_to_datetime; claves = [(j['id'] + '--' + k) for n in range(9) for j in mios for k in [x[0] for x in extras(j, t)][n:n + 1]]
     ya = [lee(fechas[c]) for c in claves if c in fechas]
-    if not ya or lee(ahora) - max(ya) > datetime.timedelta(hours=40):
+    if not PAUSA and (not ya or lee(ahora) - max(ya) > datetime.timedelta(hours=40)):
         for c in claves:
             if c not in fechas and os.path.exists('pines/%s.jpg' % c): fechas[c] = ahora; break
 
 def rss(i, t, mios, fechas):
     filas = []
-    for j in mios:
+    for j in ([] if PAUSA else mios):
         u = '%s/%s.html' % (SITIO, j['id']); filas.append((fechas[j['id']], j['titulo'], u, j['texto'], j['id']))
         filas += [(fechas[j['id'] + '--' + k], n, u + '?ver=' + k, d, j['id'] + '--' + k) for k, n, d in extras(j, t) if j['id'] + '--' + k in fechas]
     filas.sort(key=lambda f: email.utils.parsedate_to_datetime(f[0]), reverse=True)
