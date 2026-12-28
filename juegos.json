@@ -11,7 +11,34 @@
    "imprimibles",
    "niños",
    "juego de escape"
-  ]
+  ],
+  "corto": "Tres juegos de escape cristianos",
+  "sub": "Para imprimir y jugar en familia o en la escuela dominical",
+  "arte": [
+   "oveja",
+   "arca",
+   "belen"
+  ],
+  "paginas": 13,
+  "cristiano": true,
+  "juegos": [
+   [
+    "arca",
+    "La paloma del arca",
+    "ayudan a Noé a encontrar la paloma antes de que llueva."
+   ],
+   [
+    "oveja",
+    "La oveja perdida",
+    "acompañan al pastor a buscar la oveja que le falta."
+   ],
+   [
+    "belen",
+    "La estrella de Belén",
+    "buscan la estrella del pesebre para celebrar el nacimiento de Jesús."
+   ]
+  ],
+  "nota": "La búsqueda de la paloma y la de la estrella son historias inventadas para el juego, inspiradas en los relatos bíblicos. Los versículos son de la Reina-Valera 1909."
  },
  {
   "id": "juegos-aventuras",
@@ -25,7 +52,34 @@
    "niños",
    "cumpleaños",
    "actividades en casa"
-  ]
+  ],
+  "corto": "Tres juegos de escape de aventuras",
+  "sub": "Para cumpleaños, tardes de lluvia y vacaciones",
+  "arte": [
+   "piratas",
+   "detectives",
+   "espacio"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [
+   [
+    "detectives",
+    "El caso del diamante azul",
+    "un equipo de detectives busca la joya del museo."
+   ],
+   [
+    "piratas",
+    "El mapa del capitán Barbacoral",
+    "una tripulación pirata sigue el rastro de un tesoro."
+   ],
+   [
+    "espacio",
+    "Rescate en el planeta Lumo",
+    "unos astronautas recuperan el cristal de su nave."
+   ]
+  ],
+  "nota": ""
  },
  {
   "id": "daniel-y-los-leones",
@@ -39,7 +93,16 @@
    "imprimibles",
    "niños",
    "juego de escape"
-  ]
+  ],
+  "corto": "Daniel y los leones",
+  "sub": "Juego de escape cristiano para imprimir",
+  "arte": [
+   "daniel"
+  ],
+  "paginas": 13,
+  "cristiano": true,
+  "juegos": [],
+  "nota": "La búsqueda es una historia inventada para el juego, inspirada en el relato bíblico. El versículo es de la Reina-Valera 1909."
  },
  {
   "id": "el-huevo-del-dinosaurio",
@@ -53,7 +116,16 @@
    "niños",
    "cumpleaños",
    "actividades en casa"
-  ]
+  ],
+  "corto": "El huevo del dinosaurio",
+  "sub": "Juego de escape para imprimir",
+  "arte": [
+   "dinos"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": ""
  },
  {
   "id": "jonas-y-el-gran-pez",
@@ -67,7 +139,16 @@
    "imprimibles",
    "niños",
    "juego de escape"
-  ]
+  ],
+  "corto": "Jonás y el gran pez",
+  "sub": "Juego de escape cristiano para imprimir",
+  "arte": [
+   "jonas"
+  ],
+  "paginas": 13,
+  "cristiano": true,
+  "juegos": [],
+  "nota": "La búsqueda es una historia inventada para el juego, inspirada en el relato bíblico. El versículo es de la Reina-Valera 1909."
  },
  {
   "id": "la-flor-de-la-selva",
@@ -81,7 +162,16 @@
    "niños",
    "cumpleaños",
    "actividades en casa"
-  ]
+  ],
+  "corto": "La flor de la selva",
+  "sub": "Juego de escape para imprimir",
+  "arte": [
+   "selva"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": ""
  },
  {
   "id": "los-panes-y-los-peces",
@@ -95,7 +185,16 @@
    "imprimibles",
    "niños",
    "juego de escape"
-  ]
+  ],
+  "corto": "Los panes y los peces",
+  "sub": "Juego de escape cristiano para imprimir",
+  "arte": [
+   "panes"
+  ],
+  "paginas": 13,
+  "cristiano": true,
+  "juegos": [],
+  "nota": "La búsqueda es una historia inventada para el juego, inspirada en el relato bíblico. El versículo es de la Reina-Valera 1909."
  },
  {
   "id": "la-corona-del-dragon",
@@ -109,7 +208,16 @@
    "niños",
    "cumpleaños",
    "actividades en casa"
-  ]
+  ],
+  "corto": "La corona del dragón",
+  "sub": "Juego de escape para imprimir",
+  "arte": [
+   "castillo"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": ""
  },
  {
   "id": "christian-escape-games",
@@ -123,7 +231,34 @@
    "printable",
    "kids",
    "escape room"
-  ]
+  ],
+  "corto": "Three Christian Escape Games",
+  "sub": "Print and play at home or in Sunday school",
+  "arte": [
+   "oveja",
+   "arca",
+   "belen"
+  ],
+  "paginas": 13,
+  "cristiano": true,
+  "juegos": [
+   [
+    "arca",
+    "The Dove and the Ark",
+    "help Noah find the missing dove before it rains."
+   ],
+   [
+    "oveja",
+    "The Lost Sheep",
+    "join the shepherd and look for the one sheep that is missing."
+   ],
+   [
+    "belen",
+    "The Star of Bethlehem",
+    "find the nativity star to celebrate the birth of Jesus."
+   ]
+  ],
+  "nota": "The missing dove and the missing star are made-up stories for the game, inspired by the Bible accounts. Verses are from the World English Bible."
  },
  {
   "id": "adventure-escape-games",
@@ -137,7 +272,34 @@
    "kids",
    "birthday",
    "indoor activities"
-  ]
+  ],
+  "corto": "Three Adventure Escape Games",
+  "sub": "For birthdays, rainy days and vacations",
+  "arte": [
+   "piratas",
+   "detectives",
+   "espacio"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [
+   [
+    "detectives",
+    "The Case of the Blue Diamond",
+    "a team of detectives looks for the museum's missing jewel."
+   ],
+   [
+    "piratas",
+    "Captain Coralbeard's Map",
+    "a pirate crew follows the trail of a treasure."
+   ],
+   [
+    "espacio",
+    "Rescue on Planet Lumo",
+    "astronauts recover the crystal that powers their ship."
+   ]
+  ],
+  "nota": ""
  },
  {
   "id": "daniel-and-the-lions",
@@ -151,7 +313,16 @@
    "printable",
    "kids",
    "escape room"
-  ]
+  ],
+  "corto": "Daniel and the Lions",
+  "sub": "Printable Christian escape game for kids",
+  "arte": [
+   "daniel"
+  ],
+  "paginas": 13,
+  "cristiano": true,
+  "juegos": [],
+  "nota": "The search is a made-up story for the game, inspired by the Bible account. The verse is from the World English Bible."
  },
  {
   "id": "the-dinosaur-egg",
@@ -165,7 +336,16 @@
    "kids",
    "birthday",
    "indoor activities"
-  ]
+  ],
+  "corto": "The Dinosaur Egg",
+  "sub": "Printable escape game for kids",
+  "arte": [
+   "dinos"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": ""
  },
  {
   "id": "jonah-and-the-big-fish",
@@ -179,7 +359,16 @@
    "printable",
    "kids",
    "escape room"
-  ]
+  ],
+  "corto": "Jonah and the Big Fish",
+  "sub": "Printable Christian escape game for kids",
+  "arte": [
+   "jonas"
+  ],
+  "paginas": 13,
+  "cristiano": true,
+  "juegos": [],
+  "nota": "The search is a made-up story for the game, inspired by the Bible account. The verse is from the World English Bible."
  },
  {
   "id": "the-jungle-flower",
@@ -193,7 +382,16 @@
    "kids",
    "birthday",
    "indoor activities"
-  ]
+  ],
+  "corto": "The Jungle Flower",
+  "sub": "Printable escape game for kids",
+  "arte": [
+   "selva"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": ""
  },
  {
   "id": "the-loaves-and-the-fish",
@@ -207,7 +405,16 @@
    "printable",
    "kids",
    "escape room"
-  ]
+  ],
+  "corto": "The Loaves and the Fish",
+  "sub": "Printable Christian escape game for kids",
+  "arte": [
+   "panes"
+  ],
+  "paginas": 13,
+  "cristiano": true,
+  "juegos": [],
+  "nota": "The search is a made-up story for the game, inspired by the Bible account. The verse is from the World English Bible."
  },
  {
   "id": "the-dragons-crown",
@@ -221,7 +428,16 @@
    "kids",
    "birthday",
    "indoor activities"
-  ]
+  ],
+  "corto": "The Dragon's Crown",
+  "sub": "Printable escape game for kids",
+  "arte": [
+   "castillo"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": ""
  },
  {
   "id": "jogos-cristaos",
@@ -235,7 +451,34 @@
    "para imprimir",
    "crianças",
    "jogo de escape"
-  ]
+  ],
+  "corto": "Três jogos de escape cristãos",
+  "sub": "Para imprimir e jogar em família ou na escola dominical",
+  "arte": [
+   "oveja",
+   "arca",
+   "belen"
+  ],
+  "paginas": 13,
+  "cristiano": true,
+  "juegos": [
+   [
+    "arca",
+    "A pomba da arca",
+    "ajudam Noé a encontrar a pomba antes que chova."
+   ],
+   [
+    "oveja",
+    "A ovelha perdida",
+    "acompanham o pastor na busca da ovelha que falta."
+   ],
+   [
+    "belen",
+    "A estrela de Belém",
+    "procuram a estrela do presépio para celebrar o nascimento de Jesus."
+   ]
+  ],
+  "nota": "A busca da pomba e a da estrela são histórias inventadas para o jogo, inspiradas nos relatos bíblicos. Os versículos são da Tradução Brasileira."
  },
  {
   "id": "jogos-aventuras",
@@ -249,7 +492,34 @@
    "crianças",
    "aniversário",
    "atividades em casa"
-  ]
+  ],
+  "corto": "Três jogos de escape de aventura",
+  "sub": "Para aniversários, tardes de chuva e férias",
+  "arte": [
+   "piratas",
+   "detectives",
+   "espacio"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [
+   [
+    "detectives",
+    "O caso do diamante azul",
+    "uma equipe de detetives procura a joia do museu."
+   ],
+   [
+    "piratas",
+    "O mapa do capitão Barbacoral",
+    "uma tripulação pirata segue o rastro de um tesouro."
+   ],
+   [
+    "espacio",
+    "Resgate no planeta Lumo",
+    "astronautas recuperam o cristal da sua nave."
+   ]
+  ],
+  "nota": ""
  },
  {
   "id": "daniel-e-os-leoes",
@@ -263,7 +533,16 @@
    "para imprimir",
    "crianças",
    "jogo de escape"
-  ]
+  ],
+  "corto": "Daniel e os leões",
+  "sub": "Jogo de escape cristão para imprimir",
+  "arte": [
+   "daniel"
+  ],
+  "paginas": 13,
+  "cristiano": true,
+  "juegos": [],
+  "nota": "A busca é uma história inventada para o jogo, inspirada no relato bíblico. O versículo é da Tradução Brasileira."
  },
  {
   "id": "o-ovo-do-dinossauro",
@@ -277,7 +556,16 @@
    "crianças",
    "aniversário",
    "atividades em casa"
-  ]
+  ],
+  "corto": "O ovo do dinossauro",
+  "sub": "Jogo de escape para imprimir",
+  "arte": [
+   "dinos"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": ""
  },
  {
   "id": "jonas-e-o-grande-peixe",
@@ -291,7 +579,16 @@
    "para imprimir",
    "crianças",
    "jogo de escape"
-  ]
+  ],
+  "corto": "Jonas e o grande peixe",
+  "sub": "Jogo de escape cristão para imprimir",
+  "arte": [
+   "jonas"
+  ],
+  "paginas": 13,
+  "cristiano": true,
+  "juegos": [],
+  "nota": "A busca é uma história inventada para o jogo, inspirada no relato bíblico. O versículo é da Tradução Brasileira."
  },
  {
   "id": "a-flor-da-selva",
@@ -305,7 +602,16 @@
    "crianças",
    "aniversário",
    "atividades em casa"
-  ]
+  ],
+  "corto": "A flor da selva",
+  "sub": "Jogo de escape para imprimir",
+  "arte": [
+   "selva"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": ""
  },
  {
   "id": "os-paes-e-os-peixes",
@@ -319,7 +625,16 @@
    "para imprimir",
    "crianças",
    "jogo de escape"
-  ]
+  ],
+  "corto": "Os pães e os peixes",
+  "sub": "Jogo de escape cristão para imprimir",
+  "arte": [
+   "panes"
+  ],
+  "paginas": 13,
+  "cristiano": true,
+  "juegos": [],
+  "nota": "A busca é uma história inventada para o jogo, inspirada no relato bíblico. O versículo é da Tradução Brasileira."
  },
  {
   "id": "a-coroa-do-dragao",
@@ -333,6 +648,15 @@
    "crianças",
    "aniversário",
    "atividades em casa"
-  ]
+  ],
+  "corto": "A coroa do dragão",
+  "sub": "Jogo de escape para imprimir",
+  "arte": [
+   "castillo"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": ""
  }
 ]

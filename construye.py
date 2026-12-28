@@ -1,27 +1,138 @@
-"""Arma la página pública y las listas (RSS) que lee Pinterest. Solo incluye los juegos que ya están a la venta en Gumroad."""
-import datetime, email.utils, html, json, os, sys, urllib.request
-TIENDA = 'https://jirehjyd.gumroad.com'; SITIO = os.environ.get('SITIO', 'https://jirehjyd.github.io')
-T = {'es': ('Juegos de escape para imprimir', 'Ver y comprar', 'Todos los juegos', 'Español'), 'en': ('Printable escape games for kids', 'See and buy', 'All the games', 'English'), 'pt': ('Jogos de escape para imprimir', 'Ver e comprar', 'Todos os jogos', 'Português')}
-CSS = 'body{margin:0;font-family:Arial,sans-serif;color:#22303c;background:#eef4fa}main{max-width:960px;margin:auto;padding:24px 16px}h1{color:#1c5c8c;font-size:28px;margin:0 0 16px}nav a{margin-right:16px}a{color:#1c5c8c}.r{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:24px}.r a{background:#fff;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit}.r img{width:100%;display:block}.r span{display:block;padding:12px}.f{max-width:480px;margin:auto}.f img{width:100%;border-radius:12px;margin:0 0 16px}.f p{line-height:1.5}.b{display:block;background:#1c5c8c;color:#fff;text-align:center;padding:16px;border-radius:12px;text-decoration:none;font-weight:bold;margin:24px 0}'
+"""Arma la página pública y las listas (RSS) que lee Pinterest. Solo incluye los juegos que ya están a la venta en Gumroad.
+
+Uso:  python3 construye.py            consulta Gumroad y arma todo
+      python3 construye.py --todos    vista previa con los 24 juegos (no publicar)
+"""
+import datetime, email.utils, json, os, sys, urllib.request
+from html import escape as e
+
+TIENDA = 'https://jirehjyd.gumroad.com'
+SITIO = os.environ.get('SITIO', 'https://jirehjyd.github.io')
+FONDO = {'daniel': '#ffd35c', 'dinos': '#a8dc6c', 'jonas': '#ffc3d0', 'selva': '#ffd35c', 'panes': '#8fd3f5', 'castillo': '#ffc3d0', 'oveja': '#8fd3f5', 'piratas': '#ffd35c'}
+T = {
+    'es': dict(nombre='Español', titulo='Juegos de escape para imprimir', grande='Hay un premio escondido en la casa', sub='Los niños siguen las pistas, resuelven los acertijos y lo encuentran en equipo. Sin pantallas.', ver='Ver los juegos',
+        datos=['De 7 a 10 años', '2 a 6 jugadores', '%d acertijos'], juegos='Elijan su aventura', paquete='Ver el paquete', abrir='Ver el juego', comprar='Comprar por $%d', como='Así se juega',
+        pasos=[('Imprimir', 'Descargan el PDF y lo imprimen en casa, a color o en blanco y negro.'), ('Esconder', 'Una persona adulta esconde el premio y coloca las pistas. La guía dice dónde va cada una.'), ('Jugar', 'Cada acertijo da una letra. Con las seis se abre el candado y aparece el premio.')],
+        dentro='Así se ve por dentro', tres='Las tres historias', trae='Qué trae', traen='Qué trae cada juego', lista=['Guía rápida para la persona adulta', 'Carta de la misión', 'Seis acertijos: mensaje en clave, laberinto, sopa de letras, números, pistas y mapa', 'Candado final y diploma', 'Soluciones y ayudas'], biblia='Hoja para conversar en familia, con versículo y lectura bíblica',
+        necesitan='Lo que necesitan', cosas=['Impresora: %d páginas tamaño carta', 'Impresora: %d páginas tamaño carta por juego', 'Lápices, borrador y un reloj', 'Un premio para esconder'], pago='El pago se hace en Gumroad y el PDF se descarga de inmediato. No se envía nada por correo.', otros='Más aventuras', hojas=['Portada', 'Laberinto', 'Pistas y lógica', 'Diploma'], todos='Todos los juegos'),
+    'en': dict(nombre='English', titulo='Printable escape games for kids', grande='There is a prize hidden in the house', sub='Kids follow the clues, solve the puzzles and find it as a team. No screens.', ver='See the games',
+        datos=['Ages 7 to 10', '2 to 6 players', '%d puzzles'], juegos='Pick your adventure', paquete='See the pack', abrir='See the game', comprar='Buy for $%d', como='How to play',
+        pasos=[('Print', 'Download the PDF and print it at home, in color or black and white.'), ('Hide', 'A grown-up hides the prize and places the clues. The guide says where each one goes.'), ('Play', 'Each puzzle gives a letter. All six open the lock and lead to the prize.')],
+        dentro='A look inside', tres='The three stories', trae='What is included', traen='What each game includes', lista=['Quick guide for the grown-up', 'Mission letter', 'Six puzzles: secret code, maze, word search, numbers, clues and map', 'Final lock and certificate', 'Solutions and hints'], biblia='Family talk page with a Bible verse and a reading',
+        necesitan='What you need', cosas=['A printer: %d letter-size pages', 'A printer: %d letter-size pages per game', 'Pencils, an eraser and a timer', 'A prize to hide'], pago='You pay on Gumroad and download the PDF right away. Nothing is shipped.', otros='More adventures', hojas=['Cover', 'Maze', 'Clues and logic', 'Certificate'], todos='All the games'),
+    'pt': dict(nombre='Português', titulo='Jogos de escape para imprimir', grande='Há um prêmio escondido em casa', sub='As crianças seguem as pistas, resolvem os desafios e o encontram em equipe. Sem telas.', ver='Ver os jogos',
+        datos=['De 7 a 10 anos', '2 a 6 jogadores', '%d desafios'], juegos='Escolham a sua aventura', paquete='Ver o pacote', abrir='Ver o jogo', comprar='Comprar por $%d', como='Como se joga',
+        pasos=[('Imprimir', 'Baixam o PDF e imprimem em casa, em cores ou em preto e branco.'), ('Esconder', 'Uma pessoa adulta esconde o prêmio e coloca as pistas. O guia diz onde vai cada uma.'), ('Jogar', 'Cada desafio dá uma letra. Com as seis, o cadeado se abre e o prêmio aparece.')],
+        dentro='Veja por dentro', tres='As três histórias', trae='O que vem', traen='O que vem em cada jogo', lista=['Guia rápido para a pessoa adulta', 'Carta da missão', 'Seis desafios: mensagem em código, labirinto, caça-palavras, números, pistas e mapa', 'Cadeado final e diploma', 'Soluções e dicas'], biblia='Folha para conversar em família, com versículo e leitura bíblica',
+        necesitan='O que precisam', cosas=['Impressora: %d páginas tamanho carta', 'Impressora: %d páginas tamanho carta por jogo', 'Lápis, borracha e um relógio', 'Um prêmio para esconder'], pago='O pagamento é feito no Gumroad e o PDF é baixado na hora. Nada é enviado pelo correio.', otros='Mais aventuras', hojas=['Capa', 'Labirinto', 'Pistas e lógica', 'Diploma'], todos='Todos os jogos')}
+
+CSS = '''
+:root{color-scheme:light;--t:#14314a;--r:#d42a4c;--m:clamp(20px,5vw,64px)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--t);background:#fff;font-size:18px;line-height:1.5}
+img{display:block;max-width:100%;height:auto}a{color:inherit}h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,80px);letter-spacing:-.03em}h2{font-size:clamp(30px,4.2vw,50px);letter-spacing:-.025em}h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.01em}
+a:focus-visible{outline:4px solid var(--t);outline-offset:3px}
+.an{max-width:1240px;margin:auto;padding-inline:var(--m)}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;padding-block:14px}
+.cab b a{font-size:22px;text-decoration:none}.cab nav{display:flex;gap:4px;margin-inline:-10px}.cab nav a{padding:10px;font-size:16px;text-underline-offset:4px}.cab nav a[aria-current]{font-weight:bold;text-decoration:none}
+.b{display:inline-block;background:var(--r);color:#fff;font-weight:bold;font-size:20px;line-height:1.2;text-align:center;text-decoration:none;padding:18px 32px;border-radius:99px;transition:transform .15s,background .15s}
+@media(hover:hover){.b:hover{background:#b01f3d;transform:translateY(-2px)}.j:hover .esc img{transform:translateY(-6px) rotate(-2deg)}}
+.hero{background:var(--c,#ffd35c);overflow:hidden}
+.hero .an.g{display:grid;gap:20px;padding-block:8px 48px;align-items:center}
+.hero p{font-size:clamp(18px,1.8vw,22px);max-width:34em;margin-top:18px}.hero .b{margin-top:26px}
+.da{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px;font-weight:bold}
+.gr{position:relative;aspect-ratio:1/.86;width:100%;max-width:620px;margin:auto}.gr img{position:absolute;width:58%}
+.gr img:nth-child(1){width:66%;left:17%;top:0;z-index:2}.gr img:nth-child(2){left:-3%;bottom:0;width:50%;z-index:3}.gr img:nth-child(3){right:-3%;bottom:0;width:50%;z-index:3}
+.gr.u{aspect-ratio:1}.gr.u img{width:100%;left:0}
+@keyframes flota{50%{transform:translateY(-10px)}}@media(prefers-reduced-motion:no-preference){.hero .gr img{animation:flota 6s ease-in-out infinite}.hero .gr img:nth-child(2){animation-delay:-2s}.hero .gr img:nth-child(3){animation-delay:-4s}}
+section{padding-block:clamp(52px,7vw,96px)}section h2{margin-bottom:clamp(24px,3.4vw,44px)}
+.r{display:grid;gap:44px 28px;grid-template-columns:1fr}
+.j{text-decoration:none;display:flex;flex-direction:column}.esc{background:var(--c);border-radius:28px;padding:22px;overflow:hidden}.esc .gr{max-width:440px}.esc img{transition:transform .25s}
+.j h3{margin-top:18px}.j p{margin-top:8px}.j .pr{margin-top:14px;font-weight:bold;font-size:20px;display:flex;gap:16px;align-items:baseline}.pr u{color:var(--r);text-underline-offset:5px;text-decoration-thickness:2px}
+.como{background:#dff2fc}.pa{display:grid;gap:40px 32px}.pa .h{height:250px;overflow:hidden;margin-bottom:20px;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent);padding:12px 24px 0}.pa .h img{width:min(100%,280px);margin:auto;transform:rotate(-3deg)}.pa>div:nth-child(2) .h img{transform:rotate(2deg)}.pa p{margin-top:8px}
+.hoja{border-radius:8px;box-shadow:0 2px 4px #14314a22,0 12px 28px #14314a22}
+.ga{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--m)*-1);padding:6px var(--m) 34px;scroll-padding:var(--m)}.ga figure{margin:0;flex:0 0 min(72%,300px);scroll-snap-align:start}.ga figcaption{margin-top:14px;font-weight:bold;text-align:center}
+.hi{display:grid;gap:36px 28px}.hi div{display:grid;grid-template-columns:112px 1fr;gap:4px 18px;align-items:center}.hi img{grid-row:1/3}.hi h3{align-self:end}.hi p{align-self:start}
+.li{display:grid;gap:44px 64px}.li h2{font-size:clamp(26px,3vw,36px);margin-bottom:18px}.li ul{padding-left:1.2em}.li li{margin-bottom:10px;padding-left:4px}.li li::marker{color:var(--r)}
+.fin{background:var(--c,#ffd35c);text-align:center}.fin h2{margin-bottom:24px}.fin p{max-width:36em;margin:22px auto 0}.nota{font-size:16px;margin-top:28px;max-width:46em}
+footer{padding-block:32px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.barra{display:none}
+@media(max-width:699px){.fi .hero .gr{max-width:330px;order:-1}.fi .hero .an.g{padding-bottom:36px}.fi .hero .b{display:none}.cab nav a{padding:10px 7px;font-size:15px}.cab b a{font-size:20px}.barra{display:block;position:sticky;bottom:0;z-index:9;background:#fff;padding:12px var(--m) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #14314a22}.barra .b{display:block;padding:16px}}
+@media(min-width:700px){.hero .an.g{grid-template-columns:1.05fr 1fr;gap:36px;padding-block:24px 64px}.r{grid-template-columns:1fr 1fr}.pa,.hi{grid-template-columns:repeat(3,1fr)}.hi div{display:block}.hi img{width:100%;max-width:240px;margin-bottom:16px}.hi p{margin-top:6px}.li{grid-template-columns:1.4fr 1fr}.ga{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}}
+@media(min-width:700px){.r .j:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;grid-template-rows:1fr auto auto 1fr}.j:only-child .esc{grid-row:1/5}.j:only-child h3{align-self:end;font-size:clamp(26px,3.4vw,42px)}}
+@media(min-width:1000px){.r .s{grid-column:span 2}.r .p{grid-column:span 3}.r{grid-template-columns:repeat(6,1fr)}}
+'''
+
+
 def venta(i):
     try:
         with urllib.request.urlopen(urllib.request.Request('%s/l/%s' % (TIENDA, i), headers={'User-Agent': 'Mozilla/5.0'}), timeout=40) as r: return r.status == 200
-    except OSError as e: print('Todavía no:', i, e); return False
-def pagina(idioma, tit, cuerpo, cab=''): return '<!DOCTYPE html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><!--PINTEREST-->%s<style>%s</style></head><body><main>%s</main></body></html>' % (idioma, html.escape(tit), cab, CSS, cuerpo)
-def escribe(r, t):
-    cod = open('pinterest.txt').read().strip() if os.path.exists('pinterest.txt') else ''; open(r, 'w', encoding='utf-8').write(t.replace('<!--PINTEREST-->', '<meta name="p:domain_verify" content="%s">' % html.escape(cod) if cod else ''))
-js = json.load(open('juegos.json', encoding='utf-8')); fechas = json.load(open('fechas.json')) if os.path.exists('fechas.json') else {}
-for j in js:
-    if j['id'] not in fechas and venta(j['id']): fechas[j['id']] = email.utils.format_datetime(datetime.datetime.now(datetime.timezone.utc))
-json.dump(fechas, open('fechas.json', 'w'), indent=1); js = [j for j in js if j['id'] in fechas]; js.sort(key=lambda j: email.utils.parsedate_to_datetime(fechas[j['id']]), reverse=True)
-nav = '<nav>' + ''.join('<a href="%s">%s</a>' % ('index.html' if i == 'es' else i + '.html', T[i][3]) for i in T) + '</nav>'
-for i, (tit, boton, todos, _) in T.items():
-    mios = [j for j in js if j['idioma'] == i]; casa = 'index.html' if i == 'es' else i + '.html'; items = ''
-    escribe(casa, pagina(i, 'Jireh J&D: ' + tit, '<h1>Jireh J&amp;D: %s</h1>%s<div class="r">%s</div>' % (tit, nav, ''.join('<a href="%s.html"><img src="pines/%s.jpg" alt="%s"><span>%s · $%d</span></a>' % (j['id'], j['id'], html.escape(j['titulo'], True), html.escape(j['titulo']), j['precio']) for j in mios))))
+    except OSError as x: print('Todavía no:', i, x); return False
+
+def casa(i): return 'index.html' if i == 'es' else i + '.html'
+def color(j): return FONDO.get(j['arte'][0], '#ffd35c')
+def dibujo(j, pronto=False): return '<div class="gr%s">%s</div>' % ('' if len(j['arte']) > 1 else ' u', ''.join('<img src="arte/%s.webp" alt="" width="824" height="824"%s>' % (a, '' if pronto else ' loading="lazy"') for a in j['arte']))
+def datos(j, t): return '<ul class="da">%s</ul>' % ''.join('<li>%s</li>' % x for x in (t['datos'][0], t['datos'][1], t['datos'][2] % (6 * max(1, len(j['juegos'])))))
+def lista(x): return '<ul>%s</ul>' % ''.join('<li>%s</li>' % e(i) for i in x)
+def hoja(j, n, alt): return '<img class="hoja" src="hojas/%s-%d.webp" alt="%s" width="673" height="871" loading="lazy">' % (j['id'], n, e(alt, True))
+
+def tarjeta(j, t):
+    paq = len(j['juegos']) > 0; frase = j['sub'] if paq else j['texto']
+    return '<a class="j %s" href="%s.html" style="--c:%s"><div class="esc">%s</div><h3>%s</h3><p>%s</p><span class="pr">$%d <u>%s</u></span></a>' % ('p' if paq else 's', j['id'], color(j), dibujo(j), e(j['corto']), e(frase), j['precio'], t['paquete' if paq else 'abrir'])
+
+def cabecera(i, enlaces):
+    return '<header class="an cab"><b><a href="%s">Jireh J&amp;D</a></b><nav>%s</nav></header>' % (casa(i), ''.join('<a href="%s" lang="%s"%s>%s</a>' % (enlaces[k], k, ' aria-current="page"' if k == i else '', T[k]['nombre']) for k in T))
+
+def escribe(ruta, i, tit, desc, imagen, cuerpo, clase='', extra=''):
+    cod = open('pinterest.txt').read().strip() if os.path.exists('pinterest.txt') else ''
+    m = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>%s</title>' % e(tit)
+    if cod: m += '<meta name="p:domain_verify" content="%s">' % e(cod, True)
+    m += '<meta name="description" content="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:url" content="%s/%s"><meta name="theme-color" content="#ffd35c">' % (e(desc, True), e(tit, True), e(desc, True), imagen, SITIO, ruta)
+    m += '<link rel="icon" href="arte/piratas.webp">' + extra
+    open(ruta, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="%s"><head>%s<style>%s</style></head><body class="%s">%s</body></html>' % (i, m, CSS, clase, cuerpo))
+
+def principal(i, t, mios):
+    pasos = ''.join('<div><div class="h">%s</div><h3>%s</h3><p>%s</p></div>' % (hoja(mios[-1], n, a), a, b) for n, (a, b) in zip((1, 2, 4), t['pasos'])) if mios else ''
+    hero = {'arte': ['piratas', 'oveja', 'espacio'], 'juegos': [1]}
+    c = '<div class="hero">%s<div class="an g"><div><h1>%s</h1><p>%s</p><a class="b" href="#juegos">%s</a>%s</div>%s</div></div>' % (cabecera(i, {k: casa(k) for k in T}), t['grande'], t['sub'], t['ver'], '<ul class="da"><li>%s</li><li>%s</li></ul>' % tuple(t['datos'][:2]), dibujo(hero, True))
+    orden = sorted(mios, key=lambda j: not j['juegos'])
+    c += '<main><section id="juegos" class="an"><h2>%s</h2><div class="r">%s</div></section>' % (t['juegos'], ''.join(tarjeta(j, t) for j in orden))
+    c += '<section class="como"><div class="an"><h2>%s</h2><div class="pa">%s</div></div></section></main><footer class="an"><b>Jireh J&amp;D</b><span>%s</span></footer>' % (t['como'], pasos, t['pago'])
+    escribe(casa(i), i, 'Jireh J&D: ' + t['titulo'], t['sub'], '%s/pines/%s.jpg' % (SITIO, orden[0]['id']) if orden else '', c)
+
+def ficha(j, i, t, mios, hermanas):
+    paq = bool(j['juegos']); boton = '<a class="b" href="%s/l/%s">%s</a>' % (TIENDA, j['id'], t['comprar'] % j['precio'])
+    c = '<div class="hero">%s<div class="an g"><div><h1>%s</h1><p>%s</p>%s%s</div>%s</div></div><main>' % (cabecera(i, hermanas), e(j['corto']), e(j['texto']), boton, datos(j, t), dibujo(j, True))
+    c += '<section class="an"><h2>%s</h2><div class="ga">%s</div></section>' % (t['dentro'], ''.join('<figure>%s<figcaption>%s</figcaption></figure>' % (hoja(j, n + 1, x), x) for n, x in enumerate(t['hojas'])))
+    if paq: c += '<section class="como"><div class="an"><h2>%s</h2><div class="hi">%s</div></div></section>' % (t['tres'], ''.join('<div><img src="arte/%s.webp" alt="" width="824" height="824" loading="lazy"><h3>%s</h3><p>%s</p></div>' % (a, e(b), e(d[0].upper() + d[1:])) for a, b, d in j['juegos']))
+    c += '<section class="an"><div class="li"><div><h2>%s</h2>%s</div><div><h2>%s</h2>%s</div></div>%s</section>' % (t['traen' if paq else 'trae'], lista(t['lista'] + ([t['biblia']] if j['cristiano'] else [])), t['necesitan'], lista([t['cosas'][1 if paq else 0] % j['paginas']] + t['cosas'][2:]), '<p class="nota">%s</p>' % e(j['nota']) if j['nota'] else '')
+    c += '<section class="fin"><div class="an"><h2>%s</h2>%s<p>%s</p></div></section>' % (e(j['corto']), boton, t['pago'])
+    otros = sorted([x for x in mios if x is not j], key=lambda x: not x['juegos'])[:3 if len(mios) > 3 else 2]
+    if otros: c += '<section class="an"><h2>%s</h2><div class="r">%s</div></section>' % (t['otros'], ''.join(tarjeta(x, t) for x in otros))
+    c += '</main><footer class="an"><b>Jireh J&amp;D</b><a href="%s">%s</a></footer><div class="barra">%s</div>' % (casa(i), t['todos'], boton)
+    extra = '<meta property="og:type" content="product"><meta property="product:price:amount" content="%d.00"><meta property="product:price:currency" content="USD">' % j['precio']
+    escribe(j['id'] + '.html', i, j['titulo'], j['texto'], '%s/pines/%s.jpg' % (SITIO, j['id']), c.replace('class="hero"', 'class="hero" style="--c:%s"' % color(j)).replace('class="fin"', 'class="fin" style="--c:%s"' % color(j)), 'fi', extra)
+
+def rss(i, t, mios, fechas):
+    items = ''
     for j in mios:
-        u, im, t, d = '%s/%s.html' % (SITIO, j['id']), '%s/pines/%s.jpg' % (SITIO, j['id']), html.escape(j['titulo'], True), html.escape(j['texto'], True)
-        cab = '<meta name="description" content="%s"><meta property="og:type" content="product"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta property="product:price:amount" content="%d.00"><meta property="product:price:currency" content="USD">' % (d, t, d, u, im, j['precio'])
-        escribe(j['id'] + '.html', pagina(i, j['titulo'], '<div class="f"><h1>%s</h1><img src="pines/%s.jpg" alt="%s"><p>%s</p><a class="b" href="%s/l/%s">%s · $%d</a><a href="%s">%s</a></div>' % (t, j['id'], t, d, TIENDA, j['id'], boton, j['precio'], casa, todos), cab))
-        items += '<item><title>%s</title><link>%s</link><guid>%s</guid><pubDate>%s</pubDate><description>%s</description><enclosure url="%s" type="image/jpeg" length="%d"/></item>' % (t, u, u, fechas[j['id']], d, im, os.path.getsize('pines/%s.jpg' % j['id']))
-    open('rss-%s.xml' % i, 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Jireh J&amp;D: %s</title><link>%s/%s</link><description>%s</description><language>%s</language>%s</channel></rss>' % (tit, SITIO, casa, tit, i, items))
-print('En la página:', len(js), 'de 24 juegos')
+        u = '%s/%s.html' % (SITIO, j['id'])
+        items += '<item><title>%s</title><link>%s</link><guid>%s</guid><pubDate>%s</pubDate><description>%s</description><enclosure url="%s/pines/%s.jpg" type="image/jpeg" length="%d"/></item>' % (e(j['titulo']), u, u, fechas[j['id']], e(j['texto']), SITIO, j['id'], os.path.getsize('pines/%s.jpg' % j['id']))
+    open('rss-%s.xml' % i, 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Jireh J&amp;D: %s</title><link>%s/%s</link><description>%s</description><language>%s</language>%s</channel></rss>' % (t['titulo'], SITIO, casa(i), t['titulo'], i, items))
+
+def main():
+    js = json.load(open('juegos.json', encoding='utf-8')); fechas = json.load(open('fechas.json')) if os.path.exists('fechas.json') else {}
+    ahora = email.utils.format_datetime(datetime.datetime.now(datetime.timezone.utc))
+    for j in js:
+        if j['id'] not in fechas and ('--todos' in sys.argv or venta(j['id'])): fechas[j['id']] = ahora
+    if '--todos' not in sys.argv: json.dump(fechas, open('fechas.json', 'w'), indent=1)
+    vivos = sorted([j for j in js if j['id'] in fechas], key=lambda j: email.utils.parsedate_to_datetime(fechas[j['id']]), reverse=True)
+    for i, t in T.items():
+        mios = [j for j in vivos if j['idioma'] == i]; principal(i, t, mios); rss(i, t, mios, fechas)
+        for j in mios:
+            pares = {x['idioma']: x['id'] + '.html' for x in vivos if x['arte'] == j['arte']}   # el mismo juego en los otros idiomas
+            ficha(j, i, t, mios, {k: pares.get(k, casa(k)) for k in T})
+    print('En la página:', len(vivos), 'de', len(js), 'juegos')
+
+if __name__ == '__main__': main()

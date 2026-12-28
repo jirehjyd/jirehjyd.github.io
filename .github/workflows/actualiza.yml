@@ -4,7 +4,7 @@ on:
     - cron: "43 17 * * 6"   # sábados, dos horas y media después de publicar el tema nuevo
   workflow_dispatch:
   push:
-    paths: [juegos.json, construye.py, pinterest.txt]
+    paths: [juegos.json, construye.py, pinterest.txt, "pines/**"]
 permissions:
   contents: write
 jobs:
