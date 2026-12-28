@@ -797,7 +797,7 @@
    "Duas folhas de respostas para a pessoa adulta"
   ],
   "cosas": [
-   "Impressora: 20 páginas tamanho carta, impressas em 100%",
+   "Impressora: 20 páginas em tamanho carta ou A4, impressas em 100%",
    "Papel grosso ou cartolina para os sólidos, se tiverem",
    "Tesoura, cola, lápis e lápis de cor"
   ],
@@ -845,9 +845,9 @@
    "Deux pages de solutions pour l’adulte"
   ],
   "cosas": [
-   "Une imprimante : 20 pages au format lettre, à imprimer à 100 %",
+   "Une imprimante : 20 pages au format lettre ou A4, à imprimer à 100 %",
    "Du papier épais ou cartonné pour les solides, si possible",
-   "Des ciseaux, de la colle, des crayons et des couleurs"
+   "Des ciseaux, de la colle, un crayon et des crayons de couleur"
   ],
   "abrir": "Voir l’atelier"
  },
@@ -989,7 +989,7 @@
    "Duas folhas de respostas para a pessoa adulta"
   ],
   "cosas": [
-   "Impressora: 20 páginas tamanho carta, impressas em 100%",
+   "Impressora: 20 páginas em tamanho carta ou A4, impressas em 100%",
    "Papel grosso ou cartolina para os jogos e o dado, se tiverem",
    "Tesoura, cola, lápis e lápis de cor"
   ],
@@ -1037,9 +1037,9 @@
    "Deux pages de solutions pour l’adulte"
   ],
   "cosas": [
-   "Une imprimante : 20 pages au format lettre, à imprimer à 100 %",
+   "Une imprimante : 20 pages au format lettre ou A4, à imprimer à 100 %",
    "Du papier épais ou cartonné pour les jeux et le dé, si possible",
-   "Des ciseaux, de la colle, des crayons et des couleurs"
+   "Des ciseaux, de la colle, un crayon et des crayons de couleur"
   ],
   "abrir": "Voir l’atelier"
  },
@@ -1047,7 +1047,7 @@
   "id": "jeux-chretiens",
   "idioma": "fr",
   "titulo": "Trois jeux d’évasion chrétiens à imprimer",
-  "texto": "Un après-midi de jeu en famille qui se termine avec la Bible ouverte. Les enfants suivent des indices dans la maison ou la salle, résolvent six énigmes et découvrent où est caché le prix. Chaque jeu se termine par un verset et quatre questions pour discuter ensemble.",
+  "texto": "Un après-midi de jeu en famille qui se termine avec la Bible ouverte. Les enfants suivent des indices dans la maison ou la salle, résolvent six énigmes et découvrent où est caché le cadeau. Chaque jeu se termine par un verset et quatre questions pour discuter ensemble.",
   "precio": 7,
   "tags": [
    "école du dimanche",
@@ -1088,7 +1088,7 @@
   "id": "jeux-aventures",
   "idioma": "fr",
   "titulo": "Trois jeux d’évasion d’aventure à imprimer",
-  "texto": "Une heure d’aventure à la maison, sans écrans. Les enfants suivent des indices dans la maison, résolvent six énigmes et découvrent où est caché le prix.",
+  "texto": "Une heure d’aventure à la maison, sans écrans. Les enfants suivent des indices dans la maison, résolvent six énigmes et découvrent où est caché le cadeau.",
   "precio": 7,
   "tags": [
    "jeu d’évasion",
