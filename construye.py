@@ -82,7 +82,7 @@ def color(j): return FONDO.get(j['arte'][0], '#cbdfea')
 def dibujo(j, pronto=False): return '<div class="gr%s">%s</div>' % ('' if len(j['arte']) > 1 else ' u', ''.join('<img src="arte/%s.webp" alt="" width="824" height="824"%s>' % (a, '' if pronto else ' loading="lazy"') for a in j['arte']))
 def datos(j, t): return '<ul class="da">%s</ul>' % ''.join('<li>%s</li>' % x for x in (t['datos'][0], t['datos'][1], t['datos'][2] % (6 * max(1, len(j['juegos'])))))
 def lista(x): return '<ul>%s</ul>' % ''.join('<li>%s</li>' % e(i) for i in x)
-def hoja(j, n, alt): return '<img class="hoja" src="hojas/%s-%d.webp" alt="%s" width="673" height="871" loading="lazy">' % (j['id'], n, e(alt, True))
+def hoja(j, n, alt): return '<img class="hoja" src="hojas/%s-%d.webp?v=2" alt="%s" width="673" height="871" loading="lazy">' % (j['id'], n, e(alt, True))
 
 def tarjeta(j, t):
     paq = len(j['juegos']) > 0; frase = j['sub'] if paq else j['texto']
@@ -121,11 +121,26 @@ def ficha(j, i, t, mios, hermanas):
     extra = '<meta property="og:type" content="product"><meta property="product:price:amount" content="%d.00"><meta property="product:price:currency" content="USD">' % j['precio']
     escribe(j['id'] + '.html', i, j['titulo'], j['texto'], '%s/pines/%s.jpg' % (SITIO, j['id']), c, 'fi', extra)
 
+def extras(j, t):
+    """Anuncios adicionales de un juego: clave, título y texto."""
+    may = lambda x: x[0].upper() + x[1:]
+    return [(k, n, '%s %s' % (may(d), j['titulo'] + '.')) for k, n, d in j['juegos']] + [('como', '%s: %s' % (j['corto'], t['como'].lower()), ' '.join('%s: %s' % (a, b) for a, b in t['pasos']))]
+
+def turno(mios, t, fechas, ahora):
+    """Cada dos días agrega un anuncio más por idioma, para que Pinterest publique poco a poco."""
+    lee = email.utils.parsedate_to_datetime; claves = [(j['id'] + '--' + k) for n in range(9) for j in mios for k in [x[0] for x in extras(j, t)][n:n + 1]]
+    ya = [lee(fechas[c]) for c in claves if c in fechas]
+    if not ya or lee(ahora) - max(ya) > datetime.timedelta(hours=40):
+        for c in claves:
+            if c not in fechas and os.path.exists('pines/%s.jpg' % c): fechas[c] = ahora; break
+
 def rss(i, t, mios, fechas):
-    items = ''
+    filas = []
     for j in mios:
-        u = '%s/%s.html' % (SITIO, j['id'])
-        items += '<item><title>%s</title><link>%s</link><guid>%s</guid><pubDate>%s</pubDate><description>%s</description><enclosure url="%s/pines/%s.jpg" type="image/jpeg" length="%d"/></item>' % (e(j['titulo']), u, u, fechas[j['id']], e(j['texto']), SITIO, j['id'], os.path.getsize('pines/%s.jpg' % j['id']))
+        u = '%s/%s.html' % (SITIO, j['id']); filas.append((fechas[j['id']], j['titulo'], u, j['texto'], j['id']))
+        filas += [(fechas[j['id'] + '--' + k], n, u + '?ver=' + k, d, j['id'] + '--' + k) for k, n, d in extras(j, t) if j['id'] + '--' + k in fechas]
+    filas.sort(key=lambda f: email.utils.parsedate_to_datetime(f[0]), reverse=True)
+    items = ''.join('<item><title>%s</title><link>%s</link><guid>%s</guid><pubDate>%s</pubDate><description>%s</description><enclosure url="%s/pines/%s.jpg" type="image/jpeg" length="%d"/></item>' % (e(n), u, u, f, e(d), SITIO, a, os.path.getsize('pines/%s.jpg' % a)) for f, n, u, d, a in filas)
     open('rss-%s.xml' % i, 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Jireh J&amp;D: %s</title><link>%s/%s</link><description>%s</description><language>%s</language>%s</channel></rss>' % (t['titulo'], SITIO, casa(i), t['titulo'], i, items))
 
 def main():
@@ -133,13 +148,13 @@ def main():
     ahora = email.utils.format_datetime(datetime.datetime.now(datetime.timezone.utc))
     for j in js:
         if j['id'] not in fechas and ('--todos' in sys.argv or venta(j['id'])): fechas[j['id']] = ahora
-    if '--todos' not in sys.argv: json.dump(fechas, open('fechas.json', 'w'), indent=1)
     vivos = sorted([j for j in js if j['id'] in fechas], key=lambda j: email.utils.parsedate_to_datetime(fechas[j['id']]), reverse=True)
     for i, t in T.items():
-        mios = [j for j in vivos if j['idioma'] == i]; principal(i, t, mios); rss(i, t, mios, fechas)
+        mios = [j for j in vivos if j['idioma'] == i]; turno(mios, t, fechas, ahora); principal(i, t, mios); rss(i, t, mios, fechas)
         for j in mios:
             pares = {x['idioma']: x['id'] + '.html' for x in vivos if x['arte'] == j['arte']}   # el mismo juego en los otros idiomas
             ficha(j, i, t, mios, {k: pares.get(k, casa(k)) for k in T})
+    if '--todos' not in sys.argv: json.dump(fechas, open('fechas.json', 'w'), indent=1)
     print('En la página:', len(vivos), 'de', len(js), 'juegos')
 
 if __name__ == '__main__': main()
