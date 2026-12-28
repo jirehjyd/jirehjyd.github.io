@@ -154,7 +154,7 @@ def anuncios(i, mios):
     orden = [('g', 'invita'), (True, ''), ('g', 'como'), (False, ''), (True, 'arca'), (False, 'detectives'), ('g', 'necesitan'), (True, 'oveja'), (False, 'piratas'), ('g', 'cuando'), (True, 'belen'), (False, 'espacio'), (False, 'laberinto'), (True, 'pistas'), (True, 'diploma')]
     return temas + [general(k) if q == 'g' else ficha_(paq[q], k) for q, k in orden if paq and (q == 'g' or q in paq)]
 
-ACELERA = False   # True: completa 5 anuncios por idioma y sigue con uno por día. Encender al confirmar que Pinterest ya tomó el primero.
+ACELERA = True   # True: completa 5 anuncios por idioma y sigue con uno por día. Encender al confirmar que Pinterest ya tomó el primero.
 
 def rss(i, t, mios, ahora):
     """Agrega un anuncio cada dos días (o cada día si ACELERA) y escribe la lista que lee Pinterest."""
