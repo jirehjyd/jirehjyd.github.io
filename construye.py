@@ -100,7 +100,7 @@ def cabecera(i, enlaces):
 
 def escribe(ruta, i, tit, desc, imagen, cuerpo, clase='', extra=''):
     cod = open('pinterest.txt').read().strip() if os.path.exists('pinterest.txt') else ''
-    m = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>%s</title>' % e(tit)
+    m = '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\' data:; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>%s</title>' % e(tit)
     if cod: m += '<meta name="p:domain_verify" content="%s">' % e(cod, True)
     m += '<meta name="description" content="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:url" content="%s/%s"><meta name="theme-color" content="#d3e2eb">' % (e(desc, True), e(tit, True), e(desc, True), imagen, SITIO, ruta)
     m += '<link rel="icon" href="icono.svg?v=5" type="image/svg+xml"><link rel="apple-touch-icon" href="icono.png?v=5">' + extra
