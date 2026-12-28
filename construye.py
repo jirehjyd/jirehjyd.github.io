@@ -82,7 +82,7 @@ def color(j): return FONDO.get(j['arte'][0], '#cbdfea')
 def dibujo(j, pronto=False): return '<div class="gr%s">%s</div>' % ('' if len(j['arte']) > 1 else ' u', ''.join('<img src="arte/%s.webp" alt="" width="824" height="824"%s>' % (a, '' if pronto else ' loading="lazy"') for a in j['arte']))
 def datos(j, t): return '<ul class="da">%s</ul>' % ''.join('<li>%s</li>' % x for x in (t['datos'][0], t['datos'][1], t['datos'][2] % (6 * max(1, len(j['juegos'])))))
 def lista(x): return '<ul>%s</ul>' % ''.join('<li>%s</li>' % e(i) for i in x)
-def hoja(j, n, alt): return '<img class="hoja" src="hojas/%s-%d.webp?v=2" alt="%s" width="673" height="871" loading="lazy">' % (j['id'], n, e(alt, True))
+def hoja(j, n, alt): return '<img class="hoja" src="hojas/%s-%d.webp?v=3" alt="%s" width="673" height="871" loading="lazy">' % (j['id'], n, e(alt, True))
 
 def tarjeta(j, t):
     paq = len(j['juegos']) > 0; frase = j['sub'] if paq else j['texto']
@@ -121,27 +121,36 @@ def ficha(j, i, t, mios, hermanas):
     extra = '<meta property="og:type" content="product"><meta property="product:price:amount" content="%d.00"><meta property="product:price:currency" content="USD">' % j['precio']
     escribe(j['id'] + '.html', i, j['titulo'], j['texto'], '%s/pines/%s.jpg' % (SITIO, j['id']), c, 'fi', extra)
 
-def extras(j, t):
-    """Anuncios adicionales de un juego: clave, título y texto."""
-    may = lambda x: x[0].upper() + x[1:]
-    return [(k, n, '%s %s' % (may(d), j['titulo'] + '.')) for k, n, d in j['juegos']] + [('como', '%s: %s' % (j['corto'], t['como'].lower()), ' '.join('%s: %s' % (a, b) for a, b in t['pasos']))]
+PAUSA = True   # True: Pinterest no recibe anuncios. Se pone en False cuando el perfil está limpio.
+LINEA = {   # clave: título y texto del anuncio en cada idioma
+ 'invita': {'es': ('Hay un premio escondido en la casa', 'Juegos de escape para imprimir: los niños siguen las pistas, resuelven los acertijos y encuentran el premio en equipo. Sin pantallas.'), 'en': ('There is a prize hidden in the house', 'Printable escape games for kids: they follow the clues, solve the puzzles and find the prize as a team. No screens.'), 'pt': ('Há um prêmio escondido em casa', 'Jogos de escape para imprimir: as crianças seguem as pistas, resolvem os desafios e encontram o prêmio em equipe. Sem telas.')},
+ 'como': {'es': ('Cómo se juega un juego de escape en casa', 'Imprimen el PDF, una persona adulta esconde el premio y los niños resuelven seis acertijos para encontrarlo.'), 'en': ('How to play an escape game at home', 'Print the PDF, a grown-up hides the prize and the kids solve six puzzles to find it.'), 'pt': ('Como jogar um jogo de escape em casa', 'Imprimem o PDF, uma pessoa adulta esconde o prêmio e as crianças resolvem seis desafios para encontrá-lo.')},
+ 'necesitan': {'es': ('Qué se necesita para un juego de escape en casa', 'Una impresora, lápices y borrador, un reloj y un premio para esconder.'), 'en': ('What you need for an escape game at home', 'A printer, pencils and an eraser, a timer and a prize to hide.'), 'pt': ('O que é preciso para um jogo de escape em casa', 'Uma impressora, lápis e borracha, um relógio e um prêmio para esconder.')},
+ 'cuando': {'es': ('Juegos para cumpleaños, tardes de lluvia y vacaciones', 'Una actividad para imprimir y jugar en cumpleaños, tardes de lluvia, vacaciones o la escuela dominical.'), 'en': ('Games for birthdays, rainy days and vacations', 'An activity to print and play at birthdays, on rainy days, on vacation or in Sunday school.'), 'pt': ('Jogos para aniversários, tardes de chuva e férias', 'Uma atividade para imprimir e jogar em aniversários, tardes de chuva, férias ou na escola dominical.')},
+ 'laberinto': {'es': ('¿Se animan con este laberinto?', 'Una muestra de los acertijos que trae el paquete.'), 'en': ('Can you solve this maze?', 'A peek at the puzzles in the pack.'), 'pt': ('Topam este labirinto?', 'Uma amostra dos desafios do pacote.')},
+ 'pistas': {'es': ('¿Quién escuchó a la oveja?', 'Una muestra de los acertijos de pistas y lógica que trae el paquete.'), 'en': ('Who heard the sheep?', 'A peek at the clue and logic puzzles in the pack.'), 'pt': ('Quem ouviu a ovelha?', 'Uma amostra dos desafios de pistas e lógica do pacote.')},
+ 'diploma': {'es': ('Un diploma para celebrar al final del juego', 'Cada juego termina con un diploma para imprimir.'), 'en': ('A certificate to celebrate at the end of the game', 'Every game ends with a printable certificate.'), 'pt': ('Um diploma para celebrar no final do jogo', 'Cada jogo termina com um diploma para imprimir.')}}
 
-PAUSA = True   # True: Pinterest no recibe anuncios nuevos
+def anuncios(i, mios):
+    """Lista de anuncios de un idioma en orden de salida: (clave, título, texto, enlace)."""
+    may = lambda x: x[0].upper() + x[1:]; paq = {j['cristiano']: j for j in mios if j['juegos']}
+    def general(k): n, d = LINEA[k][i]; return ('info-%s-%s' % (i, k), n, d, '%s/%s?ver=%s' % (SITIO, casa(i), k))
+    def ficha_(j, k=''):
+        c = j['id'] + ('--' + k if k else ''); u = '%s/%s.html?ver=%s' % (SITIO, j['id'], k or 'juego')
+        if not k: return (c, j['titulo'], j['texto'], u)
+        if k in LINEA: n, d = LINEA[k][i]; return (c, n, '%s %s.' % (d, j['titulo']), u)
+        n, d = next((n, d) for a, n, d in j['juegos'] if a == k); return (c, n, '%s %s.' % (may(d), j['titulo']), u)
+    temas = [ficha_(j) for j in reversed([j for j in mios if not j['juegos']])]   # el tema recién publicado sale de primero
+    orden = [('g', 'invita'), (True, ''), ('g', 'como'), (False, ''), (True, 'arca'), (False, 'detectives'), ('g', 'necesitan'), (True, 'oveja'), (False, 'piratas'), ('g', 'cuando'), (True, 'belen'), (False, 'espacio'), (False, 'laberinto'), (True, 'pistas'), (True, 'diploma')]
+    return temas + [general(k) if q == 'g' else ficha_(paq[q], k) for q, k in orden if q == 'g' or q in paq]
 
-def turno(mios, t, fechas, ahora):
-    """Cada dos días agrega un anuncio más por idioma, para que Pinterest publique poco a poco."""
-    lee = email.utils.parsedate_to_datetime; claves = [(j['id'] + '--' + k) for n in range(9) for j in mios for k in [x[0] for x in extras(j, t)][n:n + 1]]
-    ya = [lee(fechas[c]) for c in claves if c in fechas]
-    if not PAUSA and (not ya or lee(ahora) - max(ya) > datetime.timedelta(hours=40)):
-        for c in claves:
-            if c not in fechas and os.path.exists('pines/%s.jpg' % c): fechas[c] = ahora; break
-
-def rss(i, t, mios, fechas):
-    filas = []
-    for j in ([] if PAUSA else mios):
-        u = '%s/%s.html' % (SITIO, j['id']); filas.append((fechas[j['id']], j['titulo'], u, j['texto'], j['id']))
-        filas += [(fechas[j['id'] + '--' + k], n, u + '?ver=' + k, d, j['id'] + '--' + k) for k, n, d in extras(j, t) if j['id'] + '--' + k in fechas]
-    filas.sort(key=lambda f: email.utils.parsedate_to_datetime(f[0]), reverse=True)
+def rss(i, t, mios, ahora):
+    """Agrega un anuncio cada dos días y escribe la lista que lee Pinterest."""
+    lee = email.utils.parsedate_to_datetime; F = 'pines.json'; ya = json.load(open(F)) if os.path.exists(F) else {}; lista_ = anuncios(i, mios); mias = [lee(ya[a[0]]) for a in lista_ if a[0] in ya]
+    if not PAUSA and (not mias or lee(ahora) - max(mias) > datetime.timedelta(hours=40)):
+        n = next((a[0] for a in lista_ if a[0] not in ya), None)
+        if n: ya[n] = ahora; json.dump(ya, open(F, 'w'), indent=1)
+    filas = [] if PAUSA else sorted([(ya[c], n, u, d, c) for c, n, d, u in lista_ if c in ya], key=lambda f: lee(f[0]), reverse=True)
     items = ''.join('<item><title>%s</title><link>%s</link><guid>%s</guid><pubDate>%s</pubDate><description>%s</description><enclosure url="%s/pines/%s.jpg" type="image/jpeg" length="%d"/></item>' % (e(n), u, u, f, e(d), SITIO, a, os.path.getsize('pines/%s.jpg' % a)) for f, n, u, d, a in filas)
     open('rss-%s.xml' % i, 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Jireh J&amp;D: %s</title><link>%s/%s</link><description>%s</description><language>%s</language>%s</channel></rss>' % (t['titulo'], SITIO, casa(i), t['titulo'], i, items))
 
@@ -152,7 +161,7 @@ def main():
         if j['id'] not in fechas and ('--todos' in sys.argv or venta(j['id'])): fechas[j['id']] = ahora
     vivos = sorted([j for j in js if j['id'] in fechas], key=lambda j: email.utils.parsedate_to_datetime(fechas[j['id']]), reverse=True)
     for i, t in T.items():
-        mios = [j for j in vivos if j['idioma'] == i]; turno(mios, t, fechas, ahora); principal(i, t, mios); rss(i, t, mios, fechas)
+        mios = [j for j in vivos if j['idioma'] == i]; principal(i, t, mios); rss(i, t, mios, ahora)
         for j in mios:
             pares = {x['idioma']: x['id'] + '.html' for x in vivos if x['arte'] == j['arte']}   # el mismo juego en los otros idiomas
             ficha(j, i, t, mios, {k: pares.get(k, casa(k)) for k in T})
