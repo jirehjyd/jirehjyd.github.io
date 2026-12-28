@@ -8,7 +8,7 @@ from html import escape as e
 
 TIENDA = 'https://jirehjyd.gumroad.com'
 SITIO = os.environ.get('SITIO', 'https://jirehjyd.github.io')
-FONDO = {'daniel': '#f4e5bf', 'dinos': '#d5e5da', 'jonas': '#cbdfea', 'selva': '#d5e5da', 'panes': '#cbdfea', 'castillo': '#dcdfee', 'oveja': '#cbdfea', 'piratas': '#f4e5bf'}
+FONDO = {'daniel': '#f2cd7a', 'dinos': '#a9d3b6', 'jonas': '#94c6df', 'selva': '#a9d3b6', 'panes': '#94c6df', 'castillo': '#bdc3e6', 'oveja': '#94c6df', 'piratas': '#f2cd7a'}
 T = {
     'es': dict(nombre='Español', titulo='Juegos de escape para imprimir', grande='Hay un premio escondido en la casa', sub='Los niños siguen las pistas, resuelven los acertijos y lo encuentran en equipo. Sin pantallas.', ver='Ver los juegos',
         datos=['De 7 a 10 años', '2 a 6 jugadores', '%d acertijos'], juegos='Elijan su aventura', paquete='Ver el paquete', abrir='Ver el juego', comprar='Comprar por $%d', como='Así se juega',
@@ -27,9 +27,9 @@ T = {
         necesitan='O que precisam', cosas=['Impressora: %d páginas tamanho carta', 'Impressora: %d páginas tamanho carta por jogo', 'Lápis, borracha e um relógio', 'Um prêmio para esconder'], pago='O pagamento é feito no Gumroad e o PDF é baixado na hora. Nada é enviado pelo correio.', otros='Mais aventuras', hojas=['Capa', 'Labirinto', 'Pistas e lógica', 'Diploma'], todos='Todos os jogos')}
 
 CSS = '''
-:root{color-scheme:light;--t:#14314a;--o:#e3bd62;--od:#80590f;--m:clamp(20px,5vw,64px)}
+:root{color-scheme:light;--t:#14314a;--o:#e3bd62;--od:#6f4b08;--m:clamp(20px,5vw,64px)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--t);background:#fff;font-size:18px;line-height:1.5}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--t);background:#fbf1da;font-size:18px;line-height:1.5}
 img{display:block;max-width:100%;height:auto}a{color:inherit}h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.08;text-wrap:balance}
 h1{font-size:clamp(38px,6.4vw,80px);letter-spacing:-.03em}h2{font-size:clamp(30px,4.2vw,50px);letter-spacing:-.025em}h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.01em}
 a:focus-visible{outline:4px solid var(--t);outline-offset:3px}
@@ -38,7 +38,7 @@ a:focus-visible{outline:4px solid var(--t);outline-offset:3px}
 .cab b a{font-size:26px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:12px}.cab nav{display:flex;gap:4px;margin-inline:-10px}.cab nav a{padding:10px;font-size:16px;text-decoration:none;display:flex;align-items:center;gap:8px}.cab nav span{text-decoration:underline;text-underline-offset:4px}.cab nav svg{border-radius:3px;box-shadow:0 0 0 1px #14314a33;flex:none}.cab nav a[aria-current] span{font-weight:bold;text-decoration:none}
 .b{display:inline-block;background:var(--o);color:var(--t);font-weight:bold;font-size:20px;line-height:1.2;text-align:center;text-decoration:none;padding:18px 32px;border-radius:99px;transition:transform .15s,background .15s}
 @media(hover:hover){.b:hover{background:#d3a840;transform:translateY(-2px)}.j:hover .esc img{transform:translateY(-6px) rotate(-2deg)}}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#dfeaf1,#f2f7fa 60%);padding-bottom:clamp(100px,13.5vw,200px)}.hero::before{content:"";position:absolute;inset:auto 0 0;height:clamp(120px,17vw,240px);z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cpath d='M0 40C180 20 330 90 470 170 600 240 760 250 880 190 1040 105 1200 10 1440 30V400H0z' fill='%23cddfe9'/%3E%3Cpath d='M0 150C160 130 320 190 480 245 640 300 800 300 950 245 1110 185 1270 130 1440 140V400H0z' fill='%23bcd3e0'/%3E%3Cpath d='M0 270C200 235 420 290 640 310 900 335 1180 255 1440 250V400H0z' fill='%23a8c5d5'/%3E%3C/svg%3E") center/100% 100% no-repeat}.hero::after{content:"";position:absolute;inset:auto 0 -1px;height:clamp(24px,4.4vw,64px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 46Q360 -26 720 40T1440 28V90H0z' fill='%23fff'/%3E%3C/svg%3E") center/100% 100% no-repeat}.hero .gr::before{content:"";position:absolute;width:34%;aspect-ratio:1;border-radius:50%;background:var(--o);right:4%;top:-2%}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#94c6df,#cfe6f0 62%);padding-bottom:clamp(100px,13.5vw,200px)}.hero::before{content:"";position:absolute;inset:auto 0 0;height:clamp(120px,17vw,240px);z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cpath d='M0 40C180 20 330 90 470 170 600 240 760 250 880 190 1040 105 1200 10 1440 30V400H0z' fill='%2386b6cd'/%3E%3Cpath d='M0 150C160 130 320 190 480 245 640 300 800 300 950 245 1110 185 1270 130 1440 140V400H0z' fill='%234f8cab'/%3E%3Cpath d='M0 270C200 235 420 290 640 310 900 335 1180 255 1440 250V400H0z' fill='%23285f80'/%3E%3C/svg%3E") center/100% 100% no-repeat}.hero::after{content:"";position:absolute;inset:auto 0 -1px;height:clamp(24px,4.4vw,64px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 46Q360 -26 720 40T1440 28V90H0z' fill='%23fbf1da'/%3E%3C/svg%3E") center/100% 100% no-repeat}.hero .gr::before{content:"";position:absolute;width:34%;aspect-ratio:1;border-radius:50%;background:var(--o);right:4%;top:-2%}
 .hero .an.g{display:grid;gap:20px;padding-block:8px 24px;align-items:center}
 .hero p{font-size:clamp(18px,1.8vw,22px);max-width:34em;margin-top:18px}.hero .b{margin-top:26px}
 .da{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px;font-weight:bold}
@@ -50,15 +50,15 @@ section{padding-block:clamp(52px,7vw,96px)}section h2{margin-bottom:clamp(24px,3
 .r{display:grid;gap:44px 28px;grid-template-columns:1fr}
 .j{text-decoration:none;display:flex;flex-direction:column}.esc{background:var(--c);border-radius:28px;padding:22px;overflow:hidden}.esc .gr{max-width:440px}.esc img{transition:transform .25s}
 .j h3{margin-top:18px}.j p{margin-top:8px}.j .pr{margin-top:14px;font-weight:bold;font-size:20px;display:flex;gap:16px;align-items:baseline}.pr u{color:var(--od);text-underline-offset:5px;text-decoration-thickness:2px}
-.como{background:#eef4f7}.pa{display:grid;gap:40px 32px}.pa .h{height:250px;overflow:hidden;margin-bottom:20px;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent);padding:12px 24px 0}.pa .h img{width:min(100%,280px);margin:auto;transform:rotate(-3deg)}.pa>div:nth-child(2) .h img{transform:rotate(2deg)}.pa p{margin-top:8px}
+.como{background:#c3deea}.pa{display:grid;gap:40px 32px}.pa .h{height:250px;overflow:hidden;margin-bottom:20px;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent);padding:12px 24px 0}.pa .h img{width:min(100%,280px);margin:auto;transform:rotate(-3deg)}.pa>div:nth-child(2) .h img{transform:rotate(2deg)}.pa p{margin-top:8px}
 .hoja{border-radius:8px;box-shadow:0 2px 4px #14314a22,0 12px 28px #14314a22}
 .ga{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--m)*-1);padding:6px var(--m) 34px;scroll-padding:var(--m)}.ga figure{margin:0;flex:0 0 min(72%,300px);scroll-snap-align:start}.ga figcaption{margin-top:14px;font-weight:bold;text-align:center}
 .hi{display:grid;gap:36px 28px}.hi div{display:grid;grid-template-columns:112px 1fr;gap:4px 18px;align-items:center}.hi img{grid-row:1/3}.hi h3{align-self:end}.hi p{align-self:start}
 .li{display:grid;gap:44px 64px}.li h2{font-size:clamp(26px,3vw,36px);margin-bottom:18px}.li ul{padding-left:1.2em}.li li{margin-bottom:10px;padding-left:4px}.li li::marker{color:var(--od)}
-.fin{background:#e8eff4;text-align:center}.fin h2{margin-bottom:24px}.fin p{max-width:36em;margin:22px auto 0}.nota{font-size:16px;margin-top:28px;max-width:46em}
+.fin .b{background:var(--t);color:#fff}@media(hover:hover){.fin .b:hover{background:#285f80}}.fin{background:#f2d58c;text-align:center}.fin h2{margin-bottom:24px}.fin p{max-width:36em;margin:22px auto 0}.nota{font-size:16px;margin-top:28px;max-width:46em}
 footer{position:relative;margin-top:calc(-1*clamp(36px,6vw,90px));color:#fbf6ea;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 46Q360 -26 720 40T1440 28V90H0z' fill='%2314314a'/%3E%3C/svg%3E") top/100% clamp(36px,6vw,90px) no-repeat,linear-gradient(#14314a,#14314a) 0 clamp(35px,5.9vw,89px)/100% 100% no-repeat}main>section:last-child{padding-bottom:calc(clamp(52px,7vw,96px) + clamp(36px,6vw,90px))}footer .an{padding-block:calc(clamp(36px,6vw,90px) + 20px) 32px;font-size:16px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .barra{display:none}@media(max-width:699px){.fi footer{padding-bottom:0}}
-@media(max-width:699px){.cab{padding-block:16px 4px}.cab b img{width:104px}.cab nav{gap:0;margin-inline:-7px}.cab nav a{padding:10px 7px;font-size:16px}.fi .hero .gr{max-width:290px!important}.fi .hero .gr{max-width:330px;order:-1}.fi .hero .an.g{padding-bottom:12px}.fi .hero .b{display:none}.barra{display:block;position:sticky;bottom:0;z-index:9;background:#fff;padding:12px var(--m) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #14314a22}.barra .b{display:block;padding:16px}}
+@media(max-width:699px){.cab{padding-block:16px 4px}.cab b img{width:104px}.cab nav{gap:0;margin-inline:-7px}.cab nav a{padding:10px 7px;font-size:16px}.fi .hero .gr{max-width:290px!important}.fi .hero .gr{max-width:330px;order:-1}.fi .hero .an.g{padding-bottom:12px}.fi .hero .b{display:none}.barra{display:block;position:sticky;bottom:0;z-index:9;background:#fbf1da;padding:12px var(--m) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #14314a22}.barra .b{display:block;padding:16px}}
 @media(min-width:700px){.hero .an.g{grid-template-columns:1.05fr 1fr;gap:36px;padding-block:20px 28px}.r{grid-template-columns:1fr 1fr}.pa,.hi{grid-template-columns:repeat(3,1fr)}.hi div{display:block}.hi img{width:100%;max-width:240px;margin-bottom:16px}.hi p{margin-top:6px}.li{grid-template-columns:1.4fr 1fr}.ga{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}}
 @media(min-width:700px){.r .j:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;grid-template-rows:1fr auto auto 1fr}.j:only-child .esc{grid-row:1/5}.j:only-child h3{align-self:end;font-size:clamp(26px,3.4vw,42px)}}
 @media(min-width:1000px){.r .s{grid-column:span 2}.r .p{grid-column:span 3}.r{grid-template-columns:repeat(6,1fr)}}
@@ -78,7 +78,7 @@ def venta(i):
     except OSError as x: print('Todavía no:', i, x); return False
 
 def casa(i): return 'index.html' if i == 'es' else i + '.html'
-def color(j): return FONDO.get(j['arte'][0], '#cbdfea')
+def color(j): return FONDO.get(j['arte'][0], '#94c6df')
 def dibujo(j, pronto=False): return '<div class="gr%s">%s</div>' % ('' if len(j['arte']) > 1 else ' u', ''.join('<img src="arte/%s.webp" alt="" width="824" height="824"%s>' % (a, '' if pronto else ' loading="lazy"') for a in j['arte']))
 def datos(j, t): return '<ul class="da">%s</ul>' % ''.join('<li>%s</li>' % x for x in (t['datos'][0], t['datos'][1], t['datos'][2] % (6 * max(1, len(j['juegos'])))))
 def lista(x): return '<ul>%s</ul>' % ''.join('<li>%s</li>' % e(i) for i in x)
@@ -89,13 +89,13 @@ def tarjeta(j, t):
     return '<a class="j %s" href="%s.html" style="--c:%s"><div class="esc">%s</div><h3>%s</h3><p>%s</p><span class="pr">$%d <u>%s</u></span></a>' % ('p' if paq else 's', j['id'], color(j), dibujo(j), e(j['corto']), e(frase), j['precio'], t['paquete' if paq else 'abrir'])
 
 def cabecera(i, enlaces):
-    return '<header class="an cab"><b><a href="%s"><img src="logo.svg?v=9" alt="Jireh J&amp;D" width="119" height="66"></a></b><nav>%s</nav></header>' % (casa(i), ''.join('<a href="%s" lang="%s"%s>%s<span>%s</span></a>' % (enlaces[k], k, ' aria-current="page"' if k == i else '', bandera(k), T[k]['nombre']) for k in T))
+    return '<header class="an cab"><b><a href="%s"><img src="logo.svg?v=10" alt="Jireh J&amp;D" width="119" height="66"></a></b><nav>%s</nav></header>' % (casa(i), ''.join('<a href="%s" lang="%s"%s>%s<span>%s</span></a>' % (enlaces[k], k, ' aria-current="page"' if k == i else '', bandera(k), T[k]['nombre']) for k in T))
 
 def escribe(ruta, i, tit, desc, imagen, cuerpo, clase='', extra=''):
     cod = open('pinterest.txt').read().strip() if os.path.exists('pinterest.txt') else ''
     m = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>%s</title>' % e(tit)
     if cod: m += '<meta name="p:domain_verify" content="%s">' % e(cod, True)
-    m += '<meta name="description" content="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:url" content="%s/%s"><meta name="theme-color" content="#dfeaf1">' % (e(desc, True), e(tit, True), e(desc, True), imagen, SITIO, ruta)
+    m += '<meta name="description" content="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:url" content="%s/%s"><meta name="theme-color" content="#94c6df">' % (e(desc, True), e(tit, True), e(desc, True), imagen, SITIO, ruta)
     m += '<link rel="icon" href="icono.svg?v=5" type="image/svg+xml"><link rel="apple-touch-icon" href="icono.png?v=5">' + extra
     open(ruta, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="%s"><head>%s<style>%s</style></head><body class="%s">%s</body></html>' % (i, m, CSS, clase, cuerpo))
 
