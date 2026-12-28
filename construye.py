@@ -8,7 +8,7 @@ from html import escape as e
 
 TIENDA = 'https://jirehjyd.gumroad.com'
 SITIO = os.environ.get('SITIO', 'https://jirehjyd.github.io')
-FONDO = {'daniel': '#f4e5bf', 'dinos': '#d5e5da', 'jonas': '#cbdfea', 'selva': '#d5e5da', 'panes': '#cbdfea', 'castillo': '#dcdfee', 'geometria': '#dfece4', 'fracciones': '#fdf0e2', 'oveja': '#cbdfea', 'piratas': '#f4e5bf'}
+FONDO = {'daniel': '#f4e5bf', 'dinos': '#d5e5da', 'jonas': '#cbdfea', 'selva': '#d5e5da', 'panes': '#cbdfea', 'castillo': '#dcdfee', 'geometria': '#dfece4', 'fracciones': '#fdf0e2', 'multiplicar': '#ece6f5', 'oveja': '#cbdfea', 'piratas': '#f4e5bf'}
 T = {
     'es': dict(nombre='Español', titulo='Juegos de escape para imprimir', grande='Hay un premio escondido en la casa', sub='Los niños siguen las pistas, resuelven los acertijos y lo encuentran en equipo. Sin pantallas.', ver='Ver los juegos',
         datos=['De 7 a 10 años', '2 a 6 jugadores', '%d acertijos'], juegos='Elijan su aventura', paquete='Ver el paquete', abrir='Ver el juego', comprar='Comprar por $%d', como='Así se juega',
@@ -30,6 +30,23 @@ T = {
         pasos=[('Imprimer', 'Téléchargez le PDF et imprimez-le à la maison, en couleurs ou en noir et blanc.'), ('Cacher', 'Un adulte cache le cadeau et place les indices. Le guide dit où va chacun.'), ('Jouer', 'Chaque énigme donne une lettre. Les six ouvrent le cadenas et révèlent le cadeau.')],
         dentro='Un aperçu', tres='Les trois histoires', trae='Ce que vous recevez', traen='Ce que contient chaque jeu', lista=['Guide rapide pour l’adulte', 'Lettre de mission', 'Six énigmes\u00a0: message secret, labyrinthe, mots mêlés, nombres, indices et plan', 'Cadenas final et diplôme', 'Solutions et aides', 'Ses propres énigmes, jamais répétées dans un autre jeu'], biblia='Page pour discuter en famille, avec un verset et une lecture biblique',
         necesitan='Ce qu’il vous faut', cosas=['Une imprimante\u00a0: %d pages, au format lettre ou A4', 'Une imprimante\u00a0: %d pages par jeu, au format lettre ou A4', 'Des crayons, une gomme et un minuteur', 'Un cadeau à cacher'], pago='Le paiement se fait sur Gumroad et le PDF se télécharge tout de suite. Rien n’est envoyé par la poste.', otros='À découvrir aussi', hojas=['Couverture', 'Labyrinthe', 'Indices et logique', 'Diplôme'], todos='Voir tout')}
+
+# La tienda por secciones. Para abrir una categoría nueva: agregarla aquí y poner "seccion" en juegos.json.
+PORTADA = {
+    'es': dict(titulo='Juegos y talleres para imprimir', grande='Imprimir, jugar y aprender', sub='Juegos y talleres en PDF para la casa o la clase. Se imprimen, se recortan y se comparten. Sin pantallas.', otros='También les puede gustar', todos='Ver toda la tienda',
+        secciones={'escape': ('Juegos de escape', 'Un premio escondido, seis acertijos y un solo equipo.'), 'talleres': ('Talleres para aprender', 'Matemáticas para recortar, armar y jugar.')},
+        compra='Cómo comprar', video='El paso a paso, en 50 segundos', compras=[('Elegir', 'Toquen el que les guste y miren cómo es por dentro.'), ('Pagar', 'El pago se hace en Gumroad, con tarjeta. El precio está en dólares.'), ('Descargar', 'El PDF queda listo de inmediato. No se envía nada por correo.')]),
+    'en': dict(titulo='Printable games and workshops for kids', grande='Print, play and learn', sub='PDF games and workshops for home or class. Print them, cut them out and share the fun. No screens.', otros='You may also like', todos='See the whole shop',
+        secciones={'escape': ('Escape games', 'One hidden prize, six puzzles and one team.'), 'talleres': ('Hands-on learning', 'Math to cut out, build and play.')},
+        compra='How to buy', video='Step by step, in 50 seconds', compras=[('Choose', 'Tap the one you like and take a look inside.'), ('Pay', 'You pay on Gumroad, by card. Prices are in US dollars.'), ('Download', 'The PDF is ready right away. Nothing is shipped.')]),
+    'pt': dict(titulo='Jogos e oficinas para imprimir', grande='Imprimir, brincar e aprender', sub='Jogos e oficinas em PDF para a casa ou a sala de aula. É só imprimir, recortar e brincar juntos. Sem telas.', otros='Vocês também podem gostar', todos='Ver a loja toda',
+        secciones={'escape': ('Jogos de escape', 'Um prêmio escondido, seis desafios e uma só equipe.'), 'talleres': ('Oficinas para aprender', 'Matemática para recortar, montar e brincar.')},
+        compra='Como comprar', video='O passo a passo, em 50 segundos', compras=[('Escolher', 'Toquem no que gostarem e vejam como é por dentro.'), ('Pagar', 'O pagamento é feito no Gumroad, com cartão. O preço está em dólares.'), ('Baixar', 'O PDF fica pronto na hora. Nada é enviado pelo correio.')]),
+    'fr': dict(titulo='Jeux et ateliers à imprimer', grande='Imprimer, jouer et apprendre', sub='Des jeux et des ateliers en PDF, pour la maison ou la classe. On imprime, on découpe et on joue ensemble. Sans écrans.', otros='Vous aimerez aussi', todos='Voir toute la boutique',
+        secciones={'escape': ('Jeux d’évasion', 'Un cadeau caché, six énigmes et une seule équipe.'), 'talleres': ('Ateliers pour apprendre', 'Des maths à découper, à construire et à jouer.')},
+        compra='Comment acheter', video='Étape par étape, en 50 secondes', compras=[('Choisir', 'Touchez celui qui vous plaît et regardez l’intérieur.'), ('Payer', 'Le paiement se fait sur Gumroad, par carte. Le prix est en dollars.'), ('Télécharger', 'Le PDF est prêt tout de suite. Rien n’est envoyé par la poste.')])}
+for _i, _d in PORTADA.items(): T[_i].update(_d)
+def seccion(j): return j.get('seccion') or ('talleres' if 'hojas' in j else 'escape')
 
 CSS = '''
 :root{color-scheme:light;--t:#14314a;--o:#e3bd62;--od:#80590f;--m:clamp(20px,5vw,64px)}
@@ -65,9 +82,15 @@ footer{position:relative;margin-top:calc(-1*clamp(36px,6vw,90px));color:#fbf6ea;
 .barra{display:none}@media(max-width:699px){.fi footer{padding-bottom:0}}
 @media(max-width:699px){.cab{padding-block:16px 4px}.cab b img{width:104px}.cab{flex-wrap:nowrap}.cab nav{display:grid;grid-template-columns:auto auto;gap:0 4px;margin-inline:0 -7px}.cab nav a{padding:9px 7px;font-size:15px;gap:7px}.fi .hero .gr{max-width:290px!important}.fi .hero .gr{max-width:330px;order:-1}.fi .hero .an.g{padding-bottom:36px}.fi .hero .b{display:none}.barra{display:block;position:sticky;bottom:0;z-index:9;background:#fff;padding:12px var(--m) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #14314a22}.barra .b{display:block;padding:16px}}
 @media(min-width:700px){.hero .an.g{grid-template-columns:1.05fr 1fr;gap:36px;padding-block:24px 64px}.r{grid-template-columns:1fr 1fr}.pa,.hi{grid-template-columns:repeat(3,1fr)}.hi div{display:block}.hi img{width:100%;max-width:240px;margin-bottom:16px}.hi p{margin-top:6px}.li{grid-template-columns:1.4fr 1fr}.ga{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}}
-@media(min-width:700px){.r .j:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;grid-template-rows:1fr auto auto 1fr}.j:only-child .esc{grid-row:1/5}.j:only-child h3{align-self:end;font-size:clamp(26px,3.4vw,42px)}}
-@media(min-width:700px){.r .s:nth-child(3):last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;grid-template-rows:1fr auto auto 1fr}.r .s:nth-child(3):last-child .esc{grid-row:1/5}.r .s:nth-child(3):last-child h3{align-self:end;font-size:clamp(26px,3.4vw,42px)}}
-@media(min-width:1000px){.r .s{grid-column:span 2}.r .s:nth-child(3):last-child{grid-column:1/-1}.r .s:nth-child(3):nth-last-child(2),.r .s:nth-child(3):nth-last-child(2)+.s,.r .s:first-child:nth-last-child(2),.r .s:first-child:nth-last-child(2)+.s{grid-column:span 3}.r .p{grid-column:span 3}.r{grid-template-columns:repeat(6,1fr)}.r:has(>.p:first-child+.s+.s:last-child)>.j{grid-column:span 2;display:flex}.r:has(>.p:first-child+.s+.s:last-child)>.j h3{align-self:auto;font-size:clamp(22px,2.4vw,28px)}}
+.lema{font-size:clamp(18px,1.8vw,22px);margin-top:12px}.cat h2{margin:0}.cat .r{margin-top:clamp(24px,3.4vw,44px)}.cat .r+.r{margin-top:44px}.r.n2 .esc .gr{max-width:330px}.tono{background:#eef4f7}
+.ir{display:flex;flex-wrap:wrap;gap:12px}.hero .ir{margin-top:26px}.hero .ir .b{margin-top:0}.b.l{background:#ffffffb3;box-shadow:inset 0 0 0 2px var(--t)}
+.ps{list-style:none;padding:0;display:grid;gap:20px 32px;margin-top:40px;counter-reset:p}.ps li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:2px 16px;align-content:start}.ps li::before{content:counter(p);grid-row:1/3;width:44px;height:44px;border-radius:50%;background:var(--t);color:#fff;font-weight:bold;font-size:20px;display:grid;place-items:center}.ps b{font-size:20px;line-height:1.3;align-self:end}.ps span{grid-column:2}
+.juego{background:#eef4f7;border-radius:28px;padding:clamp(24px,4vw,44px);margin-top:44px}.juego .ps{margin-top:24px}
+.cv{display:grid;gap:36px 64px;align-items:center}.cv .ps{margin-top:28px;gap:26px}.cv figure{margin:0;text-align:center}.cv video{display:block;width:min(100%,290px);height:auto;aspect-ratio:9/16;margin:auto;border-radius:28px;background:#e4eef3;box-shadow:0 12px 32px #14314a2e}.cv figcaption{margin-top:16px;font-weight:bold}
+@media(hover:hover){.b.l:hover{background:#fff}}
+@media(max-width:699px){.r.dos{grid-template-columns:1fr 1fr;gap:28px 14px}.dos .esc{padding:12px;border-radius:20px}.dos h3{font-size:18px;margin-top:12px}.dos p{display:none}.dos .pr{font-size:16px;margin-top:8px;gap:8px;flex-wrap:wrap}.dos .j:only-child{grid-column:1/-1}.dos .j:nth-child(odd):last-child:not(:only-child){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:14px;grid-template-rows:1fr auto auto 1fr}.dos .j:nth-child(odd):last-child:not(:only-child) .esc{grid-row:1/5}.dos .j:nth-child(odd):last-child:not(:only-child) h3{grid-row:2;margin:0}.dos .j:nth-child(odd):last-child:not(:only-child) .pr{grid-row:3}.ir .b{font-size:18px;padding:16px 24px}}
+@media(min-width:700px){.ps{grid-template-columns:repeat(3,1fr)}.cv{grid-template-columns:1.2fr 1fr}.cv .ps{grid-template-columns:1fr}.r .j:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;grid-template-rows:1fr auto auto 1fr}.j:only-child .esc{grid-row:1/5}.j:only-child h3{align-self:end;font-size:clamp(26px,3.4vw,42px)}}
+@media(min-width:700px){.r.n3{grid-template-columns:repeat(3,1fr)}.r.n3 .esc,.r.n4 .esc{padding:16px;display:grid;align-items:center;aspect-ratio:1}}@media(min-width:900px){.r.n4{grid-template-columns:repeat(4,1fr)}}
 '''
 
 # Banderas: Costa Rica, Estados Unidos y Brasil. Dibujadas aquí porque las de emoji no se ven en Windows.
@@ -93,30 +116,40 @@ def hoja(j, n, alt): return '<img class="hoja" src="hojas/%s-%d.webp?v=3" alt="%
 
 def tarjeta(j, t):
     paq = len(j['juegos']) > 0; frase = j['sub'] if paq or 'hojas' in j else j['texto']
-    return '<a class="j %s" href="%s.html" style="--c:%s"><div class="esc">%s</div><h3>%s</h3><p>%s</p><span class="pr">$%d <u>%s</u></span></a>' % ('p' if paq else 's', j['id'], color(j), dibujo(j), e(j['corto']), e(frase), j['precio'], j.get('abrir') or t['paquete' if paq else 'abrir'])
+    return '<a class="j %s" href="%s.html" style="--c:%s"><div class="esc">%s</div><h3>%s</h3><p>%s</p><span class="pr">%s <u>%s</u></span></a>' % ('p' if paq else 's', j['id'], color(j), dibujo(j), e(j['corto']), e(frase), '%d\u00a0$' % j['precio'] if j['idioma'] == 'fr' else '$%d' % j['precio'], j.get('abrir') or t['paquete' if paq else 'abrir'])
 
 def cabecera(i, enlaces):
     return '<header class="an cab"><b><a href="%s"><img src="logo.svg?v=12" alt="Jireh J&amp;D" width="119" height="66"></a></b><nav>%s</nav></header>' % (casa(i), ''.join('<a href="%s" lang="%s"%s>%s<span>%s</span></a>' % (enlaces[k], k, ' aria-current="page"' if k == i else '', bandera(k), T[k]['nombre']) for k in T))
 
 def escribe(ruta, i, tit, desc, imagen, cuerpo, clase='', extra=''):
     cod = open('pinterest.txt').read().strip() if os.path.exists('pinterest.txt') else ''
-    m = '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\' data:; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>%s</title>' % e(tit)
+    m = '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\' data:; media-src \'self\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>%s</title>' % e(tit)
     if cod: m += '<meta name="p:domain_verify" content="%s">' % e(cod, True)
     m += '<meta name="description" content="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:url" content="%s/%s"><meta name="theme-color" content="#d3e2eb">' % (e(desc, True), e(tit, True), e(desc, True), imagen, SITIO, ruta)
     m += '<link rel="icon" href="icono.svg?v=5" type="image/svg+xml"><link rel="apple-touch-icon" href="icono.png?v=5">' + extra
     open(ruta, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="%s"><head>%s<style>%s</style></head><body class="%s">%s</body></html>' % (i, m, CSS, clase, cuerpo))
 
+def rejilla(js, t):
+    """Los paquetes van en grande y los demás en filas de tres (o de cuatro si son cuatro)."""
+    paq = [j for j in js if j['juegos']]; otros = [j for j in js if not j['juegos']]; c = ''
+    for x, k in ((paq, ''), (otros, ' dos' + {1: '', 2: ' n2', 4: ' n4'}.get(len(otros), ' n3'))):
+        if x: c += '<div class="r%s">%s</div>' % (k, ''.join(tarjeta(j, t) for j in x))
+    return c
+
+def pasos_(x): return '<ol class="ps">%s</ol>' % ''.join('<li><b>%s</b><span>%s</span></li>' % (e(a), e(b)) for a, b in x)
+
 def principal(i, t, mios):
-    muestra = [j for j in mios if 'hojas' not in j][-1:]   # la hoja de ejemplo sale de un juego de escape
-    pasos = ''.join('<div><div class="h">%s</div><h3>%s</h3><p>%s</p></div>' % (hoja(muestra[0], n, a), a, b) for n, (a, b) in zip((1, 2, 4), t['pasos'])) if muestra else ''
-    solo = bool(mios) and not muestra   # idioma que por ahora solo tiene talleres
-    hero = {'arte': [mios[0]['arte'][0]] if solo else ['piratas', 'oveja', 'espacio'], 'juegos': [1]}
-    c = '<div class="hero">%s<div class="an g"><div><h1>%s</h1><p>%s</p><a class="b" href="#juegos">%s</a>%s</div>%s</div></div>' % (cabecera(i, {k: casa(k) for k in T}), t['grande'], t['sub'], t['ver'], '<ul class="da"><li>%s</li><li>%s</li></ul>' % tuple(mios[0]['datos'][:2] if solo else t['datos'][:2]), dibujo(hero, True))
-    orden = sorted(mios, key=lambda j: not j['juegos'])
-    c += '<main><section id="juegos" class="an"><h2>%s</h2><div class="r">%s</div></section>' % (t['juegos'], ''.join(tarjeta(j, t) for j in orden))
-    if not solo: c += '<section class="como"><div class="an"><h2>%s</h2><div class="pa">%s</div></div></section>' % (t['como'], pasos)
+    hay = [(k, n, d, [j for j in mios if seccion(j) == k]) for k, (n, d) in t['secciones'].items()]; hay = [x for x in hay if x[3]]
+    arte = [a for k, a in (('escape', 'piratas'), ('escape', 'oveja'), ('talleres', 'geometria'), ('talleres', 'fracciones')) if any(a in j['arte'] for j in mios)]; hero = {'arte': ['piratas', 'oveja', 'geometria'] if len(hay) > 1 else (arte * 3)[:3], 'juegos': [1]}
+    if len(set(hero['arte'])) < 3: hero['arte'] = hero['arte'][:1]
+    ir = ''.join('<a class="b%s" href="#%s">%s</a>' % ('' if n == 0 else ' l', x[0], e(x[1])) for n, x in enumerate(hay))
+    c = '<div class="hero">%s<div class="an g"><div><h1>%s</h1><p>%s</p><div class="ir">%s</div><ul class="da"><li>%s</li></ul></div>%s</div></div><main>' % (cabecera(i, {k: casa(k) for k in T}), t['grande'], t['sub'], ir, t['datos'][0], dibujo(hero, True))
+    for n, (k, nom, lema, js) in enumerate(hay):
+        extra = '<div class="juego"><h3>%s</h3>%s</div>' % (t['como'], pasos_(t['pasos'])) if k == 'escape' else ''
+        c += '<section id="%s" class="cat%s"><div class="an"><h2>%s</h2><p class="lema">%s</p>%s%s</div></section>' % (k, ' tono' if n % 2 else '', nom, lema, rejilla(js, t), extra)
+    c += '<section id="compra"%s><div class="an cv"><div><h2>%s</h2>%s</div><figure><video controls playsinline preload="none" poster="instagram/como-comprar-%s.jpg" width="1080" height="1920"><source src="instagram/como-comprar-%s.mp4" type="video/mp4"></video><figcaption>%s</figcaption></figure></div></section>' % (' class="tono"' if len(hay) % 2 else '', t['compra'], pasos_(t['compras']), i, i, t['video'])
     c += '</main><footer><div class="an"><img src="logo-color.svg?v=6" alt="Jireh J&amp;D" width="151" height="84"><span>%s</span></div></footer>' % t['pago']
-    escribe(casa(i), i, 'Jireh J&D: ' + t['titulo'], t['sub'], '%s/pines/%s.jpg' % (SITIO, orden[0]['id']) if orden else '', c)
+    escribe(casa(i), i, 'Jireh J&D: ' + t['titulo'], t['sub'], '%s/pines/%s.jpg' % (SITIO, mios[0]['id']) if mios else '', c)
 
 def ficha(j, i, t, mios, hermanas):
     paq = bool(j['juegos']); boton = '<a class="b" href="%s/l/%s">%s</a>' % (TIENDA, j['id'], t['comprar'] % j['precio'])
@@ -125,8 +158,8 @@ def ficha(j, i, t, mios, hermanas):
     if paq: c += '<section class="como"><div class="an"><h2>%s</h2><div class="hi">%s</div></div></section>' % (t['tres'], ''.join('<div><img src="arte/%s.webp" alt="" width="824" height="824" loading="lazy"><h3>%s</h3><p>%s</p></div>' % (a, e(b), e(d[0].upper() + d[1:])) for a, b, d in j['juegos']))
     c += '<section class="an"><div class="li"><div><h2>%s</h2>%s</div><div><h2>%s</h2>%s</div></div>%s</section>' % (t['traen' if paq else 'trae'], lista(j.get('lista') or t['lista'] + ([t['biblia']] if j['cristiano'] else [])), t['necesitan'], lista(j.get('cosas') or [t['cosas'][1 if paq else 0] % j['paginas']] + t['cosas'][2:]), '<p class="nota">%s</p>' % e(j['nota']) if j['nota'] else '')
     c += '<section class="fin"><div class="an"><h2>%s</h2>%s<p>%s</p></div></section>' % (e(j['corto']), boton, t['pago'])
-    otros = sorted([x for x in mios if x is not j], key=lambda x: not x['juegos'])[:3 if len(mios) > 3 else 2]
-    if otros: c += '<section class="an"><h2>%s</h2><div class="r">%s</div></section>' % (t['otros'], ''.join(tarjeta(x, t) for x in otros))
+    otros = sorted([x for x in mios if x is not j], key=lambda x: (seccion(x) != seccion(j), not x['juegos']))[:4 if len(mios) > 4 else 2]
+    if otros: c += '<section class="an"><h2>%s</h2><div class="r dos n%d">%s</div></section>' % (t['otros'], len(otros), ''.join(tarjeta(x, t) for x in otros))
     c += '</main><footer><div class="an"><img src="logo-color.svg?v=6" alt="Jireh J&amp;D" width="151" height="84"><a href="%s">%s</a></div></footer><div class="barra">%s</div>' % (casa(i), t['todos'], boton)
     extra = '<meta property="og:type" content="product"><meta property="product:price:amount" content="%d.00"><meta property="product:price:currency" content="USD">' % j['precio']
     escribe(j['id'] + '.html', i, j['titulo'], j['texto'], '%s/pines/%s.jpg' % (SITIO, j['id']), c, 'fi', extra)

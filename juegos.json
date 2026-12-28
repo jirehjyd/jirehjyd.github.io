@@ -1262,5 +1262,205 @@
   "cristiano": false,
   "juegos": [],
   "nota": ""
+ },
+ {
+  "id": "taller-de-multiplicar",
+  "idioma": "es",
+  "titulo": "Taller de multiplicar para imprimir",
+  "texto": "Las tablas se arman, se juegan y se entienden. Los niños construyen una rueda de tablas, juegan memoria, dominó y cuatro en línea, y aprenden trucos para resolver las difíciles.",
+  "precio": 5,
+  "tags": [
+   "tablas de multiplicar",
+   "imprimibles",
+   "niños",
+   "matemáticas",
+   "actividades en casa"
+  ],
+  "corto": "Taller de multiplicar",
+  "sub": "Los niños construyen una rueda de tablas, juegan memoria, dominó y cuatro en línea, y aprenden trucos para resolver las difíciles.",
+  "arte": [
+   "multiplicar"
+  ],
+  "paginas": 20,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "De 7 a 10 años",
+   "20 hojas en PDF",
+   "Con respuestas"
+  ],
+  "hojas": [
+   "Para armar",
+   "Dominó",
+   "El truco del 9",
+   "Problemas"
+  ],
+  "lista": [
+   "Una rueda para armar, con las tablas del 1 al 10",
+   "Tres juegos: memoria, dominó y cuatro en línea para dos",
+   "Grupos, filas y columnas, para entender qué es multiplicar",
+   "Trucos: el 9 con los dedos, doblar y partir en dos",
+   "La gran tabla, un dibujo escondido, un camino y triángulos con secreto",
+   "Contra reloj y problemas con dibujos",
+   "Dos hojas de respuestas para la persona adulta"
+  ],
+  "cosas": [
+   "Impresora: 20 páginas tamaño carta, impresas al 100 %",
+   "Papel grueso o cartulina para la rueda y los juegos, si tienen",
+   "Un broche de dos patas para la rueda",
+   "Tijeras, lápices y colores"
+  ],
+  "abrir": "Ver el taller"
+ },
+ {
+  "id": "hands-on-multiplication",
+  "idioma": "en",
+  "titulo": "Hands-on multiplication printable for kids",
+  "texto": "Times tables kids can build, play and understand. Kids build a times table wheel, play memory, dominoes and four in a row, and learn tricks for the hard ones.",
+  "precio": 5,
+  "tags": [
+   "times tables",
+   "printable",
+   "kids",
+   "math",
+   "homeschool"
+  ],
+  "corto": "Hands-on multiplication",
+  "sub": "Kids build a times table wheel, play memory, dominoes and four in a row, and learn tricks for the hard ones.",
+  "arte": [
+   "multiplicar"
+  ],
+  "paginas": 20,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "Ages 7 to 10",
+   "20-page PDF",
+   "Answers included"
+  ],
+  "hojas": [
+   "To build",
+   "Dominoes",
+   "The trick for 9",
+   "Word problems"
+  ],
+  "lista": [
+   "A wheel to build, with the 1 to 10 times tables",
+   "Three games: memory, dominoes and four in a row for two",
+   "Groups, rows and columns, to see what multiplying means",
+   "Tricks: 9 on your fingers, doubling and splitting",
+   "The big times table, a hidden picture, a path and triangles with a secret",
+   "Beat the clock and picture word problems",
+   "Two answer pages for the grown-up"
+  ],
+  "cosas": [
+   "A printer: 20 letter-size pages, printed at 100%",
+   "Heavy paper or cardstock for the wheel and the games, if you have it",
+   "One paper fastener for the wheel",
+   "Scissors, pencils and crayons"
+  ],
+  "abrir": "See the pages"
+ },
+ {
+  "id": "oficina-de-multiplicacao",
+  "idioma": "pt",
+  "titulo": "Oficina de multiplicação para imprimir",
+  "texto": "Tabuada para montar, jogar e entender. As crianças constroem uma roda da tabuada, jogam memória, dominó e quatro em linha, e aprendem truques para resolver as difíceis.",
+  "precio": 5,
+  "tags": [
+   "tabuada",
+   "para imprimir",
+   "crianças",
+   "matemática",
+   "atividades em casa"
+  ],
+  "corto": "Oficina de multiplicação",
+  "sub": "As crianças constroem uma roda da tabuada, jogam memória, dominó e quatro em linha, e aprendem truques para resolver as difíceis.",
+  "arte": [
+   "multiplicar"
+  ],
+  "paginas": 20,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "De 7 a 10 anos",
+   "20 folhas em PDF",
+   "Com respostas"
+  ],
+  "hojas": [
+   "Para montar",
+   "Dominó",
+   "O truque do 9",
+   "Problemas"
+  ],
+  "lista": [
+   "Uma roda para montar, com a tabuada do 1 ao 10",
+   "Três jogos: memória, dominó e quatro em linha para dois",
+   "Grupos, linhas e colunas, para entender o que é multiplicar",
+   "Truques: o 9 com os dedos, dobrar e dividir em partes",
+   "A grande tabela, um desenho escondido, um caminho e triângulos com segredo",
+   "Contra o relógio e problemas com desenhos",
+   "Duas folhas de respostas para a pessoa adulta"
+  ],
+  "cosas": [
+   "Impressora: 20 páginas em tamanho carta ou A4, impressas em 100%",
+   "Papel grosso ou cartolina para a roda e os jogos, se tiverem",
+   "Um colchete (bailarina) para a roda",
+   "Tesoura, lápis e lápis de cor"
+  ],
+  "abrir": "Ver a oficina"
+ },
+ {
+  "id": "atelier-de-multiplication",
+  "idioma": "fr",
+  "titulo": "Atelier de multiplication à imprimer",
+  "texto": "Des tables à construire, à jouer et à comprendre. Les enfants construisent une roue des tables, jouent au memory, aux dominos et à quatre à la suite, et apprennent des astuces pour les plus difficiles.",
+  "precio": 5,
+  "tags": [
+   "tables de multiplication",
+   "à imprimer",
+   "enfants",
+   "mathématiques",
+   "école à la maison"
+  ],
+  "corto": "Atelier de multiplication",
+  "sub": "Les enfants construisent une roue des tables, jouent au memory, aux dominos et à quatre à la suite, et apprennent des astuces pour les plus difficiles.",
+  "arte": [
+   "multiplicar"
+  ],
+  "paginas": 20,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "De 7 à 10 ans",
+   "20 pages en PDF",
+   "Avec solutions"
+  ],
+  "hojas": [
+   "À construire",
+   "Dominos",
+   "L’astuce du 9",
+   "Problèmes"
+  ],
+  "lista": [
+   "Une roue à construire, avec les tables de 1 à 10",
+   "Trois jeux : memory, dominos et quatre à la suite, à deux",
+   "Des groupes, des lignes et des colonnes, pour comprendre la multiplication",
+   "Des astuces : le 9 avec les doigts, doubler et couper en deux",
+   "La grande table, un dessin caché, un chemin et des triangles à secret",
+   "Un défi contre la montre et des problèmes illustrés",
+   "Deux pages de solutions pour l’adulte"
+  ],
+  "cosas": [
+   "Une imprimante : 20 pages au format lettre ou A4, à imprimer à 100 %",
+   "Du papier épais ou cartonné pour la roue et les jeux, si possible",
+   "Une attache parisienne pour la roue",
+   "Des ciseaux, un crayon et des crayons de couleur"
+  ],
+  "abrir": "Voir l’atelier"
  }
 ]
