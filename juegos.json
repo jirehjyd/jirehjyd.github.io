@@ -1042,5 +1042,87 @@
    "Des ciseaux, de la colle, des crayons et des couleurs"
   ],
   "abrir": "Voir l’atelier"
+ },
+ {
+  "id": "jeux-chretiens",
+  "idioma": "fr",
+  "titulo": "Trois jeux d’évasion chrétiens à imprimer",
+  "texto": "Un après-midi de jeu en famille qui se termine avec la Bible ouverte. Les enfants suivent des indices dans la maison ou la salle, résolvent six énigmes et découvrent où est caché le prix. Chaque jeu se termine par un verset et quatre questions pour discuter ensemble.",
+  "precio": 7,
+  "tags": [
+   "école du dimanche",
+   "jeux chrétiens",
+   "à imprimer",
+   "enfants",
+   "jeu d’évasion"
+  ],
+  "corto": "Trois jeux d’évasion chrétiens",
+  "sub": "À imprimer et à jouer en famille ou à l’école du dimanche",
+  "arte": [
+   "oveja",
+   "arca",
+   "belen"
+  ],
+  "paginas": 13,
+  "cristiano": true,
+  "juegos": [
+   [
+    "arca",
+    "La colombe de l’arche",
+    "aidez Noé à retrouver la colombe avant la pluie."
+   ],
+   [
+    "oveja",
+    "La brebis perdue",
+    "accompagnez le berger à la recherche de la brebis qui manque."
+   ],
+   [
+    "belen",
+    "L’étoile de Bethléem",
+    "cherchez l’étoile de la crèche pour fêter la naissance de Jésus."
+   ]
+  ],
+  "nota": "La colombe et l’étoile disparues sont des histoires inventées pour le jeu, inspirées des récits bibliques. Les versets viennent de la Bible Louis Segond 1910."
+ },
+ {
+  "id": "jeux-aventures",
+  "idioma": "fr",
+  "titulo": "Trois jeux d’évasion d’aventure à imprimer",
+  "texto": "Une heure d’aventure à la maison, sans écrans. Les enfants suivent des indices dans la maison, résolvent six énigmes et découvrent où est caché le prix.",
+  "precio": 7,
+  "tags": [
+   "jeu d’évasion",
+   "à imprimer",
+   "enfants",
+   "anniversaire",
+   "activités à la maison"
+  ],
+  "corto": "Trois jeux d’évasion d’aventure",
+  "sub": "Pour les anniversaires, les jours de pluie et les vacances",
+  "arte": [
+   "piratas",
+   "detectives",
+   "espacio"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [
+   [
+    "detectives",
+    "L’affaire du diamant bleu",
+    "une équipe de détectives cherche le bijou du musée."
+   ],
+   [
+    "piratas",
+    "La carte du capitaine Barbecorail",
+    "un équipage pirate suit la piste d’un trésor."
+   ],
+   [
+    "espacio",
+    "Sauvetage sur la planète Lumo",
+    "des astronautes récupèrent le cristal de leur vaisseau."
+   ]
+  ],
+  "nota": null
  }
 ]
