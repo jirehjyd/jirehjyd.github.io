@@ -46,8 +46,7 @@ PORTADA = {
         secciones={'fiesta': ('Nouvel An', 'Du bingo, des défis et des rires en attendant minuit.'), 'escape': ('Jeux d’évasion', 'Un cadeau caché, six énigmes et une seule équipe.'), 'talleres': ('Ateliers pour apprendre', 'Des maths à découper, à construire et à jouer.'), 'escuela': ('Pour la classe', 'Des projets d’une semaine, prêts à distribuer.'), 'ninos': ('Pour jouer à la maison', 'Des aventures en papier pour tout un après-midi.'), 'familia': ('Pour toute la famille', 'Petits et grands autour de la même table.'), 'cristianos': ('Pour l’église', 'La Bible, racontée avec les mains.'), 'adultos': ('Pour les adultes', 'Des soirées dont on se souviendra.')},
         compra='Comment acheter', video='Étape par étape, en 50 secondes', compras=[('Choisir', 'Touchez celui qui vous plaît et regardez l’intérieur.'), ('Payer', 'Le paiement se fait sur Gumroad, par carte. Le prix est en dollars.'), ('Télécharger', 'Le PDF est prêt tout de suite. Rien n’est envoyé par la poste.')])}
 for _i, _d in PORTADA.items(): T[_i].update(_d)
-import tiquicia as TQ
-CSS_TICO = TQ.CSS
+# Tiquicia quedó en pausa (29 dic. 2026): el diseño está guardado en la fábrica, carpeta pausa
 def seccion(j): return j.get('seccion') or ('talleres' if 'hojas' in j else 'escape')
 
 CSS = '''
@@ -93,16 +92,11 @@ footer{position:relative;margin-top:calc(-1*clamp(36px,6vw,90px));color:#fbf6ea;
 @media(max-width:699px){.r.dos{grid-template-columns:1fr 1fr;gap:28px 14px}.dos .esc{padding:12px;border-radius:20px}.dos h3{font-size:18px;margin-top:12px}.dos p{display:none}.dos .pr{font-size:16px;margin-top:8px;gap:8px;flex-wrap:wrap}.dos .j:only-child{grid-column:1/-1}.dos .j:nth-child(odd):last-child:not(:only-child){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:14px;grid-template-rows:1fr auto auto 1fr}.dos .j:nth-child(odd):last-child:not(:only-child) .esc{grid-row:1/5}.dos .j:nth-child(odd):last-child:not(:only-child) h3{grid-row:2;margin:0}.dos .j:nth-child(odd):last-child:not(:only-child) .pr{grid-row:3}.ir .b{font-size:18px;padding:16px 24px}}
 @media(min-width:700px){.ps{grid-template-columns:repeat(3,1fr)}.cv{grid-template-columns:1.2fr 1fr}.cv .ps{grid-template-columns:1fr}.r .j:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;grid-template-rows:1fr auto auto 1fr}.j:only-child .esc{grid-row:1/5}.j:only-child h3{align-self:end;font-size:clamp(26px,3.4vw,42px)}}
 @media(min-width:700px){.r.n3{grid-template-columns:repeat(3,1fr)}.r.n3 .esc,.r.n4 .esc{padding:16px;display:grid;align-items:center;aspect-ratio:1}}@media(min-width:900px){.r.n4{grid-template-columns:repeat(4,1fr)}}
-.cab{flex-wrap:nowrap!important;padding-block:clamp(24px,3vw,36px) 0;position:relative;z-index:20}.cab>b img,.pan .s img{width:112px}.hero>.an.g{padding-top:clamp(52px,6vw,84px)}
-.ab{display:flex;align-items:center;gap:12px;background:#fff;font-weight:bold;font-size:17px;height:52px;padding:0 24px;border-radius:99px;box-shadow:0 6px 20px #14314a1a;text-decoration:none;white-space:nowrap;cursor:pointer}.ab i{width:20px;height:14px;border-block:3px solid var(--t);flex:none;position:relative}.ab i::after{content:"";position:absolute;inset:2.5px 0 auto;border-top:3px solid var(--t)}
-.ab.x{box-shadow:none;background:#eef4f7}.ab.x i{border:0;height:20px;background:linear-gradient(45deg,transparent 43%,var(--t) 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,var(--t) 43% 57%,transparent 57%)}.ab.x i::after{display:none}
-.cab .id{display:flex;gap:4px;margin:0;background:#ffffff8c;border-radius:99px;padding:5px}.cab .id a{display:flex;align-items:center;justify-content:center;gap:10px;height:42px;padding:0 16px;border-radius:99px;font-size:16px;text-decoration:none}.cab .id a[aria-current]{background:#fff;font-weight:bold;box-shadow:0 3px 10px #14314a1f}.cab .id span{text-decoration:none!important}.cab .id b{display:none}.cab .id svg{border-radius:3px;box-shadow:0 0 0 1px #14314a33;flex:none}
-@media(max-width:899px){.cab{flex-wrap:wrap!important;row-gap:22px}.cab .id{order:3;flex:1 0 100%}.cab .id a{flex:1;padding:0;height:44px;font-size:17px}.cab .id span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cab .id b{display:inline;font-weight:inherit}.hero>.an.g{padding-top:44px}}
-.pan{position:fixed;inset:0;z-index:60;background:#fff;padding:clamp(24px,3vw,36px) var(--m) 40px;overflow:hidden auto;visibility:hidden;opacity:0}.pan:target{visibility:visible;opacity:1}html:has(.pan:target){overflow:hidden}.pan .s{display:flex;justify-content:space-between;align-items:center}
-.pan .g{display:flex;flex-direction:column;max-width:760px;margin:clamp(28px,6vh,60px) auto 0}.pan .g a{display:flex;justify-content:space-between;align-items:center;font-size:clamp(23px,2.6vw,32px);font-weight:bold;letter-spacing:-.02em;text-decoration:none;padding:clamp(20px,2.7vh,28px) 6px;line-height:1.15;border-bottom:1.5px solid #d5e1e8}.pan .g a::after{content:"";width:11px;height:11px;border:solid #7f9fb2;border-width:3px 3px 0 0;transform:rotate(45deg);margin-right:6px;flex:none}.pan .g a:hover{background:#eef4f7}
+.ab{position:fixed;z-index:40;right:clamp(18px,3vw,40px);bottom:calc(22px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:var(--t);color:#fff;font-weight:bold;font-size:18px;height:56px;padding:0 26px;border-radius:99px;box-shadow:0 10px 28px #14314a4d;text-decoration:none}.ab i{width:20px;height:14px;border-block:3px solid;flex:none;position:relative}.ab i::after{content:"";position:absolute;inset:2.5px 0 auto;border-top:3px solid}.ab.x i{border:0;height:20px;background:linear-gradient(45deg,transparent 43%,#fff 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#fff 43% 57%,transparent 57%)}.ab.x i::after{display:none}
+.pan{position:fixed;inset:0;z-index:60;background:#14314a80;visibility:hidden;opacity:0;overflow:auto}.pan:target{visibility:visible;opacity:1}html:has(.pan:target){overflow:hidden}.pan .g{position:absolute;right:clamp(18px,3vw,40px);bottom:calc(96px + env(safe-area-inset-bottom));width:min(360px,100vw - 36px);background:#fff;border-radius:28px;padding:14px;display:grid;gap:4px;box-shadow:0 20px 50px #14314a4d}.pan .g a{font-size:20px;font-weight:bold;text-decoration:none;padding:19px 20px;border-radius:18px}.pan .g a:hover{background:#eef4f7}
 @media(prefers-reduced-motion:no-preference){.pan{transition:opacity .2s}}
 .hero .ir .l:nth-child(n+3){display:none}.una .hero .gr img{width:92%;left:4%;top:auto;bottom:0}.una .hero .gr img+img{display:none}.una .hero .gr::before{opacity:.55}
-@media(max-width:699px){.hero .ir .l{display:none}.hero .ir{margin-top:32px}.hero .da{margin-top:26px}.hero>.an.g{row-gap:44px}.hero h1+p{margin-top:20px}}
+@media(max-width:699px){.hero .ir .l{display:none}.hero .ir{margin-top:32px}.hero .da{margin-top:26px}.hero>.an.g{row-gap:44px;padding-top:34px}.hero h1+p{margin-top:20px}}
 '''
 
 # Banderas: Costa Rica, Estados Unidos y Brasil. Dibujadas aquí porque las de emoji no se ven en Windows.
@@ -134,23 +128,16 @@ def tarjeta(j, t):
     paq = len(j['juegos']) > 0; frase = j['sub'] if paq or 'hojas' in j else j['texto']
     return '<a class="j %s" href="%s.html" style="--c:%s"><div class="esc">%s</div><h3>%s</h3><p>%s</p><span class="pr">%s <u>%s</u></span></a>' % ('p' if paq else 's', j['id'], color(j), dibujo(j), e(j['corto']), e(frase), '%d\u00a0$' % j['precio'] if j['idioma'] == 'fr' else '$%d' % j['precio'], j.get('abrir') or t['paquete' if paq else 'abrir'])
 
-MENU = {'es': ('Menú', 'Cómo comprar', 'Cerrar'), 'en': ('Menu', 'How to buy', 'Close'), 'pt': ('Menu', 'Como comprar', 'Fechar'), 'fr': ('Menu', 'Comment acheter', 'Fermer')}; SECC = {}   # las secciones que tienen algo a la venta, por idioma
-LOGO_ = '<b><a href="%s"><img src="logo.svg?v=12" alt="Jireh J&amp;D" width="119" height="66"></a></b>'
-def menu(i, aqui=''):
-    """se abre con :target, sin programas; al elegir una sección de la misma página se cierra solo. Tiquicia es una opción igual a las demás"""
-    a = [('%s#%s' % (casa(i), k), n) for k, n in SECC.get(i, [])] + [(TQ.RUTA[i], 'Tiquicia'), (casa(i) + '#compra', MENU[i][1])]
-    x = ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if u == TQ.RUTA[i] and aqui == 'tq' else '', e(n)) for u, n in a)
-    return '<a class="ab" href="#menu"><i></i><span>%s</span></a><div class="pan" id="menu" role="navigation" aria-label="%s"><div class="s">%s<a class="ab x" href="#inicio"><i></i>%s</a></div><div class="g">%s</div></div>' % (MENU[i][0], MENU[i][0], LOGO_ % casa(i), MENU[i][2], x)
-def cabecera(i, enlaces, aqui=''):
-    lista = ''.join('<a href="%s" lang="%s"%s>%s<span>%s</span><b aria-hidden="true">%s</b></a>' % (enlaces[k], k, ' aria-current="page"' if k == i else '', bandera(k), T[k]['nombre'], k.title()) for k in T)
-    return '<header class="an cab" id="inicio">%s<nav class="id">%s</nav>%s</header>' % (LOGO_ % casa(i), lista, menu(i, aqui))
+def cabecera(i, enlaces):
+    return '<header class="an cab"><b><a href="%s"><img src="logo.svg?v=12" alt="Jireh J&amp;D" width="119" height="66"></a></b><nav>%s</nav></header>' % (casa(i), ''.join('<a href="%s" lang="%s"%s>%s<span>%s</span></a>' % (enlaces[k], k, ' aria-current="page"' if k == i else '', bandera(k), T[k]['nombre']) for k in T))
+
 def escribe(ruta, i, tit, desc, imagen, cuerpo, clase='', extra=''):
     cod = open('pinterest.txt').read().strip() if os.path.exists('pinterest.txt') else ''
     m = '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\' data:; media-src \'self\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>%s</title>' % e(tit)
     if cod: m += '<meta name="p:domain_verify" content="%s">' % e(cod, True)
     m += '<meta name="description" content="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:url" content="%s/%s"><meta name="theme-color" content="#d3e2eb">' % (e(desc, True), e(tit, True), e(desc, True), imagen, SITIO, ruta)
     m += '<link rel="icon" href="icono.svg?v=5" type="image/svg+xml"><link rel="apple-touch-icon" href="icono.png?v=5">' + extra
-    open(ruta, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="%s"><head>%s<style>%s</style></head><body class="%s">%s</body></html>' % (i, m, CSS + (CSS_TICO if clase == 'tq' else ''), clase, cuerpo))
+    open(ruta, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="%s"><head>%s<style>%s</style></head><body class="%s">%s</body></html>' % (i, m, CSS, clase, cuerpo))
 
 def rejilla(js, t):
     """Los paquetes van en grande y los demás en filas de tres (o de cuatro si son cuatro)."""
@@ -165,9 +152,12 @@ def temporada():
     """la sección de Año Nuevo va de primera del 1 de diciembre al 2 de enero; el resto del año, de última"""
     h = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=6)).date(); return h.month == 12 or (h.month, h.day) <= (1, 2)
 PUBLICO = {'es': 'Para niños, familias y adultos', 'en': 'For kids, families and adults', 'pt': 'Para crianças, famílias e adultos', 'fr': 'Pour les enfants, les familles et les adultes'}
+MENU = {'es': ('Menú', 'Cómo comprar', 'Cerrar'), 'en': ('Menu', 'How to buy', 'Close'), 'pt': ('Menu', 'Como comprar', 'Fechar'), 'fr': ('Menu', 'Comment acheter', 'Fermer')}; SECC = {}   # las secciones que tienen algo a la venta, por idioma
+def menu(i):
+    """botón que flota abajo; la lista se abre con :target, sin programas, y se cierra sola al elegir"""
+    x = ''.join('<a href="#%s">%s</a>' % (k, e(n)) for k, n in SECC.get(i, []) + [('compra', MENU[i][1])])
+    return '<a class="ab" href="#menu"><i></i>%s</a><div class="pan" id="menu" role="navigation" aria-label="%s"><div class="g">%s</div><a class="ab x" href="#cerrar"><i></i>%s</a></div>' % (MENU[i][0], MENU[i][0], x, MENU[i][2])
 def principal(i, t, mios):
-    ticos = [j for j in mios if seccion(j) == 'tiquicia']   # tiene su propia página, con paisaje
-    escribe(TQ.RUTA[i], i, 'Tiquicia · Jireh J&D', TQ.X[i]['sub'], SITIO + '/tiquicia.jpg', TQ.pagina(i, cabecera(i, TQ.RUTA, 'tq'), lambda js: ''.join(tarjeta(j, t) for j in js), casa(i), t['pago'], [(bool(j.get('taller')), j) for j in ticos]), 'tq')
     hay = [(k, n, d, [j for j in mios if seccion(j) == k]) for k, (n, d) in t['secciones'].items()]; hay = [x for x in hay if x[3]]; fiesta = any(x[0] == 'fiesta' for x in hay)
     if not temporada(): hay.sort(key=lambda x: x[0] == 'fiesta')
     arte = [a for k, a in (('escape', 'piratas'), ('escape', 'oveja'), ('talleres', 'geometria'), ('talleres', 'fracciones')) if any(a in j['arte'] for j in mios)]; hero = {'arte': ['piratas', 'oveja', 'geometria'] if len(hay) > 1 else (arte * 3)[:3], 'juegos': [1]}
@@ -179,7 +169,7 @@ def principal(i, t, mios):
         extra = '<div class="juego"><h3>%s</h3>%s</div>' % (t['como'], pasos_(t['pasos'])) if k == 'escape' else ''
         c += '<section id="%s" class="cat%s"><div class="an"><h2>%s</h2><p class="lema">%s</p>%s%s</div></section>' % (k, ' tono' if n % 2 else '', nom, lema, rejilla(js, t), extra)
     c += '<section id="compra"%s><div class="an cv"><div><h2>%s</h2>%s</div><figure><video controls playsinline preload="none" poster="instagram/como-comprar-%s.jpg" width="1080" height="1920"><source src="instagram/como-comprar-%s.mp4" type="video/mp4"></video><figcaption>%s</figcaption></figure></div></section>' % (' class="tono"' if len(hay) % 2 else '', t['compra'], pasos_(t['compras']), i, i, t['video'])
-    c += '</main><footer><div class="an"><img src="logo-color.svg?v=6" alt="Jireh J&amp;D" width="151" height="84"><span>%s</span></div></footer>' % t['pago']
+    c += '</main><footer><div class="an"><img src="logo-color.svg?v=6" alt="Jireh J&amp;D" width="151" height="84"><span>%s</span></div></footer>' % t['pago'] + menu(i)
     escribe(casa(i), i, 'Jireh J&D: ' + t['titulo'], t['sub'], '%s/pines/%s.jpg' % (SITIO, mios[0]['id']) if mios else '', c, 'una' if fiesta else '')
 
 def ficha(j, i, t, mios, hermanas):
@@ -243,7 +233,7 @@ def main():
     HAY.update(fechas)
     vivos = sorted([j for j in js if j['id'] in fechas], key=lambda j: email.utils.parsedate_to_datetime(fechas[j['id']]), reverse=True)
     for i, t in T.items():
-        mios = [j for j in vivos if j['idioma'] == i]; hay = {seccion(j) for j in mios}; SECC[i] = [(k, n) for k, (n, _) in sorted(t['secciones'].items(), key=lambda x: x[0] == 'fiesta' and not temporada()) if k in hay]; principal(i, t, mios); rss(i, t, mios, ahora)
+        mios = [j for j in vivos if j['idioma'] == i and seccion(j) != 'tiquicia']; hay = {seccion(j) for j in mios}; SECC[i] = [(k, n) for k, (n, _) in sorted(t['secciones'].items(), key=lambda x: x[0] == 'fiesta' and not temporada()) if k in hay]; principal(i, t, mios); rss(i, t, mios, ahora)
         for j in mios:
             pares = {x['idioma']: x['id'] + '.html' for x in vivos if x['arte'] == j['arte']}   # el mismo juego en los otros idiomas
             ficha(j, i, t, mios, {k: pares.get(k, casa(k)) for k in T})
