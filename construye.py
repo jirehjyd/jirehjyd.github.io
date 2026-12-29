@@ -8,7 +8,7 @@ from html import escape as e
 
 TIENDA = 'https://jirehjyd.gumroad.com'
 SITIO = os.environ.get('SITIO', 'https://jirehjyd.github.io')
-FONDO = {'daniel': '#f4e5bf', 'dinos': '#d5e5da', 'jonas': '#cbdfea', 'selva': '#d5e5da', 'panes': '#cbdfea', 'castillo': '#dcdfee', 'geometria': '#dfece4', 'fracciones': '#fdf0e2', 'multiplicar': '#ece6f5', 'oveja': '#cbdfea', 'piratas': '#f4e5bf'}
+FONDO = {'fiesta-familia': '#dcebf4', 'fiesta-ninos': '#fbeec6', 'fiesta-adultos': '#f8ecca', 'daniel': '#f4e5bf', 'dinos': '#d5e5da', 'jonas': '#cbdfea', 'selva': '#d5e5da', 'panes': '#cbdfea', 'castillo': '#dcdfee', 'geometria': '#dfece4', 'fracciones': '#fdf0e2', 'multiplicar': '#ece6f5', 'oveja': '#cbdfea', 'piratas': '#f4e5bf'}
 T = {
     'es': dict(nombre='Español', titulo='Juegos de escape para imprimir', grande='Hay un premio escondido en la casa', sub='Los niños siguen las pistas, resuelven los acertijos y lo encuentran en equipo. Sin pantallas.', ver='Ver los juegos',
         datos=['De 7 a 10 años', '2 a 6 jugadores', '%d acertijos'], juegos='Elijan su aventura', paquete='Ver el paquete', abrir='Ver el juego', comprar='Comprar por $%d', como='Así se juega',
@@ -34,16 +34,16 @@ T = {
 # La tienda por secciones. Para abrir una categoría nueva: agregarla aquí y poner "seccion" en juegos.json.
 PORTADA = {
     'es': dict(titulo='Juegos y talleres para imprimir', grande='Imprimir, jugar y aprender', sub='Juegos y talleres en PDF para la casa o la clase. Se imprimen, se recortan y se comparten. Sin pantallas.', otros='También les puede gustar', todos='Ver toda la tienda',
-        secciones={'escape': ('Juegos de escape', 'Un premio escondido, seis acertijos y un solo equipo.'), 'talleres': ('Talleres para aprender', 'Matemáticas para recortar, armar y jugar.')},
+        secciones={'fiesta': ('Año Nuevo', 'Bingo, retos y risas mientras llega la medianoche.'), 'escape': ('Juegos de escape', 'Un premio escondido, seis acertijos y un solo equipo.'), 'talleres': ('Talleres para aprender', 'Matemáticas para recortar, armar y jugar.')},
         compra='Cómo comprar', video='El paso a paso, en 50 segundos', compras=[('Elegir', 'Toquen el que les guste y miren cómo es por dentro.'), ('Pagar', 'El pago se hace en Gumroad, con tarjeta. El precio está en dólares.'), ('Descargar', 'El PDF queda listo de inmediato. No se envía nada por correo.')]),
     'en': dict(titulo='Printable games and workshops for kids', grande='Print, play and learn', sub='PDF games and workshops for home or class. Print them, cut them out and share the fun. No screens.', otros='You may also like', todos='See the whole shop',
-        secciones={'escape': ('Escape games', 'One hidden prize, six puzzles and one team.'), 'talleres': ('Hands-on learning', 'Math to cut out, build and play.')},
+        secciones={'fiesta': ('New Year’s Eve', 'Bingo, dares and laughs while you wait for midnight.'), 'escape': ('Escape games', 'One hidden prize, six puzzles and one team.'), 'talleres': ('Hands-on learning', 'Math to cut out, build and play.')},
         compra='How to buy', video='Step by step, in 50 seconds', compras=[('Choose', 'Tap the one you like and take a look inside.'), ('Pay', 'You pay on Gumroad, by card. Prices are in US dollars.'), ('Download', 'The PDF is ready right away. Nothing is shipped.')]),
     'pt': dict(titulo='Jogos e oficinas para imprimir', grande='Imprimir, brincar e aprender', sub='Jogos e oficinas em PDF para a casa ou a sala de aula. É só imprimir, recortar e brincar juntos. Sem telas.', otros='Vocês também podem gostar', todos='Ver a loja toda',
-        secciones={'escape': ('Jogos de escape', 'Um prêmio escondido, seis desafios e uma só equipe.'), 'talleres': ('Oficinas para aprender', 'Matemática para recortar, montar e brincar.')},
+        secciones={'fiesta': ('Ano-Novo', 'Bingo, desafios e risadas enquanto a meia-noite não chega.'), 'escape': ('Jogos de escape', 'Um prêmio escondido, seis desafios e uma só equipe.'), 'talleres': ('Oficinas para aprender', 'Matemática para recortar, montar e brincar.')},
         compra='Como comprar', video='O passo a passo, em 50 segundos', compras=[('Escolher', 'Toquem no que gostarem e vejam como é por dentro.'), ('Pagar', 'O pagamento é feito no Gumroad, com cartão. O preço está em dólares.'), ('Baixar', 'O PDF fica pronto na hora. Nada é enviado pelo correio.')]),
     'fr': dict(titulo='Jeux et ateliers à imprimer', grande='Imprimer, jouer et apprendre', sub='Des jeux et des ateliers en PDF, pour la maison ou la classe. On imprime, on découpe et on joue ensemble. Sans écrans.', otros='Vous aimerez aussi', todos='Voir toute la boutique',
-        secciones={'escape': ('Jeux d’évasion', 'Un cadeau caché, six énigmes et une seule équipe.'), 'talleres': ('Ateliers pour apprendre', 'Des maths à découper, à construire et à jouer.')},
+        secciones={'fiesta': ('Nouvel An', 'Du bingo, des défis et des rires en attendant minuit.'), 'escape': ('Jeux d’évasion', 'Un cadeau caché, six énigmes et une seule équipe.'), 'talleres': ('Ateliers pour apprendre', 'Des maths à découper, à construire et à jouer.')},
         compra='Comment acheter', video='Étape par étape, en 50 secondes', compras=[('Choisir', 'Touchez celui qui vous plaît et regardez l’intérieur.'), ('Payer', 'Le paiement se fait sur Gumroad, par carte. Le prix est en dollars.'), ('Télécharger', 'Le PDF est prêt tout de suite. Rien n’est envoyé par la poste.')])}
 for _i, _d in PORTADA.items(): T[_i].update(_d)
 def seccion(j): return j.get('seccion') or ('talleres' if 'hojas' in j else 'escape')
@@ -142,12 +142,18 @@ def rejilla(js, t):
 
 def pasos_(x): return '<ol class="ps">%s</ol>' % ''.join('<li><b>%s</b><span>%s</span></li>' % (e(a), e(b)) for a, b in x)
 
+def temporada():
+    """la sección de Año Nuevo va de primera del 1 de diciembre al 2 de enero; el resto del año, de última"""
+    h = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=6)).date(); return h.month == 12 or (h.month, h.day) <= (1, 2)
+PUBLICO = {'es': 'Para niños, familias y adultos', 'en': 'For kids, families and adults', 'pt': 'Para crianças, famílias e adultos', 'fr': 'Pour les enfants, les familles et les adultes'}
 def principal(i, t, mios):
-    hay = [(k, n, d, [j for j in mios if seccion(j) == k]) for k, (n, d) in t['secciones'].items()]; hay = [x for x in hay if x[3]]
+    hay = [(k, n, d, [j for j in mios if seccion(j) == k]) for k, (n, d) in t['secciones'].items()]; hay = [x for x in hay if x[3]]; fiesta = any(x[0] == 'fiesta' for x in hay)
+    if not temporada(): hay.sort(key=lambda x: x[0] == 'fiesta')
     arte = [a for k, a in (('escape', 'piratas'), ('escape', 'oveja'), ('talleres', 'geometria'), ('talleres', 'fracciones')) if any(a in j['arte'] for j in mios)]; hero = {'arte': ['piratas', 'oveja', 'geometria'] if len(hay) > 1 else (arte * 3)[:3], 'juegos': [1]}
+    if fiesta and temporada(): hero['arte'] = ['fiesta-familia', 'fiesta-ninos', 'fiesta-adultos']
     if len(set(hero['arte'])) < 3: hero['arte'] = hero['arte'][:1]
     ir = ''.join('<a class="b%s" href="#%s">%s</a>' % ('' if n == 0 else ' l', x[0], e(x[1])) for n, x in enumerate(hay))
-    c = '<div class="hero">%s<div class="an g"><div><h1>%s</h1><p>%s</p><div class="ir">%s</div><ul class="da"><li>%s</li></ul></div>%s</div></div><main>' % (cabecera(i, {k: casa(k) for k in T}), t['grande'], t['sub'], ir, t['datos'][0], dibujo(hero, True))
+    c = '<div class="hero">%s<div class="an g"><div><h1>%s</h1><p>%s</p><div class="ir">%s</div><ul class="da"><li>%s</li></ul></div>%s</div></div><main>' % (cabecera(i, {k: casa(k) for k in T}), t['grande'], t['sub'], ir, PUBLICO[i] if fiesta else t['datos'][0], dibujo(hero, True))
     for n, (k, nom, lema, js) in enumerate(hay):
         extra = '<div class="juego"><h3>%s</h3>%s</div>' % (t['como'], pasos_(t['pasos'])) if k == 'escape' else ''
         c += '<section id="%s" class="cat%s"><div class="an"><h2>%s</h2><p class="lema">%s</p>%s%s</div></section>' % (k, ' tono' if n % 2 else '', nom, lema, rejilla(js, t), extra)
@@ -199,7 +205,9 @@ def rss(i, t, mios, ahora):
     toca = not mias or lee(ahora) - max(mias) > datetime.timedelta(hours=20 if ACELERA else 40)
     cuantos = 0 if i in PAUSA else max(5 - len(mias) if ACELERA else 0, 1 if toca else 0)
     for n in [a[0] for a in lista_ if a[0] not in ya][:cuantos]: ya[n] = ahora
-    if cuantos: json.dump(ya, open(F, 'w'), indent=1)
+    prisa = [j['id'] for j in mios if seccion(j) == 'fiesta' and j['id'] not in ya] if temporada() and i not in PAUSA else []   # los de Año Nuevo no esperan turno
+    for n in prisa: ya[n] = ahora
+    if cuantos or prisa: json.dump(ya, open(F, 'w'), indent=1)
     filas = [] if i in PAUSA else sorted([(ya[c], n, u, d, c) for c, n, d, u in lista_ if c in ya], key=lambda f: lee(f[0]), reverse=True)
     items = ''.join('<item><title>%s</title><link>%s</link><guid>%s</guid><pubDate>%s</pubDate><description>%s</description><enclosure url="%s/pines/%s.jpg" type="image/jpeg" length="%d"/></item>' % (e(n), u, u, f, e(d), SITIO, a, os.path.getsize('pines/%s.jpg' % a)) for f, n, u, d, a in filas)
     open('rss-%s.xml' % i, 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Jireh J&amp;D: %s</title><link>%s/%s</link><description>%s</description><language>%s</language>%s</channel></rss>' % (t['titulo'], SITIO, casa(i), t['titulo'], i, items))

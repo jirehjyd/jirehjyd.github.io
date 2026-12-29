@@ -1522,5 +1522,609 @@
    "Des ciseaux, un crayon et des crayons de couleur"
   ],
   "abrir": "Voir l’atelier"
+ },
+ {
+  "id": "noche-de-ano-nuevo",
+  "idioma": "es",
+  "titulo": "Noche de Año Nuevo: 8 juegos de fiesta para imprimir",
+  "texto": "La medianoche llega más rápido cuando todos juegan. Ocho juegos para que niños, papás y abuelos celebren juntos, desde que llega el primer invitado hasta los últimos 10 minutos del año.",
+  "precio": 5,
+  "tags": [
+   "año nuevo",
+   "juegos de fiesta",
+   "imprimibles",
+   "juegos en familia",
+   "bingo"
+  ],
+  "corto": "Noche de Año Nuevo",
+  "sub": "Ocho juegos para que niños, papás y abuelos celebren juntos, desde que llega el primer invitado hasta los últimos 10 minutos del año.",
+  "arte": [
+   "fiesta-familia"
+  ],
+  "paginas": 16,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "De 6 años en adelante",
+   "16 hojas en PDF",
+   "8 juegos para toda la familia"
+  ],
+  "hojas": [
+   "Bingo",
+   "Ruleta de retos",
+   "Mímica",
+   "Los últimos 10 minutos"
+  ],
+  "lista": [
+   "Bingo con dibujos: 8 cartones distintos y 20 cartas",
+   "36 cartas de mímica y de «¿Quién es más probable que…?»",
+   "Una ruleta con 12 retos, basta de Año Nuevo y un sapito de la suerte para doblar",
+   "Una cápsula del tiempo para cada persona",
+   "Los últimos 10 minutos: un reto por minuto hasta las doce",
+   "Un plan de la noche, con el orden y el momento de cada juego"
+  ],
+  "cosas": [
+   "Impresora: 16 páginas tamaño carta, a color o en blanco y negro",
+   "Tijeras, lápices, un clip y un reloj",
+   "Frijoles o botones para marcar el bingo"
+  ],
+  "abrir": "Ver el paquete",
+  "seccion": "fiesta"
+ },
+ {
+  "id": "medianoche-a-las-8",
+  "idioma": "es",
+  "titulo": "Medianoche a las 8: Año Nuevo para niños, para imprimir",
+  "texto": "Su propia medianoche, y a dormir a su hora. Un plan de dos horas para que los niños celebren a las 8: se hacen la corona, juegan, cuentan desde diez y gritan feliz año. Después, a la cama.",
+  "precio": 5,
+  "tags": [
+   "año nuevo",
+   "niños",
+   "imprimibles",
+   "fiesta infantil",
+   "manualidades"
+  ],
+  "corto": "Medianoche a las 8",
+  "sub": "Un plan de dos horas para que los niños celebren a las 8: se hacen la corona, juegan, cuentan desde diez y gritan feliz año. Después, a la cama.",
+  "arte": [
+   "fiesta-ninos"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "De 4 a 9 años",
+   "12 hojas en PDF",
+   "8 actividades"
+  ],
+  "hojas": [
+   "Tablero",
+   "Corona",
+   "Safari",
+   "Fotos"
+  ],
+  "lista": [
+   "Una corona de fiesta para pintar y armar",
+   "Safari en la casa, con 12 cosas por encontrar, y 12 cartas de estatuas",
+   "Tumba el año viejo: 10 etiquetas para vasos, con puntos",
+   "Ponle la manecilla al reloj, con 8 manecillas",
+   "Un tablero en forma de reloj, con dado y seis fichas para armar",
+   "El avión de los deseos, con las líneas para doblarlo",
+   "Accesorios para fotos: antifaz, bigote, corbatín, gorro y letrero"
+  ],
+  "cosas": [
+   "Impresora: 12 páginas tamaño carta, a color o en blanco y negro",
+   "Tijeras, crayones, cinta adhesiva y pajillas o palitos",
+   "Vasos de cartón, un par de medias y música",
+   "Ayuda de una persona adulta para recortar"
+  ],
+  "abrir": "Ver el paquete",
+  "seccion": "fiesta"
+ },
+ {
+  "id": "brindis-de-medianoche",
+  "idioma": "es",
+  "titulo": "Brindis de medianoche: juegos de Año Nuevo para adultos",
+  "texto": "Para que nadie pase la noche viendo el teléfono. Ocho juegos de grupo para adultos, de 4 a 12 personas: misiones secretas, un impostor en la mesa, una subasta de propósitos y premios con discurso.",
+  "precio": 5,
+  "tags": [
+   "año nuevo",
+   "juegos para adultos",
+   "imprimibles",
+   "juegos de fiesta",
+   "amigos"
+  ],
+  "corto": "Brindis de medianoche",
+  "sub": "Ocho juegos de grupo para adultos, de 4 a 12 personas: misiones secretas, un impostor en la mesa, una subasta de propósitos y premios con discurso.",
+  "arte": [
+   "fiesta-adultos"
+  ],
+  "paginas": 14,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "Para adultos",
+   "14 hojas en PDF",
+   "8 juegos de grupo"
+  ],
+  "hojas": [
+   "Misión secreta",
+   "Subasta",
+   "Completa la frase",
+   "Diplomas"
+  ],
+  "lista": [
+   "12 misiones secretas para cumplir sin que nadie lo note",
+   "El impostor: 12 cartas y 12 palabras",
+   "Subasta de propósitos, con 12 lotes y monedas de papel",
+   "18 cartas para completar la frase",
+   "Dos verdades y una mentira, para llenar",
+   "Los premios del año: votación y diplomas",
+   "Brindis improvisado, con 28 palabras",
+   "18 preguntas para después de las doce"
+  ],
+  "cosas": [
+   "Impresora: 14 páginas tamaño carta, a color o en blanco y negro",
+   "Tijeras, lápices y papel para votar",
+   "De 4 a 12 personas con ganas de reírse"
+  ],
+  "abrir": "Ver el paquete",
+  "seccion": "fiesta"
+ },
+ {
+  "id": "new-years-eve-family-night",
+  "idioma": "en",
+  "titulo": "New Year’s Eve Family Night: 8 printable party games",
+  "texto": "Midnight comes faster when everyone is playing. Eight games for kids, parents and grandparents to celebrate together, from the first guest at the door to the last 10 minutes of the year.",
+  "precio": 5,
+  "tags": [
+   "new years eve",
+   "party games",
+   "printable",
+   "family games",
+   "bingo"
+  ],
+  "corto": "New Year’s Eve Family Night",
+  "sub": "Eight games for kids, parents and grandparents to celebrate together, from the first guest at the door to the last 10 minutes of the year.",
+  "arte": [
+   "fiesta-familia"
+  ],
+  "paginas": 16,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "Ages 6 and up",
+   "16-page PDF",
+   "8 party games for the whole family"
+  ],
+  "hojas": [
+   "Bingo",
+   "Dare spinner",
+   "Charades",
+   "The last 10 minutes"
+  ],
+  "lista": [
+   "Picture bingo: 8 different boards and 20 cards",
+   "36 cards for charades and “Who is most likely to…?”",
+   "A spinner with 12 dares, a word race and a fortune teller to fold",
+   "A time capsule for each person",
+   "The last 10 minutes: one challenge per minute until midnight",
+   "A plan for the evening, with the order and the right moment for each game"
+  ],
+  "cosas": [
+   "A printer: 16 letter-size pages, in color or black and white",
+   "Scissors, pencils, a paper clip and a clock",
+   "Beans or buttons to mark the bingo boards"
+  ],
+  "abrir": "See the pack",
+  "seccion": "fiesta"
+ },
+ {
+  "id": "midnight-at-8",
+  "idioma": "en",
+  "titulo": "Midnight at 8: New Year’s Eve for kids, printable",
+  "texto": "Their very own midnight, and still in bed on time. A two-hour plan so kids can celebrate at 8: they make a crown, play, count down from ten and shout Happy New Year. Then off to bed.",
+  "precio": 5,
+  "tags": [
+   "new years eve",
+   "kids",
+   "printable",
+   "kids party",
+   "crafts"
+  ],
+  "corto": "Midnight at 8",
+  "sub": "A two-hour plan so kids can celebrate at 8: they make a crown, play, count down from ten and shout Happy New Year. Then off to bed.",
+  "arte": [
+   "fiesta-ninos"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "Ages 4 to 9",
+   "12-page PDF",
+   "8 activities"
+  ],
+  "hojas": [
+   "Board game",
+   "Crown",
+   "Safari",
+   "Photo props"
+  ],
+  "lista": [
+   "A party crown to color and build",
+   "House safari with 12 things to find, plus 12 freeze dance cards",
+   "Knock down the old year: 10 cup labels with points",
+   "Pin the hand on the clock, with 8 clock hands",
+   "A clock-shaped board game, with a die and six pawns to build",
+   "The wish plane, with fold lines",
+   "Photo props: mask, mustache, bow tie, party hat and sign"
+  ],
+  "cosas": [
+   "A printer: 12 letter-size pages, in color or black and white",
+   "Scissors, crayons, tape and straws or craft sticks",
+   "Paper cups, a pair of socks and music",
+   "A grown-up to help with cutting"
+  ],
+  "abrir": "See the pack",
+  "seccion": "fiesta"
+ },
+ {
+  "id": "midnight-toast",
+  "idioma": "en",
+  "titulo": "Midnight Toast: New Year’s Eve party games for adults",
+  "texto": "So nobody spends the night looking at their phone. Eight group games for adults, 4 to 12 people: secret missions, an impostor at the table, a resolution auction and awards with speeches.",
+  "precio": 5,
+  "tags": [
+   "new years eve",
+   "adult party games",
+   "printable",
+   "party games",
+   "friends"
+  ],
+  "corto": "Midnight Toast",
+  "sub": "Eight group games for adults, 4 to 12 people: secret missions, an impostor at the table, a resolution auction and awards with speeches.",
+  "arte": [
+   "fiesta-adultos"
+  ],
+  "paginas": 14,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "For adults",
+   "14-page PDF",
+   "8 group games"
+  ],
+  "hojas": [
+   "Secret mission",
+   "Auction",
+   "Finish the sentence",
+   "Certificates"
+  ],
+  "lista": [
+   "12 secret missions to complete without being noticed",
+   "The impostor: 12 cards and 12 words",
+   "A resolution auction with 12 lots and paper coins",
+   "18 cards to finish the sentence",
+   "Two truths and a lie, to fill in",
+   "The awards of the year: voting sheet and certificates",
+   "Improvised toast, with 28 words",
+   "18 questions for after midnight"
+  ],
+  "cosas": [
+   "A printer: 14 letter-size pages, in color or black and white",
+   "Scissors, pencils and paper for voting",
+   "4 to 12 people ready to laugh"
+  ],
+  "abrir": "See the pack",
+  "seccion": "fiesta"
+ },
+ {
+  "id": "noite-de-ano-novo",
+  "idioma": "pt",
+  "titulo": "Noite de Ano-Novo: 8 jogos de festa para imprimir",
+  "texto": "A meia-noite chega mais rápido quando todos jogam. Oito jogos para crianças, pais e avós comemorarem juntos, da chegada do primeiro convidado aos últimos 10 minutos do ano.",
+  "precio": 5,
+  "tags": [
+   "ano novo",
+   "jogos de festa",
+   "para imprimir",
+   "jogos em família",
+   "bingo"
+  ],
+  "corto": "Noite de Ano-Novo",
+  "sub": "Oito jogos para crianças, pais e avós comemorarem juntos, da chegada do primeiro convidado aos últimos 10 minutos do ano.",
+  "arte": [
+   "fiesta-familia"
+  ],
+  "paginas": 16,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "A partir de 6 anos",
+   "16 folhas em PDF",
+   "8 jogos para toda a família"
+  ],
+  "hojas": [
+   "Bingo",
+   "Roleta de desafios",
+   "Mímica",
+   "Os últimos 10 minutos"
+  ],
+  "lista": [
+   "Bingo com desenhos: 8 cartelas diferentes e 20 cartas",
+   "36 cartas de mímica e de “Quem é mais provável que…?”",
+   "Uma roleta com 12 desafios, stop de Ano-Novo e um abre e fecha da sorte para dobrar",
+   "Uma cápsula do tempo para cada pessoa",
+   "Os últimos 10 minutos: um desafio por minuto até a meia-noite",
+   "Um plano da noite, com a ordem e o momento de cada jogo"
+  ],
+  "cosas": [
+   "Impressora: 16 páginas em tamanho carta ou A4, em cores ou em preto e branco",
+   "Tesoura, lápis, um clipe e um relógio",
+   "Feijões ou botões para marcar o bingo"
+  ],
+  "abrir": "Ver o pacote",
+  "seccion": "fiesta"
+ },
+ {
+  "id": "meia-noite-as-8",
+  "idioma": "pt",
+  "titulo": "Meia-noite às 8: Ano-Novo para crianças, para imprimir",
+  "texto": "A meia-noite delas, e cama na hora certa. Um plano de duas horas para as crianças comemorarem às 8 da noite: fazem a coroa, brincam, contam a partir de dez e gritam feliz ano-novo. Depois, cama.",
+  "precio": 5,
+  "tags": [
+   "ano novo",
+   "crianças",
+   "para imprimir",
+   "festa infantil",
+   "artesanato"
+  ],
+  "corto": "Meia-noite às 8",
+  "sub": "Um plano de duas horas para as crianças comemorarem às 8 da noite: fazem a coroa, brincam, contam a partir de dez e gritam feliz ano-novo. Depois, cama.",
+  "arte": [
+   "fiesta-ninos"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "De 4 a 9 anos",
+   "12 folhas em PDF",
+   "8 atividades"
+  ],
+  "hojas": [
+   "Tabuleiro",
+   "Coroa",
+   "Safári",
+   "Fotos"
+  ],
+  "lista": [
+   "Uma coroa de festa para pintar e montar",
+   "Safári pela casa, com 12 coisas para encontrar, e 12 cartas de estátua",
+   "Derrube o ano velho: 10 etiquetas para copos, com pontos",
+   "Ponha o ponteiro no relógio, com 8 ponteiros",
+   "Um tabuleiro em forma de relógio, com dado e seis peões para montar",
+   "O avião dos desejos, com as linhas para dobrar",
+   "Acessórios para fotos: máscara, bigode, gravata-borboleta, chapéu e placa"
+  ],
+  "cosas": [
+   "Impressora: 12 páginas em tamanho carta ou A4, em cores ou em preto e branco",
+   "Tesoura, giz de cera, fita adesiva e canudos ou palitos",
+   "Copos de papel, um par de meias e música",
+   "Ajuda de uma pessoa adulta para recortar"
+  ],
+  "abrir": "Ver o pacote",
+  "seccion": "fiesta"
+ },
+ {
+  "id": "brinde-da-meia-noite",
+  "idioma": "pt",
+  "titulo": "Brinde da meia-noite: jogos de Ano-Novo para adultos",
+  "texto": "Para ninguém passar a noite olhando o celular. Oito jogos em grupo para adultos, de 4 a 12 pessoas: missões secretas, um impostor à mesa, um leilão de promessas e prêmios com discurso.",
+  "precio": 5,
+  "tags": [
+   "ano novo",
+   "jogos para adultos",
+   "para imprimir",
+   "jogos de festa",
+   "amigos"
+  ],
+  "corto": "Brinde da meia-noite",
+  "sub": "Oito jogos em grupo para adultos, de 4 a 12 pessoas: missões secretas, um impostor à mesa, um leilão de promessas e prêmios com discurso.",
+  "arte": [
+   "fiesta-adultos"
+  ],
+  "paginas": 14,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "Para adultos",
+   "14 folhas em PDF",
+   "8 jogos em grupo"
+  ],
+  "hojas": [
+   "Missão secreta",
+   "Leilão",
+   "Complete a frase",
+   "Diplomas"
+  ],
+  "lista": [
+   "12 missões secretas para cumprir sem ninguém notar",
+   "O impostor: 12 cartas e 12 palavras",
+   "Leilão de promessas, com 12 lotes e moedas de papel",
+   "18 cartas para completar a frase",
+   "Duas verdades e uma mentira, para preencher",
+   "Os prêmios do ano: votação e diplomas",
+   "Brinde improvisado, com 28 palavras",
+   "18 perguntas para depois da meia-noite"
+  ],
+  "cosas": [
+   "Impressora: 14 páginas em tamanho carta ou A4, em cores ou em preto e branco",
+   "Tesoura, lápis e papel para votar",
+   "De 4 a 12 pessoas com vontade de rir"
+  ],
+  "abrir": "Ver o pacote",
+  "seccion": "fiesta"
+ },
+ {
+  "id": "soiree-du-nouvel-an",
+  "idioma": "fr",
+  "titulo": "Soirée du Nouvel An : 8 jeux de fête à imprimer",
+  "texto": "Minuit arrive plus vite quand tout le monde joue. Huit jeux pour que les enfants, les parents et les grands-parents fêtent ensemble, de l’arrivée du premier invité aux 10 dernières minutes de l’année.",
+  "precio": 5,
+  "tags": [
+   "nouvel an",
+   "jeux de fête",
+   "à imprimer",
+   "jeux en famille",
+   "bingo"
+  ],
+  "corto": "Soirée du Nouvel An",
+  "sub": "Huit jeux pour que les enfants, les parents et les grands-parents fêtent ensemble, de l’arrivée du premier invité aux 10 dernières minutes de l’année.",
+  "arte": [
+   "fiesta-familia"
+  ],
+  "paginas": 16,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "Dès 6 ans",
+   "16 pages en PDF",
+   "8 jeux pour toute la famille"
+  ],
+  "hojas": [
+   "Bingo",
+   "Roue des défis",
+   "Mimes",
+   "Les 10 dernières minutes"
+  ],
+  "lista": [
+   "Un bingo en images : 8 grilles différentes et 20 cartes",
+   "36 cartes de mimes et de « Qui est le plus capable de… ? »",
+   "Une roue de 12 défis, un petit bac et une cocotte de la chance à plier",
+   "Une capsule temporelle pour chacun",
+   "Les 10 dernières minutes : un défi par minute jusqu’à minuit",
+   "Un programme de la soirée, avec l’ordre et le bon moment de chaque jeu"
+  ],
+  "cosas": [
+   "Une imprimante : 16 pages au format lettre ou A4, en couleurs ou en noir et blanc",
+   "Des ciseaux, des crayons, un trombone et une horloge",
+   "Des haricots secs ou des boutons pour le bingo"
+  ],
+  "abrir": "Voir le pack",
+  "seccion": "fiesta"
+ },
+ {
+  "id": "minuit-a-20-h",
+  "idioma": "fr",
+  "titulo": "Minuit à 20 h : le Nouvel An des enfants, à imprimer",
+  "texto": "Leur propre minuit, et au lit à l’heure. Un programme de deux heures pour que les enfants fêtent à 20 h : ils fabriquent leur couronne, jouent, comptent à rebours et crient bonne année. Ensuite, au lit.",
+  "precio": 5,
+  "tags": [
+   "nouvel an",
+   "enfants",
+   "à imprimer",
+   "fête enfant",
+   "bricolage"
+  ],
+  "corto": "Minuit à 20 h",
+  "sub": "Un programme de deux heures pour que les enfants fêtent à 20 h : ils fabriquent leur couronne, jouent, comptent à rebours et crient bonne année. Ensuite, au lit.",
+  "arte": [
+   "fiesta-ninos"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "De 4 à 9 ans",
+   "12 pages en PDF",
+   "8 activités"
+  ],
+  "hojas": [
+   "Plateau de jeu",
+   "Couronne",
+   "Safari",
+   "Photos"
+  ],
+  "lista": [
+   "Une couronne de fête à colorier et à monter",
+   "Un safari à la maison, avec 12 choses à trouver, et 12 cartes de statues",
+   "Renverse l’année : 10 étiquettes pour gobelets, avec des points",
+   "L’aiguille sur l’horloge, avec 8 aiguilles",
+   "Un plateau en forme d’horloge, avec un dé et six pions à monter",
+   "L’avion des vœux, avec les lignes de pliage",
+   "Des accessoires photo : masque, moustache, nœud papillon, chapeau et pancarte"
+  ],
+  "cosas": [
+   "Une imprimante : 12 pages au format lettre ou A4, en couleurs ou en noir et blanc",
+   "Des ciseaux, des crayons de couleur, du ruban adhésif et des pailles ou des bâtonnets",
+   "Des gobelets en carton, une paire de chaussettes et de la musique",
+   "L’aide d’un adulte pour découper"
+  ],
+  "abrir": "Voir le pack",
+  "seccion": "fiesta"
+ },
+ {
+  "id": "le-toast-de-minuit",
+  "idioma": "fr",
+  "titulo": "Le toast de minuit : jeux de Nouvel An pour adultes",
+  "texto": "Pour que personne ne passe la soirée sur son téléphone. Huit jeux de groupe pour adultes, de 4 à 12 personnes : des missions secrètes, un imposteur à table, des enchères de résolutions et des prix avec discours.",
+  "precio": 5,
+  "tags": [
+   "nouvel an",
+   "jeux pour adultes",
+   "à imprimer",
+   "jeux de fête",
+   "amis"
+  ],
+  "corto": "Le toast de minuit",
+  "sub": "Huit jeux de groupe pour adultes, de 4 à 12 personnes : des missions secrètes, un imposteur à table, des enchères de résolutions et des prix avec discours.",
+  "arte": [
+   "fiesta-adultos"
+  ],
+  "paginas": 14,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "Pour adultes",
+   "14 pages en PDF",
+   "8 jeux de groupe"
+  ],
+  "hojas": [
+   "Mission secrète",
+   "Enchères",
+   "Termine la phrase",
+   "Diplômes"
+  ],
+  "lista": [
+   "12 missions secrètes à accomplir sans se faire repérer",
+   "L’imposteur : 12 cartes et 12 mots",
+   "Des enchères de résolutions, avec 12 lots et des pièces en papier",
+   "18 cartes pour terminer la phrase",
+   "Deux vérités, un mensonge, à remplir",
+   "Les prix de l’année : vote et diplômes",
+   "Un toast improvisé, avec 28 mots",
+   "18 questions pour après minuit"
+  ],
+  "cosas": [
+   "Une imprimante : 14 pages au format lettre ou A4, en couleurs ou en noir et blanc",
+   "Des ciseaux, des crayons et du papier pour voter",
+   "De 4 à 12 personnes prêtes à rire"
+  ],
+  "abrir": "Voir le pack",
+  "seccion": "fiesta"
  }
 ]
