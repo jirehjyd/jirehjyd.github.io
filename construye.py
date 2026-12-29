@@ -93,6 +93,10 @@ footer{position:relative;margin-top:calc(-1*clamp(36px,6vw,90px));color:#fbf6ea;
 @media(max-width:699px){.r.dos{grid-template-columns:1fr 1fr;gap:28px 14px}.dos .esc{padding:12px;border-radius:20px}.dos h3{font-size:18px;margin-top:12px}.dos p{display:none}.dos .pr{font-size:16px;margin-top:8px;gap:8px;flex-wrap:wrap}.dos .j:only-child{grid-column:1/-1}.dos .j:nth-child(odd):last-child:not(:only-child){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:14px;grid-template-rows:1fr auto auto 1fr}.dos .j:nth-child(odd):last-child:not(:only-child) .esc{grid-row:1/5}.dos .j:nth-child(odd):last-child:not(:only-child) h3{grid-row:2;margin:0}.dos .j:nth-child(odd):last-child:not(:only-child) .pr{grid-row:3}.ir .b{font-size:18px;padding:16px 24px}}
 @media(min-width:700px){.ps{grid-template-columns:repeat(3,1fr)}.cv{grid-template-columns:1.2fr 1fr}.cv .ps{grid-template-columns:1fr}.r .j:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;grid-template-rows:1fr auto auto 1fr}.j:only-child .esc{grid-row:1/5}.j:only-child h3{align-self:end;font-size:clamp(26px,3.4vw,42px)}}
 @media(min-width:700px){.r.n3{grid-template-columns:repeat(3,1fr)}.r.n3 .esc,.r.n4 .esc{padding:16px;display:grid;align-items:center;aspect-ratio:1}}@media(min-width:900px){.r.n4{grid-template-columns:repeat(4,1fr)}}
+.cab{position:relative;z-index:20}.mn{order:3;flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 6px;margin-inline:-14px}.mn a{padding:9px 14px;border-radius:99px;font-size:17px;text-decoration:none}.mn a:last-of-type{}.mn .tk{background:#d9ecc9;font-weight:bold;display:inline-flex;align-items:center;gap:8px}.mn .tk svg{width:22px;height:22px}.mn a[aria-current]{background:#ffffffb3;font-weight:bold}
+.md{display:none}@media(hover:hover){.mn a:hover{background:#ffffff99}.mn .tk:hover{background:#c8e2b3}}
+@media(max-width:899px){.mn{display:none}.cab nav{margin-left:auto}.md{display:block;order:3;flex-basis:100%}.md summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:bold;padding:10px 20px 10px 16px;border-radius:99px;background:#ffffffb3;box-shadow:inset 0 0 0 2px var(--t)}.md summary::-webkit-details-marker{display:none}.md i{width:20px;height:14px;border-block:3px solid var(--t);position:relative;flex:none}.md i::after{content:"";position:absolute;inset:2.5px 0 auto;border-top:3px solid var(--t)}.md[open] summary{border-radius:20px 20px 0 0}.md div{background:#fff;border-radius:0 20px 20px 20px;box-shadow:0 16px 36px #14314a33;padding:10px;position:absolute;left:var(--m);right:var(--m)}.md div a{display:flex;align-items:center;gap:12px;padding:13px 16px;font-size:19px;text-decoration:none;border-radius:14px}.md div .tk{background:#e3f0d6;font-weight:bold}.md div .tk svg{width:28px;height:28px}}
+@media(max-width:699px){.cab{flex-wrap:wrap!important}}
 '''
 
 # Banderas: Costa Rica, Estados Unidos y Brasil. Dibujadas aquí porque las de emoji no se ven en Windows.
@@ -124,8 +128,13 @@ def tarjeta(j, t):
     paq = len(j['juegos']) > 0; frase = j['sub'] if paq or 'hojas' in j else j['texto']
     return '<a class="j %s" href="%s.html" style="--c:%s"><div class="esc">%s</div><h3>%s</h3><p>%s</p><span class="pr">%s <u>%s</u></span></a>' % ('p' if paq else 's', j['id'], color(j), dibujo(j), e(j['corto']), e(frase), '%d\u00a0$' % j['precio'] if j['idioma'] == 'fr' else '$%d' % j['precio'], j.get('abrir') or t['paquete' if paq else 'abrir'])
 
-def cabecera(i, enlaces):
-    return '<header class="an cab"><b><a href="%s"><img src="logo.svg?v=12" alt="Jireh J&amp;D" width="119" height="66"></a></b><nav>%s</nav></header>' % (casa(i), ''.join('<a href="%s" lang="%s"%s>%s<span>%s</span></a>' % (enlaces[k], k, ' aria-current="page"' if k == i else '', bandera(k), T[k]['nombre']) for k in T))
+MENU = {'es': ('Menú', 'Cómo comprar'), 'en': ('Menu', 'How to buy'), 'pt': ('Menu', 'Como comprar'), 'fr': ('Menu', 'Comment acheter')}; SECC = {}   # las secciones que tienen algo a la venta, por idioma
+def menu(i, aqui=''):
+    a = [('%s#%s' % (casa(i), k), n, '') for k, n in SECC.get(i, [])] + [(TQ.RUTA[i], 'Tiquicia', 'tk'), (casa(i) + '#compra', MENU[i][1], '')]
+    x = ''.join('<a href="%s"%s%s>%s%s</a>' % (u, ' class="tk"' if c else '', ' aria-current="page"' if c and aqui == 'tq' else '', TQ.CARITA if c else '', e(n)) for u, n, c in a)
+    return '<div class="mn" role="navigation" aria-label="%s">%s</div><details class="md"><summary><i></i>%s</summary><div>%s</div></details>' % (MENU[i][0], x, MENU[i][0], x)
+def cabecera(i, enlaces, aqui=''):
+    return '<header class="an cab"><b><a href="%s"><img src="logo.svg?v=12" alt="Jireh J&amp;D" width="119" height="66"></a></b><nav>%s</nav>%s</header>' % (casa(i), ''.join('<a href="%s" lang="%s"%s>%s<span>%s</span></a>' % (enlaces[k], k, ' aria-current="page"' if k == i else '', bandera(k), T[k]['nombre']) for k in T), menu(i, aqui))
 
 def escribe(ruta, i, tit, desc, imagen, cuerpo, clase='', extra=''):
     cod = open('pinterest.txt').read().strip() if os.path.exists('pinterest.txt') else ''
@@ -133,7 +142,7 @@ def escribe(ruta, i, tit, desc, imagen, cuerpo, clase='', extra=''):
     if cod: m += '<meta name="p:domain_verify" content="%s">' % e(cod, True)
     m += '<meta name="description" content="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:url" content="%s/%s"><meta name="theme-color" content="#d3e2eb">' % (e(desc, True), e(tit, True), e(desc, True), imagen, SITIO, ruta)
     m += '<link rel="icon" href="icono.svg?v=5" type="image/svg+xml"><link rel="apple-touch-icon" href="icono.png?v=5">' + extra
-    open(ruta, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="%s"><head>%s<style>%s</style></head><body class="%s">%s</body></html>' % (i, m, CSS + (CSS_TICO if clase == 'tq' or 'class="ban"' in cuerpo else ''), clase, cuerpo))
+    open(ruta, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="%s"><head>%s<style>%s</style></head><body class="%s">%s</body></html>' % (i, m, CSS + (CSS_TICO if clase == 'tq' else ''), clase, cuerpo))
 
 def rejilla(js, t):
     """Los paquetes van en grande y los demás en filas de tres (o de cuatro si son cuatro)."""
@@ -150,19 +159,17 @@ def temporada():
 PUBLICO = {'es': 'Para niños, familias y adultos', 'en': 'For kids, families and adults', 'pt': 'Para crianças, famílias e adultos', 'fr': 'Pour les enfants, les familles et les adultes'}
 def principal(i, t, mios):
     ticos = [j for j in mios if seccion(j) == 'tiquicia']   # tiene su propia página, con paisaje
-    if ticos: escribe(TQ.RUTA[i], i, 'Tiquicia · Jireh J&D', TQ.X[i]['sub'], '%s/pines/%s.jpg' % (SITIO, ticos[0]['id']), TQ.pagina(i, cabecera(i, TQ.RUTA), lambda js: rejilla(js, t), casa(i), t['pago'], [(bool(j.get('taller')), j) for j in ticos]), 'tq')
+    escribe(TQ.RUTA[i], i, 'Tiquicia · Jireh J&D', TQ.X[i]['sub'], SITIO + '/tiquicia.jpg', TQ.pagina(i, cabecera(i, TQ.RUTA, 'tq'), lambda js: ''.join(tarjeta(j, t) for j in js), casa(i), t['pago'], [(bool(j.get('taller')), j) for j in ticos]), 'tq')
     hay = [(k, n, d, [j for j in mios if seccion(j) == k]) for k, (n, d) in t['secciones'].items()]; hay = [x for x in hay if x[3]]; fiesta = any(x[0] == 'fiesta' for x in hay)
     if not temporada(): hay.sort(key=lambda x: x[0] == 'fiesta')
     arte = [a for k, a in (('escape', 'piratas'), ('escape', 'oveja'), ('talleres', 'geometria'), ('talleres', 'fracciones')) if any(a in j['arte'] for j in mios)]; hero = {'arte': ['piratas', 'oveja', 'geometria'] if len(hay) > 1 else (arte * 3)[:3], 'juegos': [1]}
     if fiesta and temporada(): hero['arte'] = ['fiesta-familia', 'fiesta-ninos', 'fiesta-adultos']
     if len(set(hero['arte'])) < 3: hero['arte'] = hero['arte'][:1]
     ir = ''.join('<a class="b%s" href="#%s">%s</a>' % ('' if n == 0 else ' l', x[0], e(x[1])) for n, x in enumerate(hay))
-    if ticos: ir += '<a class="b l" href="%s">Tiquicia</a>' % TQ.RUTA[i]
     c = '<div class="hero">%s<div class="an g"><div><h1>%s</h1><p>%s</p><div class="ir">%s</div><ul class="da"><li>%s</li></ul></div>%s</div></div><main>' % (cabecera(i, {k: casa(k) for k in T}), t['grande'], t['sub'], ir, PUBLICO[i] if fiesta else t['datos'][0], dibujo(hero, True))
     for n, (k, nom, lema, js) in enumerate(hay):
         extra = '<div class="juego"><h3>%s</h3>%s</div>' % (t['como'], pasos_(t['pasos'])) if k == 'escape' else ''
         c += '<section id="%s" class="cat%s"><div class="an"><h2>%s</h2><p class="lema">%s</p>%s%s</div></section>' % (k, ' tono' if n % 2 else '', nom, lema, rejilla(js, t), extra)
-    if ticos: c += TQ.banda(i)
     c += '<section id="compra"%s><div class="an cv"><div><h2>%s</h2>%s</div><figure><video controls playsinline preload="none" poster="instagram/como-comprar-%s.jpg" width="1080" height="1920"><source src="instagram/como-comprar-%s.mp4" type="video/mp4"></video><figcaption>%s</figcaption></figure></div></section>' % (' class="tono"' if len(hay) % 2 else '', t['compra'], pasos_(t['compras']), i, i, t['video'])
     c += '</main><footer><div class="an"><img src="logo-color.svg?v=6" alt="Jireh J&amp;D" width="151" height="84"><span>%s</span></div></footer>' % t['pago']
     escribe(casa(i), i, 'Jireh J&D: ' + t['titulo'], t['sub'], '%s/pines/%s.jpg' % (SITIO, mios[0]['id']) if mios else '', c)
@@ -228,7 +235,7 @@ def main():
     HAY.update(fechas)
     vivos = sorted([j for j in js if j['id'] in fechas], key=lambda j: email.utils.parsedate_to_datetime(fechas[j['id']]), reverse=True)
     for i, t in T.items():
-        mios = [j for j in vivos if j['idioma'] == i]; principal(i, t, mios); rss(i, t, mios, ahora)
+        mios = [j for j in vivos if j['idioma'] == i]; hay = {seccion(j) for j in mios}; SECC[i] = [(k, n) for k, (n, _) in sorted(t['secciones'].items(), key=lambda x: x[0] == 'fiesta' and not temporada()) if k in hay]; principal(i, t, mios); rss(i, t, mios, ahora)
         for j in mios:
             pares = {x['idioma']: x['id'] + '.html' for x in vivos if x['arte'] == j['arte']}   # el mismo juego en los otros idiomas
             ficha(j, i, t, mios, {k: pares.get(k, casa(k)) for k in T})
