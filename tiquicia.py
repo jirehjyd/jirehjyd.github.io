@@ -46,7 +46,7 @@ def escena(alt):
     s, r, g = perezoso(); return '<svg class="pe" viewBox="-20 0 580 510" role="img" aria-label="%s">%s%s%s</svg>' % (e(alt, True), r, s, g)
 FONDO_ = '<svg class="pa_" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">%s</svg>'
 CSS = '''.tq{background:#f5f8ec}.tq .hero{background:linear-gradient(#d6ebf0,#eef6e6 62%);padding-bottom:0;min-height:min(860px,96vh)}.tq .hero::before,.tq .hero::after,.tq .hero .gr::before{display:none}
-.pa_{position:absolute;inset:auto 0 0;width:100%;height:100%;z-index:-1}.tq .hero .an.g{align-items:start;padding-block:clamp(8px,3vw,40px) clamp(210px,24vw,330px)}.tq h1{font-size:clamp(60px,10vw,132px);line-height:1}
+.pa_{position:absolute;inset:auto 0 0;width:100%;height:100%;z-index:-1}.tq .hero .an.g{align-items:start;padding-block:clamp(44px,4vw,60px) clamp(210px,24vw,330px)}.tq h1{font-size:clamp(60px,10vw,132px);line-height:1}
 .pe{width:100%;max-width:600px;margin:auto;display:block;overflow:visible}.mo{position:absolute;width:clamp(44px,5vw,78px);overflow:visible}.mo.a{left:46%;top:34%}.mo.b_{left:8%;top:62%;width:clamp(34px,3.6vw,54px)}.tu{position:absolute;right:3%;bottom:9%;width:clamp(84px,11vw,168px)}
 .tq section{position:relative}.tq .esc{background:#dcebcf;border-radius:44px 14px 44px 14px}.tq .cat.t2{background:#e6f0da}.tq .pronto{display:inline-block;background:#fbe7a8;border-radius:99px;padding:6px 16px;font-size:16px;font-weight:bold;margin-top:14px;align-self:start}
 .sab{background:#cfe4c6}.sab ul{list-style:none;padding:0;display:grid;gap:22px}.sab li{background:#fff;border-radius:44px 14px 44px 14px;padding:28px 30px;font-size:20px;line-height:1.4}.sab .b{margin-top:44px}
