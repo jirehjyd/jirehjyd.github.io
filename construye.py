@@ -75,7 +75,7 @@ section{padding-block:clamp(52px,7vw,96px)}section h2{margin-bottom:clamp(24px,3
 .como{background:#eef4f7}.pa{display:grid;gap:40px 32px}.pa .h{height:250px;overflow:hidden;margin-bottom:20px;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent);padding:12px 24px 0}.pa .h img{width:min(100%,280px);margin:auto;transform:rotate(-3deg)}.pa>div:nth-child(2) .h img{transform:rotate(2deg)}.pa p{margin-top:8px}
 .hoja{border-radius:8px;box-shadow:0 2px 4px #14314a22,0 12px 28px #14314a22}
 .ga{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--m)*-1);padding:6px var(--m) 34px;scroll-padding:var(--m)}.ga figure{margin:0;flex:0 0 min(72%,300px);scroll-snap-align:start}.ga figcaption{margin-top:14px;font-weight:bold;text-align:center}
-.hi{display:grid;gap:36px 28px}.hi div{display:grid;grid-template-columns:112px 1fr;gap:4px 18px;align-items:center}.hi img{grid-row:1/3}.hi h3{align-self:end}.hi p{align-self:start}
+.hi{display:grid;gap:36px 28px}.hi div{display:grid;grid-template-columns:112px 1fr;gap:4px 18px;align-items:center}.hi img{grid-row:1/4}.so{grid-column:2;justify-self:start;display:inline-block;margin-top:10px;padding:10px 20px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--t);font-weight:bold;font-size:17px;text-decoration:none;background:#fff}.hi h3{align-self:end}.hi p{align-self:start}
 .li{display:grid;gap:44px 64px}.li h2{font-size:clamp(26px,3vw,36px);margin-bottom:18px}.li ul{padding-left:1.2em}.li li{margin-bottom:10px;padding-left:4px}.li li::marker{color:var(--od)}
 .fin{background:#e8eff4;text-align:center}.fin h2{margin-bottom:24px}.fin p{max-width:36em;margin:22px auto 0}.nota{font-size:16px;margin-top:28px;max-width:46em}
 footer{position:relative;margin-top:calc(-1*clamp(36px,6vw,90px));color:#fbf6ea;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 46Q360 -26 720 40T1440 28V90H0z' fill='%2314314a'/%3E%3C/svg%3E") top/100% clamp(36px,6vw,90px) no-repeat,linear-gradient(#14314a,#14314a) 0 clamp(35px,5.9vw,89px)/100% 100% no-repeat}main>section:last-child{padding-bottom:calc(clamp(52px,7vw,96px) + clamp(36px,6vw,90px))}footer .an{padding-block:calc(clamp(36px,6vw,90px) + 20px) 32px;font-size:16px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
@@ -112,8 +112,12 @@ def color(j): return FONDO.get(j['arte'][0], '#cbdfea')
 def dibujo(j, pronto=False): return '<div class="gr%s">%s</div>' % ('' if len(j['arte']) > 1 else ' u', ''.join('<img src="arte/%s.webp" alt="" width="824" height="824"%s>' % (a, '' if pronto else ' loading="lazy"') for a in j['arte']))
 def datos(j, t): return '<ul class="da">%s</ul>' % ''.join('<li>%s</li>' % x for x in j.get('datos') or (t['datos'][0], t['datos'][1], t['datos'][2] % (6 * max(1, len(j['juegos'])))))
 def lista(x): return '<ul>%s</ul>' % ''.join('<li>%s</li>' % e(i) for i in x)
-def hoja(j, n, alt): return '<img class="hoja" src="hojas/%s-%d.webp?v=3" alt="%s" width="673" height="871" loading="lazy">' % (j['id'], n, e(alt, True))
+def hoja(j, n, alt): return '<img class="hoja" src="hojas/%s-%d.webp?v=4" alt="%s" width="673" height="871" loading="lazy">' % (j['id'], n, e(alt, True))
 
+SUELTOS = json.load(open('sueltos.json')) if os.path.exists('sueltos.json') else {}; HAY = set()   # juegos de los paquetes que también se venden solos
+SOLO = {'es': 'Solo este: $3', 'en': 'Just this one: $3', 'pt': 'Só este: $3', 'fr': 'Seulement celui-ci\u00a0: 3\u00a0$'}
+def suelto(i, a):
+    k = SUELTOS.get(i, {}).get(a); return '<a class="so" href="%s/l/%s">%s</a>' % (TIENDA, k, SOLO[i]) if k in HAY else ''
 def tarjeta(j, t):
     paq = len(j['juegos']) > 0; frase = j['sub'] if paq or 'hojas' in j else j['texto']
     return '<a class="j %s" href="%s.html" style="--c:%s"><div class="esc">%s</div><h3>%s</h3><p>%s</p><span class="pr">%s <u>%s</u></span></a>' % ('p' if paq else 's', j['id'], color(j), dibujo(j), e(j['corto']), e(frase), '%d\u00a0$' % j['precio'] if j['idioma'] == 'fr' else '$%d' % j['precio'], j.get('abrir') or t['paquete' if paq else 'abrir'])
@@ -154,8 +158,8 @@ def principal(i, t, mios):
 def ficha(j, i, t, mios, hermanas):
     paq = bool(j['juegos']); boton = '<a class="b" href="%s/l/%s">%s</a>' % (TIENDA, j['id'], t['comprar'] % j['precio'])
     c = '<div class="hero">%s<div class="an g"><div><h1>%s</h1><p>%s</p>%s%s</div>%s</div></div><main>' % (cabecera(i, hermanas), e(j['corto']), e(j['texto']), boton, datos(j, t), dibujo(j, True))
-    c += '<section class="an"><h2>%s</h2><div class="ga">%s</div></section>' % (t['dentro'], ''.join('<figure>%s<figcaption>%s</figcaption></figure>' % (hoja(j, n + 1, x), x) for n, x in enumerate(j.get('hojas') or t['hojas'])))
-    if paq: c += '<section class="como"><div class="an"><h2>%s</h2><div class="hi">%s</div></div></section>' % (t['tres'], ''.join('<div><img src="arte/%s.webp" alt="" width="824" height="824" loading="lazy"><h3>%s</h3><p>%s</p></div>' % (a, e(b), e(d[0].upper() + d[1:])) for a, b, d in j['juegos']))
+    c += '<section class="an"><h2>%s</h2><div class="ga">%s</div></section>' % (t['dentro'], ''.join('<figure>%s<figcaption>%s</figcaption></figure>' % (hoja(j, n + 1, x), x) for n, x in enumerate(j.get('hojas') or j.get('rotulos') or t['hojas'])))
+    if paq: c += '<section class="como"><div class="an"><h2>%s</h2><div class="hi">%s</div></div></section>' % (t['tres'], ''.join('<div><img src="arte/%s.webp" alt="" width="824" height="824" loading="lazy"><h3>%s</h3><p>%s</p>%s</div>' % (a, e(b), e(d[0].upper() + d[1:]), suelto(i, a)) for a, b, d in j['juegos']))
     c += '<section class="an"><div class="li"><div><h2>%s</h2>%s</div><div><h2>%s</h2>%s</div></div>%s</section>' % (t['traen' if paq else 'trae'], lista(j.get('lista') or t['lista'] + ([t['biblia']] if j['cristiano'] else [])), t['necesitan'], lista(j.get('cosas') or [t['cosas'][1 if paq else 0] % j['paginas']] + t['cosas'][2:]), '<p class="nota">%s</p>' % e(j['nota']) if j['nota'] else '')
     c += '<section class="fin"><div class="an"><h2>%s</h2>%s<p>%s</p></div></section>' % (e(j['corto']), boton, t['pago'])
     otros = sorted([x for x in mios if x is not j], key=lambda x: (seccion(x) != seccion(j), not x['juegos']))[:4 if len(mios) > 4 else 2]
@@ -205,6 +209,9 @@ def main():
     ahora = email.utils.format_datetime(datetime.datetime.now(datetime.timezone.utc))
     for j in js:
         if j['id'] not in fechas and ('--todos' in sys.argv or venta(j['id'])): fechas[j['id']] = ahora
+    for k in [k for d in SUELTOS.values() for k in d.values()]:
+        if k not in fechas and ('--todos' in sys.argv or venta(k)): fechas[k] = ahora
+    HAY.update(fechas)
     vivos = sorted([j for j in js if j['id'] in fechas], key=lambda j: email.utils.parsedate_to_datetime(fechas[j['id']]), reverse=True)
     for i, t in T.items():
         mios = [j for j in vivos if j['idioma'] == i]; principal(i, t, mios); rss(i, t, mios, ahora)

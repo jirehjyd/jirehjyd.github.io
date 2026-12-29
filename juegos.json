@@ -102,7 +102,22 @@
   "paginas": 13,
   "cristiano": true,
   "juegos": [],
-  "nota": "La búsqueda es una historia inventada para el juego, inspirada en el relato bíblico. El versículo es de la Reina-Valera 1909."
+  "nota": "La búsqueda es una historia inventada para el juego, inspirada en el relato bíblico. El versículo es de la Reina-Valera 1909.",
+  "lista": [
+   "Guía rápida para la persona adulta",
+   "Carta de la misión",
+   "Seis acertijos: ordenar la historia, sombras, sopa de letras, relojes, encontrar parejas y colorear números",
+   "Candado final y diploma",
+   "Soluciones y ayudas",
+   "Acertijos propios: no se repiten en los demás juegos",
+   "Hoja para conversar en familia, con versículo y lectura bíblica"
+  ],
+  "rotulos": [
+   "Portada",
+   "Sombras",
+   "Parejas",
+   "Diploma"
+  ]
  },
  {
   "id": "el-huevo-del-dinosaurio",
@@ -322,7 +337,22 @@
   "paginas": 13,
   "cristiano": true,
   "juegos": [],
-  "nota": "The search is a made-up story for the game, inspired by the Bible account. The verse is from the World English Bible."
+  "nota": "The search is a made-up story for the game, inspired by the Bible account. The verse is from the World English Bible.",
+  "lista": [
+   "Quick guide for the grown-up",
+   "Mission letter",
+   "Six puzzles: put the story in order, shadows, word search, clocks, matching pairs and color by number facts",
+   "Final lock and certificate",
+   "Solutions and hints",
+   "Its own puzzles, not repeated in any other game",
+   "Family talk page with a Bible verse and a reading"
+  ],
+  "rotulos": [
+   "Cover",
+   "Shadows",
+   "Matching pairs",
+   "Certificate"
+  ]
  },
  {
   "id": "the-dinosaur-egg",
@@ -542,7 +572,22 @@
   "paginas": 13,
   "cristiano": true,
   "juegos": [],
-  "nota": "A busca é uma história inventada para o jogo, inspirada no relato bíblico. O versículo é da Tradução Brasileira."
+  "nota": "A busca é uma história inventada para o jogo, inspirada no relato bíblico. O versículo é da Tradução Brasileira.",
+  "lista": [
+   "Guia rápido para a pessoa adulta",
+   "Carta da missão",
+   "Seis desafios: ordenar a história, sombras, caça-palavras, relógios, encontrar pares e colorir números",
+   "Cadeado final e diploma",
+   "Soluções e dicas",
+   "Desafios próprios: não se repetem nos outros jogos",
+   "Folha para conversar em família, com versículo e leitura bíblica"
+  ],
+  "rotulos": [
+   "Capa",
+   "Sombras",
+   "Pares",
+   "Diploma"
+  ]
  },
  {
   "id": "o-ovo-do-dinossauro",
@@ -1146,7 +1191,22 @@
   "paginas": 13,
   "cristiano": true,
   "juegos": [],
-  "nota": "La recherche est une histoire inventée pour le jeu, inspirée du récit biblique. Le verset vient de la Bible Louis Segond 1910."
+  "nota": "La recherche est une histoire inventée pour le jeu, inspirée du récit biblique. Le verset vient de la Bible Louis Segond 1910.",
+  "lista": [
+   "Guide rapide pour l’adulte",
+   "Lettre de mission",
+   "Six énigmes : histoire à remettre en ordre, ombres, mots mêlés, horloges, paires à trouver et nombres à colorier",
+   "Cadenas final et diplôme",
+   "Solutions et aides",
+   "Ses propres énigmes, jamais répétées dans un autre jeu",
+   "Page pour discuter en famille, avec un verset et une lecture biblique"
+  ],
+  "rotulos": [
+   "Couverture",
+   "Ombres",
+   "Paires",
+   "Diplôme"
+  ]
  },
  {
   "id": "l-oeuf-du-dinosaure",

@@ -1,0 +1,34 @@
+{
+ "es": {
+  "piratas": "el-mapa-del-capitan-barbacoral",
+  "arca": "la-paloma-del-arca",
+  "detectives": "el-caso-del-diamante-azul",
+  "oveja": "la-oveja-perdida",
+  "espacio": "rescate-en-el-planeta-lumo",
+  "belen": "la-estrella-de-belen"
+ },
+ "en": {
+  "piratas": "captain-coralbeards-map",
+  "arca": "the-dove-and-the-ark",
+  "detectives": "the-case-of-the-blue-diamond",
+  "oveja": "the-lost-sheep",
+  "espacio": "rescue-on-planet-lumo",
+  "belen": "the-star-of-bethlehem"
+ },
+ "pt": {
+  "piratas": "o-mapa-do-capitao-barbacoral",
+  "arca": "a-pomba-da-arca",
+  "detectives": "o-caso-do-diamante-azul",
+  "oveja": "a-ovelha-perdida",
+  "espacio": "resgate-no-planeta-lumo",
+  "belen": "a-estrela-de-belem"
+ },
+ "fr": {
+  "piratas": "la-carte-du-capitaine-barbecorail",
+  "arca": "la-colombe-de-l-arche",
+  "detectives": "l-affaire-du-diamant-bleu",
+  "oveja": "la-brebis-perdue",
+  "espacio": "sauvetage-sur-la-planete-lumo",
+  "belen": "l-etoile-de-bethleem"
+ }
+}
