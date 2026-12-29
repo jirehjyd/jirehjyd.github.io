@@ -100,6 +100,8 @@ footer{position:relative;margin-top:calc(-1*clamp(36px,6vw,90px));color:#fbf6ea;
 .cab .pan nav{display:flex;flex-wrap:wrap;gap:8px 34px;margin:auto 0 0;padding-top:30px;position:relative;z-index:1}.cab .pan nav a{gap:11px;font-size:18px;padding:10px 0}.pan .pe{position:absolute;right:-12px;top:112px;width:min(44vw,540px,62vh);margin:0;max-width:none;overflow:visible}
 @media(max-width:699px){.pan .pe{width:min(215px,25vh);top:auto;bottom:160px;right:-24px}.cab .pan nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}}@media(max-width:699px) and (max-height:700px){.pan .pe{display:none}}
 @media(prefers-reduced-motion:no-preference){.pan{transition:opacity .2s}}
+.hero .ir .l:nth-child(n+3){display:none}.una .hero .gr img{width:92%;left:4%;top:auto;bottom:0}.una .hero .gr img+img{display:none}.una .hero .gr::before{opacity:.55}
+@media(max-width:699px){.hero .ir .l{display:none}.hero .ir{margin-top:32px}.hero .da{margin-top:26px}.hero>.an.g{row-gap:44px}.hero h1+p{margin-top:20px}}
 '''
 
 # Banderas: Costa Rica, Estados Unidos y Brasil. Dibujadas aquí porque las de emoji no se ven en Windows.
@@ -176,7 +178,7 @@ def principal(i, t, mios):
         c += '<section id="%s" class="cat%s"><div class="an"><h2>%s</h2><p class="lema">%s</p>%s%s</div></section>' % (k, ' tono' if n % 2 else '', nom, lema, rejilla(js, t), extra)
     c += '<section id="compra"%s><div class="an cv"><div><h2>%s</h2>%s</div><figure><video controls playsinline preload="none" poster="instagram/como-comprar-%s.jpg" width="1080" height="1920"><source src="instagram/como-comprar-%s.mp4" type="video/mp4"></video><figcaption>%s</figcaption></figure></div></section>' % (' class="tono"' if len(hay) % 2 else '', t['compra'], pasos_(t['compras']), i, i, t['video'])
     c += '</main><footer><div class="an"><img src="logo-color.svg?v=6" alt="Jireh J&amp;D" width="151" height="84"><span>%s</span></div></footer>' % t['pago']
-    escribe(casa(i), i, 'Jireh J&D: ' + t['titulo'], t['sub'], '%s/pines/%s.jpg' % (SITIO, mios[0]['id']) if mios else '', c)
+    escribe(casa(i), i, 'Jireh J&D: ' + t['titulo'], t['sub'], '%s/pines/%s.jpg' % (SITIO, mios[0]['id']) if mios else '', c, 'una' if fiesta else '')
 
 def ficha(j, i, t, mios, hermanas):
     paq = bool(j['juegos']); boton = '<a class="b" href="%s/l/%s">%s</a>' % (TIENDA, j['id'], t['comprar'] % j['precio'])
