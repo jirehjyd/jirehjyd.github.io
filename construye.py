@@ -34,18 +34,20 @@ T = {
 # La tienda por secciones. Para abrir una categoría nueva: agregarla aquí y poner "seccion" en juegos.json.
 PORTADA = {
     'es': dict(titulo='Juegos y talleres para imprimir', grande='Imprimir, jugar y aprender', sub='Juegos y talleres en PDF para la casa o la clase. Se imprimen, se recortan y se comparten. Sin pantallas.', otros='También les puede gustar', todos='Ver toda la tienda',
-        secciones={'fiesta': ('Año Nuevo', 'Bingo, retos y risas mientras llega la medianoche.'), 'escape': ('Juegos de escape', 'Un premio escondido, seis acertijos y un solo equipo.'), 'talleres': ('Talleres para aprender', 'Matemáticas para recortar, armar y jugar.')},
+        secciones={'fiesta': ('Año Nuevo', 'Bingo, retos y risas mientras llega la medianoche.'), 'escape': ('Juegos de escape', 'Un premio escondido, seis acertijos y un solo equipo.'), 'talleres': ('Talleres para aprender', 'Matemáticas para recortar, armar y jugar.'), 'escuela': ('Para la escuela', 'Proyectos de una semana, listos para repartir en la clase.'), 'ninos': ('Para jugar en casa', 'Aventuras de papel para una tarde entera.'), 'familia': ('Para toda la familia', 'Para jugar grandes y chicos en la misma mesa.'), 'cristianos': ('Para la iglesia', 'La Biblia, contada con las manos.'), 'adultos': ('Para adultos', 'Reuniones que nadie va a olvidar.')},
         compra='Cómo comprar', video='El paso a paso, en 50 segundos', compras=[('Elegir', 'Toquen el que les guste y miren cómo es por dentro.'), ('Pagar', 'El pago se hace en Gumroad, con tarjeta. El precio está en dólares.'), ('Descargar', 'El PDF queda listo de inmediato. No se envía nada por correo.')]),
     'en': dict(titulo='Printable games and workshops for kids', grande='Print, play and learn', sub='PDF games and workshops for home or class. Print them, cut them out and share the fun. No screens.', otros='You may also like', todos='See the whole shop',
-        secciones={'fiesta': ('New Year’s Eve', 'Bingo, dares and laughs while you wait for midnight.'), 'escape': ('Escape games', 'One hidden prize, six puzzles and one team.'), 'talleres': ('Hands-on learning', 'Math to cut out, build and play.')},
+        secciones={'fiesta': ('New Year’s Eve', 'Bingo, dares and laughs while you wait for midnight.'), 'escape': ('Escape games', 'One hidden prize, six puzzles and one team.'), 'talleres': ('Hands-on learning', 'Math to cut out, build and play.'), 'escuela': ('For the classroom', 'One-week projects, ready to hand out.'), 'ninos': ('To play at home', 'Paper adventures for a whole afternoon.'), 'familia': ('For the whole family', 'Big and little players at the same table.'), 'cristianos': ('For church', 'The Bible, told with your hands.'), 'adultos': ('For adults', 'Get-togethers no one will forget.')},
         compra='How to buy', video='Step by step, in 50 seconds', compras=[('Choose', 'Tap the one you like and take a look inside.'), ('Pay', 'You pay on Gumroad, by card. Prices are in US dollars.'), ('Download', 'The PDF is ready right away. Nothing is shipped.')]),
     'pt': dict(titulo='Jogos e oficinas para imprimir', grande='Imprimir, brincar e aprender', sub='Jogos e oficinas em PDF para a casa ou a sala de aula. É só imprimir, recortar e brincar juntos. Sem telas.', otros='Vocês também podem gostar', todos='Ver a loja toda',
-        secciones={'fiesta': ('Ano-Novo', 'Bingo, desafios e risadas enquanto a meia-noite não chega.'), 'escape': ('Jogos de escape', 'Um prêmio escondido, seis desafios e uma só equipe.'), 'talleres': ('Oficinas para aprender', 'Matemática para recortar, montar e brincar.')},
+        secciones={'fiesta': ('Ano-Novo', 'Bingo, desafios e risadas enquanto a meia-noite não chega.'), 'escape': ('Jogos de escape', 'Um prêmio escondido, seis desafios e uma só equipe.'), 'talleres': ('Oficinas para aprender', 'Matemática para recortar, montar e brincar.'), 'escuela': ('Para a escola', 'Projetos de uma semana, prontos para a turma.'), 'ninos': ('Para brincar em casa', 'Aventuras de papel para uma tarde inteira.'), 'familia': ('Para toda a família', 'Para grandes e pequenos na mesma mesa.'), 'cristianos': ('Para a igreja', 'A Bíblia, contada com as mãos.'), 'adultos': ('Para adultos', 'Encontros que ninguém vai esquecer.')},
         compra='Como comprar', video='O passo a passo, em 50 segundos', compras=[('Escolher', 'Toquem no que gostarem e vejam como é por dentro.'), ('Pagar', 'O pagamento é feito no Gumroad, com cartão. O preço está em dólares.'), ('Baixar', 'O PDF fica pronto na hora. Nada é enviado pelo correio.')]),
     'fr': dict(titulo='Jeux et ateliers à imprimer', grande='Imprimer, jouer et apprendre', sub='Des jeux et des ateliers en PDF, pour la maison ou la classe. On imprime, on découpe et on joue ensemble. Sans écrans.', otros='Vous aimerez aussi', todos='Voir toute la boutique',
-        secciones={'fiesta': ('Nouvel An', 'Du bingo, des défis et des rires en attendant minuit.'), 'escape': ('Jeux d’évasion', 'Un cadeau caché, six énigmes et une seule équipe.'), 'talleres': ('Ateliers pour apprendre', 'Des maths à découper, à construire et à jouer.')},
+        secciones={'fiesta': ('Nouvel An', 'Du bingo, des défis et des rires en attendant minuit.'), 'escape': ('Jeux d’évasion', 'Un cadeau caché, six énigmes et une seule équipe.'), 'talleres': ('Ateliers pour apprendre', 'Des maths à découper, à construire et à jouer.'), 'escuela': ('Pour la classe', 'Des projets d’une semaine, prêts à distribuer.'), 'ninos': ('Pour jouer à la maison', 'Des aventures en papier pour tout un après-midi.'), 'familia': ('Pour toute la famille', 'Petits et grands autour de la même table.'), 'cristianos': ('Pour l’église', 'La Bible, racontée avec les mains.'), 'adultos': ('Pour les adultes', 'Des soirées dont on se souviendra.')},
         compra='Comment acheter', video='Étape par étape, en 50 secondes', compras=[('Choisir', 'Touchez celui qui vous plaît et regardez l’intérieur.'), ('Payer', 'Le paiement se fait sur Gumroad, par carte. Le prix est en dollars.'), ('Télécharger', 'Le PDF est prêt tout de suite. Rien n’est envoyé par la poste.')])}
 for _i, _d in PORTADA.items(): T[_i].update(_d)
+import tiquicia as TQ
+CSS_TICO = TQ.CSS
 def seccion(j): return j.get('seccion') or ('talleres' if 'hojas' in j else 'escape')
 
 CSS = '''
@@ -131,7 +133,7 @@ def escribe(ruta, i, tit, desc, imagen, cuerpo, clase='', extra=''):
     if cod: m += '<meta name="p:domain_verify" content="%s">' % e(cod, True)
     m += '<meta name="description" content="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:url" content="%s/%s"><meta name="theme-color" content="#d3e2eb">' % (e(desc, True), e(tit, True), e(desc, True), imagen, SITIO, ruta)
     m += '<link rel="icon" href="icono.svg?v=5" type="image/svg+xml"><link rel="apple-touch-icon" href="icono.png?v=5">' + extra
-    open(ruta, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="%s"><head>%s<style>%s</style></head><body class="%s">%s</body></html>' % (i, m, CSS, clase, cuerpo))
+    open(ruta, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="%s"><head>%s<style>%s</style></head><body class="%s">%s</body></html>' % (i, m, CSS + (CSS_TICO if clase == 'tq' or 'class="ban"' in cuerpo else ''), clase, cuerpo))
 
 def rejilla(js, t):
     """Los paquetes van en grande y los demás en filas de tres (o de cuatro si son cuatro)."""
@@ -147,16 +149,20 @@ def temporada():
     h = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=6)).date(); return h.month == 12 or (h.month, h.day) <= (1, 2)
 PUBLICO = {'es': 'Para niños, familias y adultos', 'en': 'For kids, families and adults', 'pt': 'Para crianças, famílias e adultos', 'fr': 'Pour les enfants, les familles et les adultes'}
 def principal(i, t, mios):
+    ticos = [j for j in mios if seccion(j) == 'tiquicia']   # tiene su propia página, con paisaje
+    if ticos: escribe(TQ.RUTA[i], i, 'Tiquicia · Jireh J&D', TQ.X[i]['sub'], '%s/pines/%s.jpg' % (SITIO, ticos[0]['id']), TQ.pagina(i, cabecera(i, TQ.RUTA), lambda js: rejilla(js, t), casa(i), t['pago'], [(bool(j.get('taller')), j) for j in ticos]), 'tq')
     hay = [(k, n, d, [j for j in mios if seccion(j) == k]) for k, (n, d) in t['secciones'].items()]; hay = [x for x in hay if x[3]]; fiesta = any(x[0] == 'fiesta' for x in hay)
     if not temporada(): hay.sort(key=lambda x: x[0] == 'fiesta')
     arte = [a for k, a in (('escape', 'piratas'), ('escape', 'oveja'), ('talleres', 'geometria'), ('talleres', 'fracciones')) if any(a in j['arte'] for j in mios)]; hero = {'arte': ['piratas', 'oveja', 'geometria'] if len(hay) > 1 else (arte * 3)[:3], 'juegos': [1]}
     if fiesta and temporada(): hero['arte'] = ['fiesta-familia', 'fiesta-ninos', 'fiesta-adultos']
     if len(set(hero['arte'])) < 3: hero['arte'] = hero['arte'][:1]
     ir = ''.join('<a class="b%s" href="#%s">%s</a>' % ('' if n == 0 else ' l', x[0], e(x[1])) for n, x in enumerate(hay))
+    if ticos: ir += '<a class="b l" href="%s">Tiquicia</a>' % TQ.RUTA[i]
     c = '<div class="hero">%s<div class="an g"><div><h1>%s</h1><p>%s</p><div class="ir">%s</div><ul class="da"><li>%s</li></ul></div>%s</div></div><main>' % (cabecera(i, {k: casa(k) for k in T}), t['grande'], t['sub'], ir, PUBLICO[i] if fiesta else t['datos'][0], dibujo(hero, True))
     for n, (k, nom, lema, js) in enumerate(hay):
         extra = '<div class="juego"><h3>%s</h3>%s</div>' % (t['como'], pasos_(t['pasos'])) if k == 'escape' else ''
         c += '<section id="%s" class="cat%s"><div class="an"><h2>%s</h2><p class="lema">%s</p>%s%s</div></section>' % (k, ' tono' if n % 2 else '', nom, lema, rejilla(js, t), extra)
+    if ticos: c += TQ.banda(i)
     c += '<section id="compra"%s><div class="an cv"><div><h2>%s</h2>%s</div><figure><video controls playsinline preload="none" poster="instagram/como-comprar-%s.jpg" width="1080" height="1920"><source src="instagram/como-comprar-%s.mp4" type="video/mp4"></video><figcaption>%s</figcaption></figure></div></section>' % (' class="tono"' if len(hay) % 2 else '', t['compra'], pasos_(t['compras']), i, i, t['video'])
     c += '</main><footer><div class="an"><img src="logo-color.svg?v=6" alt="Jireh J&amp;D" width="151" height="84"><span>%s</span></div></footer>' % t['pago']
     escribe(casa(i), i, 'Jireh J&D: ' + t['titulo'], t['sub'], '%s/pines/%s.jpg' % (SITIO, mios[0]['id']) if mios else '', c)

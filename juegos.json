@@ -2126,5 +2126,209 @@
   ],
   "abrir": "Voir le pack",
   "seccion": "fiesta"
+ },
+ {
+  "id": "primeros-dias-de-clase",
+  "idioma": "es",
+  "titulo": "Primeros días de clase: 9 juegos para conocerse, para imprimir",
+  "texto": "Que nadie se quede solo en el primer recreo. Nueve juegos para que un grupo nuevo se conozca, converse y se ponga de acuerdo, con un plan de cinco días para la primera semana.",
+  "precio": 5,
+  "tags": [
+   "regreso a clases",
+   "rompehielos",
+   "maestros",
+   "imprimibles",
+   "primer día"
+  ],
+  "corto": "Primeros días de clase",
+  "sub": "Nueve juegos para que un grupo nuevo se conozca, converse y se ponga de acuerdo, con un plan de cinco días para la primera semana.",
+  "arte": [
+   "sem-clase"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "De 7 a 10 años",
+   "12 hojas en PDF",
+   "Juegos para que el grupo se conozca"
+  ],
+  "hojas": [
+   "Busca a alguien",
+   "Rompecabezas",
+   "Cadena",
+   "Retos en equipo"
+  ],
+  "lista": [
+   "Plan de la primera semana, con el orden y el tiempo de cada juego",
+   "«Busca a alguien que…»: 16 pistas para firmar",
+   "Un rompecabezas para armar entre todos en la pared",
+   "«¿Qué prefieres?»: 12 cartas para moverse por el aula",
+   "La cadena de la amistad y el semáforo de los acuerdos",
+   "6 retos en equipo con hojas de papel",
+   "Un escudo para presentarse, 9 tarjetas de ayudantes y boletos de salida",
+   "Un diploma de la primera semana"
+  ],
+  "cosas": [
+   "Impresora: 12 páginas tamaño carta, a color o en blanco y negro",
+   "Tijeras, goma y lápices de color",
+   "Hojas recicladas para los retos"
+  ],
+  "abrir": "Ver el paquete",
+  "seccion": "escuela"
+ },
+ {
+  "id": "first-days-of-school",
+  "idioma": "en",
+  "titulo": "First Days of School: 9 printable getting-to-know-you games",
+  "texto": "So nobody spends the first recess alone. Nine games to help a new class meet, talk and agree on how to work together, with a five-day plan for the first week.",
+  "precio": 5,
+  "tags": [
+   "back to school",
+   "icebreakers",
+   "teachers",
+   "printable",
+   "classroom games"
+  ],
+  "corto": "First Days of School",
+  "sub": "Nine games to help a new class meet, talk and agree on how to work together, with a five-day plan for the first week.",
+  "arte": [
+   "sem-clase"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "Ages 7 to 10",
+   "12-page PDF",
+   "Games to help a new class connect"
+  ],
+  "hojas": [
+   "Find someone",
+   "Class puzzle",
+   "Friendship chain",
+   "Team challenges"
+  ],
+  "lista": [
+   "A first-week plan with the order and time for each game",
+   "“Find someone who…”: 16 clues to sign",
+   "A puzzle the whole class builds on the wall",
+   "“Would you rather?”: 12 cards that get everyone moving",
+   "The friendship chain and the classroom traffic light",
+   "6 team challenges using sheets of paper",
+   "A coat of arms to introduce yourself, 9 helper cards and exit tickets",
+   "A first week certificate"
+  ],
+  "cosas": [
+   "A printer: 12 letter-size pages, in color or black and white",
+   "Scissors, glue and colored pencils",
+   "Scrap paper for the challenges"
+  ],
+  "abrir": "See the pack",
+  "seccion": "escuela"
+ },
+ {
+  "id": "primeiros-dias-de-aula",
+  "idioma": "pt",
+  "titulo": "Primeiros dias de aula: 9 jogos para a turma se conhecer, para imprimir",
+  "texto": "Para ninguém ficar sozinho no primeiro recreio. Nove jogos para uma turma nova se conhecer, conversar e fazer combinados, com um plano de cinco dias para a primeira semana.",
+  "precio": 5,
+  "tags": [
+   "volta às aulas",
+   "quebra-gelo",
+   "professores",
+   "para imprimir",
+   "primeiro dia"
+  ],
+  "corto": "Primeiros dias de aula",
+  "sub": "Nove jogos para uma turma nova se conhecer, conversar e fazer combinados, com um plano de cinco dias para a primeira semana.",
+  "arte": [
+   "sem-clase"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "De 7 a 10 anos",
+   "12 folhas em PDF",
+   "Jogos para a turma se conhecer"
+  ],
+  "hojas": [
+   "Ache alguém",
+   "Quebra-cabeça",
+   "Corrente",
+   "Desafios"
+  ],
+  "lista": [
+   "Plano da primeira semana, com a ordem e o tempo de cada jogo",
+   "“Ache alguém que…”: 16 pistas para assinar",
+   "Um quebra-cabeça para a turma montar na parede",
+   "“O que você prefere?”: 12 cartas para se movimentar pela sala",
+   "A corrente da amizade e o semáforo dos combinados",
+   "6 desafios em equipe com folhas de papel",
+   "Um brasão para se apresentar, 9 cartões de ajudantes e bilhetes de saída",
+   "Um diploma da primeira semana"
+  ],
+  "cosas": [
+   "Impressora: 12 páginas em tamanho carta ou A4, em cores ou em preto e branco",
+   "Tesoura, cola e lápis de cor",
+   "Folhas usadas para os desafios"
+  ],
+  "abrir": "Ver o pacote",
+  "seccion": "escuela"
+ },
+ {
+  "id": "premiers-jours-de-classe",
+  "idioma": "fr",
+  "titulo": "Premiers jours de classe : 9 jeux brise-glace à imprimer",
+  "texto": "Pour que personne ne reste seul à la première récré. Neuf jeux pour qu’une nouvelle classe se rencontre, discute et se mette d’accord, avec un programme de cinq jours pour la première semaine.",
+  "precio": 5,
+  "tags": [
+   "rentrée",
+   "brise-glace",
+   "enseignants",
+   "à imprimer",
+   "jeux de classe"
+  ],
+  "corto": "Premiers jours de classe",
+  "sub": "Neuf jeux pour qu’une nouvelle classe se rencontre, discute et se mette d’accord, avec un programme de cinq jours pour la première semaine.",
+  "arte": [
+   "sem-clase"
+  ],
+  "paginas": 12,
+  "cristiano": false,
+  "juegos": [],
+  "nota": null,
+  "datos": [
+   "De 7 à 10 ans",
+   "12 pages en PDF",
+   "Des jeux pour faire connaissance"
+  ],
+  "hojas": [
+   "Trouve quelqu’un",
+   "Puzzle",
+   "La chaîne",
+   "Défis en équipe"
+  ],
+  "lista": [
+   "Un programme de la première semaine, avec l’ordre et la durée de chaque jeu",
+   "« Trouve quelqu’un qui… » : 16 indices à faire signer",
+   "Un puzzle que toute la classe assemble au mur",
+   "« Tu préfères ? » : 12 cartes pour bouger dans la classe",
+   "La chaîne de l’amitié et le feu tricolore des règles",
+   "6 défis en équipe avec des feuilles de papier",
+   "Un blason pour se présenter, 9 cartes de métiers et des tickets de sortie",
+   "Un diplôme de la première semaine"
+  ],
+  "cosas": [
+   "Une imprimante : 12 pages au format lettre ou A4, en couleurs ou en noir et blanc",
+   "Des ciseaux, de la colle et des crayons de couleur",
+   "Du papier brouillon pour les défis"
+  ],
+  "abrir": "Voir le pack",
+  "seccion": "escuela"
  }
 ]
